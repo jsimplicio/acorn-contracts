@@ -2633,7 +2633,12 @@
     return { ic, ch, nat, split: entryKey(ic) !== entryKey(ch), native: entryKey(nat) !== entryKey(ch) };
   }
 
+  // resolved/'s onlyIn names the high-contrast keys a token is set under when it is set nowhere else.
+  const ONLY_IN = { forcedColors: "forced colours", prefersContrast: "a contrast preference" };
   function formatEntry(e, shown) {
+    if (e.declared === false && e.onlyIn && e.onlyIn.length) {
+      return `<span class="meta">not set outside ${escapeHtml(e.onlyIn.map(k => ONLY_IN[k] || k).join(" or "))}</span>`;
+    }
     if (e.declared === false) {
       return `<span class="meta">not set here${e.via ? ` (needs <code>${escapeHtml(e.via)}</code>)` : ""}</span>`;
     }

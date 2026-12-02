@@ -180,6 +180,8 @@ def nova_cell(row):
     if o is None and n is None:
         return '<td><span class="note">not exported</span></td>'
     def one(t):
+        if t.get("declared") is False:
+            return '<span class="note">not set</span>'
         return f'{swatch(t.get("value"), t.get("type"))}<code>{esc(t.get("value"))}</code>'
     if o == n:
         return f'<td>{one(n)}<div class="note">unchanged</div></td>'

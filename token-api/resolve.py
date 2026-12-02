@@ -290,7 +290,7 @@ def resolve_component(id_, entry, base_lookup, index):
         refs = ALIAS_REF_RE.findall(value) if isinstance(value, str) else []
         if refs:
             resolved[path]["unresolvedRefs"] = list(dict.fromkeys(refs))
-        add_realms(path, resolved[path], index, effective_value(token))
+        add_realms(path, resolved[path], index, token)
     return resolved
 
 
@@ -509,17 +509,28 @@ def _differs_key(entry):
     return str(entry.get("substituted", entry["value"]))
 
 
-def add_realms(path, row, index, value):
+def high_contrast_keys(token):
+    """The high-contrast theme keys a token sets, in its own value or its Nova branch, under brand/platform too."""
+    themes = (token.get("$extensions") or {}).get("org.mozilla.themes") or {}
+    nova = (themes.get("nova") or {}).get("value") if isinstance(themes.get("nova"), dict) else None
+    found = set()
+    for value in (themes, nova):
+        for v in (value, *(value.get(s) for s in ("brand", "platform"))) if isinstance(value, dict) else ():
+            found |= set(v) if isinstance(v, dict) else set()
+    return sorted(found & set(HIGH_CONTRAST_KEYS))
+
+
+def add_realms(path, row, index, token):
     """Give row its dark and realms blocks where they differ; fail where the picker disagrees with row."""
     if isinstance(row["value"], str) and "(unresolved)" in row["value"]:
         return  # a ref this repo's id-map cannot reach: today's top level only
     css = css_name(path)
     entries = {(r, s): realm_entry(index, css, r, s) for r in REALMS for s in SCHEMES}
     if all(e.get("declared") is False and "via" not in e for e in entries.values()):
-        # Undeclared in every realm (moz-toggle's *.disabled): dark from $value, as the site resolves it.
-        dark = entry_from_template(index, value, "in-content", "dark")
-        if _differs_key(dark) != _differs_key(row):
-            row["dark"] = dark
+        # Set in no realm (moz-toggle's *.disabled, forced colours only): not set at the top level either.
+        only = high_contrast_keys(token)
+        row.clear()
+        row.update({"value": None, "type": token.get("$type"), "declared": False, **({"onlyIn": only} if only else {})})
         return
     light = entries[("in-content", "light")]
     if (light.get("value"), light.get("chain")) != (row["value"], row["chain"]):
@@ -545,7 +556,7 @@ def resolve_base(base_lookup, index):
             refs = ALIAS_REF_RE.findall(value) if isinstance(value, str) else []
             if refs:
                 out[path]["unresolvedRefs"] = list(dict.fromkeys(refs))
-            add_realms(path, out[path], index, effective_value(token))
+            add_realms(path, out[path], index, token)
     return dict(sorted(out.items()))
 
 

@@ -8,6 +8,10 @@ What actually changed in this repo, by day. Not a promise of what's coming, a re
 
 **The site shows chrome values where they differ.** Component and base token pages now read their values from `resolved/`. A row whose chrome value differs from its in-content one shows both, labelled; one whose Linux default theme value differs gets an "Other chrome values" disclosure; a base token page can filter to the tokens that differ. The ghost button text colours, which the site showed as chrome's `currentColor`, now show in-content `#161423` with chrome's `currentColor` beside it. On a row showing both, a composite value is shown substituted (`moz-box.border.@base` reads `1px solid #b7b6ba`, not its `{box.border.width} solid {box.border.color}` template); every other row reads as before.
 
+**`moz-toggle`'s disabled colours are no longer shown as normal values.** Its five `*.disabled` colours are set upstream only under `forced-colors`, and `moz-toggle.css` uses them only there; in normal mode a disabled toggle just dims. `resolved/` showed their forced-colors aliases as normal values (`border.color.disabled` read `#c7c6cb`, and `#515054` in dark). Their top-level `value` is now `null`, with `declared: false` and `onlyIn: ["forcedColors"]`, and the Toggle page reads "not set outside forced colours". A consumer that treats `value` as always a string needs to handle `null` for these five.
+
+**The Input Folder page shows its token.** `input-folder` had no `id-map.json` entry, so its one token, `moz-input-folder.gap`, was published as `resolved/moz-input-folder.json` and never shown. It is now `resolved/input-folder.json`, on the page.
+
 **`realm-check.py` checks `resolved/` against upstream's own resolver**, `toolkit/themes/tools/token_resolve.py`, run over the generated sheets at the synced commit. It found an upstream bug: `--urlbar-icon-fill-opacity` is `light-dark(0.7, 0.95)`, which browsers reject because `light-dark()` takes only colours, so the declaration is invalid and the property falls back to its initial or inherited value.
 
 ## 2026-11-25

@@ -47,7 +47,7 @@ A segment match is exact and position-independent: the token taxonomy only inclu
 
 ## How to resolve a real token's value
 
-The algorithm `resolve.py` uses for each row's top-level value, so a consumer reading only `token-api/` can reproduce it; `resolved/*.json` is this already done. A row's top-level value in `resolved/` is the branch the pick order below selects: in-content, light/default where a token has one (see the `moz-toggle` warning below for where it does not). Dark and the other realms are published beside it where they differ, from a separate per-realm resolver; see "Realms in `resolved/`" below. Component and base token pages show these values for whichever theme is active.
+The algorithm `resolve.py` uses for each row's top-level value, so a consumer reading only `token-api/` can reproduce it; `resolved/*.json` is this already done. A row's top-level value in `resolved/` is the branch the pick order below selects: in-content, light/default where a token has one; a token set only under high contrast is not set at the top level (see the `moz-toggle` note below). Dark and the other realms are published beside it where they differ, from a separate per-realm resolver; see "Realms in `resolved/`" below. Component and base token pages show these values for whichever theme is active.
 
 1. **Build the shared lookup.** Flatten every non-`.nova.` `base/*.tokens.json` into a `"<basename>.<dotted.path>"` map keyed by each file's stem, then the `foundational` files from `components/` the same way.
 2. **Layer Nova on top, in a separate, later pass.** Flatten every `base/*.nova.tokens.json`, and every `components/<name>.nova.tokens.json` for a `foundational` name, under its **non-nova** stem, overwriting matching keys.
@@ -60,7 +60,7 @@ The algorithm `resolve.py` uses for each row's top-level value, so a consumer re
 
 > **Warning** Resolving `$value` alone silently shows Proton wherever a `nova` branch exists. `text.color.@base` is `{color.gray.100}`, a Proton grey, in `$value`, and `{color.violet-desaturated.90}` light / `{color.violet-desaturated.0}` dark in its Nova branch.
 
-> **Warning** Known gap in conversion: a token whose only theme key is a high-contrast one gets that value as `$value`, from `sync.py`'s `pick_default`, so `resolved/` and the site both show it as the normal value. `moz-toggle`'s `*.disabled` colours are the case today; upstream uses them only under `forced-colors`. Their `dark` resolves that same `$value` in dark, and they get no `realms`.
+> **Note** A token whose only theme key is a high-contrast one still gets that value as `$value` in `components/`, from `sync.py`'s `pick_default`, since DTCG requires one; the full upstream value stays in `$extensions`. `resolved/` is the authority on its normal value: none. `moz-toggle`'s five `*.disabled` colours are the case today; upstream declares them only under `forced-colors`, and `moz-toggle.css` uses them only there, so `resolved/` gives them a top-level `{"value": null, "declared": false, "onlyIn": ["forcedColors"]}`. The site's in-page fallback, used only when `resolved/` cannot load, still shows the `$value`.
 
 > **Note** The site shows a token's chrome value beside its in-content one wherever they differ, and the Linux default theme's behind "Other chrome values"; a base token page can filter to just those tokens. The ghost button text colours are the visible case: in-content `#161423`, chrome `currentColor`.
 
@@ -86,7 +86,7 @@ So "does this change in dark mode" can only be answered by a fully resolved valu
 
 Firefox resolves a token per realm, as upstream's `toolkit/themes/tools/token_resolve.py` names them: **in-content** pages load `tokens-shared.css` + `tokens-brand.css`, browser **chrome** loads `tokens-shared.css` + `tokens-platform.css`. `resolved/` adds a third, **chrome-native**: chrome without the in-app browser-theme layers, which is the Linux default theme (native theme) and any add-on theme, Alpenglow included. Chrome is the Windows and macOS default, and chrome under the built-in Light and Dark themes on any OS.
 
-Each row keeps its top-level `value`, `chain` and `unresolvedRefs` (in-content, light) and may add:
+Each row keeps its top-level `value`, `chain` and `unresolvedRefs` (in-content, light; a row set in no realm has no `chain`, see "Not set" below) and may add:
 
 ```jsonc
 "dark":   { "value": ..., "chain": [...], ... },   // in-content dark, only where it differs from light
@@ -99,7 +99,7 @@ Each row keeps its top-level `value`, `chain` and `unresolvedRefs` (in-content, 
 
 - **Reading a value:** `realms[realm][scheme]`, else `dark` for dark, else the top-level entry. `realms["in-content"].light` always equals the top level, and `realms["in-content"].dark` equals `dark`.
 - **Entries** hold only `value`, `chain`, `unresolvedRefs`, `substituted`, `declared` and `via`; `type` stays at the top level. "Differs" compares `substituted` where present, else `value`, never `chain`.
-- **Not set in a realm:** `{"value": null, "declared": false}`, plus `"via": "--name"` when the value needs a token that realm does not declare. `moz-page-nav.margin.block.start` in both chrome realms is the case today: it is `var(--page-space-block-start)`, which only `tokens-brand.css` sets.
+- **Not set in a realm:** `{"value": null, "declared": false}`, plus `"via": "--name"` when the value needs a token that realm does not declare. `moz-page-nav.margin.block.start` in both chrome realms is the case today: it is `var(--page-space-block-start)`, which only `tokens-brand.css` sets. A token set in no realm at all is undeclared at the top level too, keeping its `type` and naming in `onlyIn` the high-contrast keys it is set under.
 - **`resolved/_base.json`** holds every base token (`<stem>.<path>`, 229 today) in the same shape.
 - **Not covered:** values an add-on theme sets inline, sheets that are not token sheets, and consumer overrides; these are the token sheets' values, not the painted ones. Three `tab.text.color.*` rows reference tokens tab's id-map does not load and carry no blocks.
 - **Checked against upstream** by `realm-check.py`, which runs upstream's own resolver over the generated sheets.

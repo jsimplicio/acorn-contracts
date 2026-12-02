@@ -81,11 +81,11 @@
       }
     },
     "moz-toggle.background.color.disabled": {
-      "value": "transparent",
+      "value": null,
       "type": "color",
-      "chain": [
-        "button.background.color.disabled",
-        "button.background.color.@base"
+      "declared": false,
+      "onlyIn": [
+        "forcedColors"
       ]
     },
     "moz-toggle.background.color.hover": {
@@ -308,19 +308,12 @@
       }
     },
     "moz-toggle.background.color.pressed.disabled": {
-      "value": "#75669f",
+      "value": null,
       "type": "color",
-      "chain": [
-        "button.background.color.primary.disabled",
-        "color.violet-desaturated.50"
-      ],
-      "dark": {
-        "value": "#9687c0",
-        "chain": [
-          "button.background.color.primary.disabled",
-          "color.violet-desaturated.40"
-        ]
-      }
+      "declared": false,
+      "onlyIn": [
+        "forcedColors"
+      ]
     },
     "moz-toggle.background.color.pressed.hover": {
       "value": "#5939a8",
@@ -432,19 +425,12 @@
       }
     },
     "moz-toggle.border.color.disabled": {
-      "value": "#c7c6cb",
+      "value": null,
       "type": "color",
-      "chain": [
-        "border.color.interactive.disabled",
-        "color.gray.25"
-      ],
-      "dark": {
-        "value": "#515054",
-        "chain": [
-          "border.color.interactive.disabled",
-          "color.gray.55"
-        ]
-      }
+      "declared": false,
+      "onlyIn": [
+        "forcedColors"
+      ]
     },
     "moz-toggle.border.color.hover": {
       "value": "#67666a",
@@ -510,21 +496,12 @@
       }
     },
     "moz-toggle.dot.background.color.disabled": {
-      "value": "#161423",
+      "value": null,
       "type": "color",
-      "chain": [
-        "button.text.color.disabled",
-        "button.text.color.@base",
-        "color.violet.90"
-      ],
-      "dark": {
-        "value": "#fcfbff",
-        "chain": [
-          "button.text.color.disabled",
-          "button.text.color.@base",
-          "color.gray.0"
-        ]
-      }
+      "declared": false,
+      "onlyIn": [
+        "forcedColors"
+      ]
     },
     "moz-toggle.dot.background.color.hover": {
       "value": "#67666a",
@@ -609,21 +586,12 @@
       }
     },
     "moz-toggle.dot.background.color.on-pressed.disabled": {
-      "value": "#ffffff",
+      "value": null,
       "type": "color",
-      "chain": [
-        "button.text.color.primary.disabled",
-        "button.text.color.primary.@base",
-        "color.white.@base"
-      ],
-      "dark": {
-        "value": "#252428",
-        "chain": [
-          "button.text.color.primary.disabled",
-          "button.text.color.primary.@base",
-          "color.gray.70"
-        ]
-      }
+      "declared": false,
+      "onlyIn": [
+        "forcedColors"
+      ]
     },
     "moz-toggle.dot.height": {
       "value": "calc({toggle.height} - 2 * {toggle.dot.margin} - 2 * {toggle.border.width})",

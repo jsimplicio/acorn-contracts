@@ -93,15 +93,9 @@ SCHEMES = ("light", "dark")
 # Rows that may differ from upstream: (reason, {scheme or (realm, scheme): what ours must be}, structure
 # problems allowed, blocks required). Ours is None where this repo cannot substitute; an unlisted pair must
 # match upstream. An exception that no longer fires fails the run, so a fixed one gets removed.
-_TOGGLE = "declared upstream only under forced-colors; sync.py's pick_default gap"
 _TAB = "tab's id-map does not load toolbox or toolbar, so this repo cannot resolve it"
 _OPACITY = "upstream emits light-dark(0.7, 0.95); light-dark() takes only colours, so browsers compute it invalid"
 EXCEPTIONS = {
-    "moz-toggle.background.color.disabled": (_TOGGLE, {"light": "transparent", "dark": "transparent"}, set(), set()),
-    "moz-toggle.background.color.pressed.disabled": (_TOGGLE, {"light": "#75669f", "dark": "#9687c0"}, {"a dark block"}, {"dark"}),
-    "moz-toggle.border.color.disabled": (_TOGGLE, {"light": "#c7c6cb", "dark": "#515054"}, {"a dark block"}, {"dark"}),
-    "moz-toggle.dot.background.color.disabled": (_TOGGLE, {"light": "#161423", "dark": "#fcfbff"}, {"a dark block"}, {"dark"}),
-    "moz-toggle.dot.background.color.on-pressed.disabled": (_TOGGLE, {"light": "#ffffff", "dark": "#252428"}, {"a dark block"}, {"dark"}),
     **{row: (_TAB, {"light": None, "dark": None}, {"no realms block", "no dark block", "unresolvedRefs without substituted",
               "refs to tokens this repo does not load"}, set())
        for row in ("tab.text.color.@base", "tab.text.color.hover", "tab.text.color.selected")},
@@ -465,8 +459,11 @@ def shape_problem(row):
         return f"an entry with unknown keys {extra}" if extra else None
     if not isinstance(row, dict) or "value" not in row:
         return "not a token entry"
-    if set(row) - {"type", "dark", "realms", *ENTRY_KEYS}:
-        return f"unknown keys {sorted(set(row) - {'type', 'dark', 'realms', *ENTRY_KEYS})}"
+    if "onlyIn" in row and (row.get("declared") is not False or not isinstance(row["onlyIn"], list)
+                            or not row["onlyIn"] or set(row["onlyIn"]) - {"forcedColors", "prefersContrast"}):
+        return "an onlyIn that is not a non-empty list of high-contrast keys on an undeclared row"
+    if set(row) - {"type", "dark", "realms", "onlyIn", *ENTRY_KEYS}:
+        return f"unknown keys {sorted(set(row) - {'type', 'dark', 'realms', 'onlyIn', *ENTRY_KEYS})}"
     if "dark" in row and entry_problem(row["dark"]):
         return f"a dark block that is {entry_problem(row['dark'])}"
     if "realms" in row:

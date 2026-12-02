@@ -47,7 +47,7 @@ A segment match is exact and position-independent: the token taxonomy only inclu
 
 ## How to resolve a real token's value
 
-The algorithm `resolve.py` uses for each row's top-level value, so a consumer reading only `token-api/` can reproduce it; `resolved/*.json` is this already done. A row's top-level value in `resolved/` is the branch the pick order below selects: in-content, light/default where a token has one (see the `moz-toggle` warning below for where it does not). Dark and the other realms are published beside it where they differ, from a separate per-realm resolver; see "Realms in `resolved/`" below. The site still re-resolves for whichever theme is active.
+The algorithm `resolve.py` uses for each row's top-level value, so a consumer reading only `token-api/` can reproduce it; `resolved/*.json` is this already done. A row's top-level value in `resolved/` is the branch the pick order below selects: in-content, light/default where a token has one (see the `moz-toggle` warning below for where it does not). Dark and the other realms are published beside it where they differ, from a separate per-realm resolver; see "Realms in `resolved/`" below. Component and base token pages show these values for whichever theme is active.
 
 1. **Build the shared lookup.** Flatten every non-`.nova.` `base/*.tokens.json` into a `"<basename>.<dotted.path>"` map keyed by each file's stem, then the `foundational` files from `components/` the same way.
 2. **Layer Nova on top, in a separate, later pass.** Flatten every `base/*.nova.tokens.json`, and every `components/<name>.nova.tokens.json` for a `foundational` name, under its **non-nova** stem, overwriting matching keys.
@@ -62,7 +62,7 @@ The algorithm `resolve.py` uses for each row's top-level value, so a consumer re
 
 > **Warning** Known gap in conversion: a token whose only theme key is a high-contrast one gets that value as `$value`, from `sync.py`'s `pick_default`, so `resolved/` and the site both show it as the normal value. `moz-toggle`'s `*.disabled` colours are the case today; upstream uses them only under `forced-colors`. Their `dark` resolves that same `$value` in dark, and they get no `realms`.
 
-> **Warning** The site does not show chrome values yet. `resolved/` carries them (see "Realms in `resolved/`" below), but the site still shows the in-content value it resolves itself, except where a Nova branch has only `brand.default` (the ghost button text colours and the tokens aliasing them), where it shows chrome's `currentColor`.
+> **Note** The site shows a token's chrome value beside its in-content one wherever they differ, and the Linux default theme's behind "Other chrome values"; a base token page can filter to just those tokens. The ghost button text colours are the visible case: in-content `#161423`, chrome `currentColor`.
 
 > **Note** A `moz-*` file also registers under its unprefixed name, because Firefox's own files refer to these components without the prefix (`moz-message-bar.tokens.json` contains `oklch(from {message-bar.icon.color} l c h / 20%)`). Flatten such a file a second time under the bare name for lookup only; the exported path keeps the real basename.
 
@@ -72,7 +72,7 @@ Proton scale steps that Nova replaced are already removed at conversion, so a sc
 
 ## Light and dark
 
-Values resolve for one theme at a time; the site's theme toggle re-resolves the whole page rather than swapping a stylesheet. A token's theme values live in `$extensions["org.mozilla.themes"]` as `light` and `dark` alongside `nativeTheme`, `forcedColors` and `prefersContrast`; `$value` is the fallback when a token has no themes block.
+Values resolve for one theme at a time; the site's theme toggle re-renders the page with that theme's values from `resolved/` rather than swapping a stylesheet. A token's theme values live in `$extensions["org.mozilla.themes"]` as `light` and `dark` alongside `nativeTheme`, `forcedColors` and `prefersContrast`; `$value` is the fallback when a token has no themes block.
 
 A value can change in dark mode three ways, and only the first is visible in the token's own definition:
 

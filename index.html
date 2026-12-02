@@ -671,6 +671,23 @@
      resolving an alias instead of being the row's own token. */
   .alias-chain-hop { padding-left: 14px; font-size: 12.5px; }
 
+  /* A token whose chrome value differs from its in-content one shows both, labelled. */
+  .realm-value + .realm-value { margin-top: 6px; }
+  .realm-label, .realm-more, .realm-filter { font-family: "Freight Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .realm-label { display: block; font-size: 12px; color: var(--text-muted); }
+  .realm-more { font-size: 13px; margin-top: 6px; padding: 0; border: none; background: none;
+    color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .realm-more::before { content: "\25B8\00A0"; display: inline-block; }
+  .realm-more[aria-expanded="true"]::before { content: "\25BE\00A0"; }
+  .realm-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .realm-more-body { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--border-soft); }
+  .realm-more-body .meta { margin: 4px 0 0; font-size: 12px; }
+  td.preview-col .realm-preview + .realm-preview { margin-top: 6px; }
+  td.preview-col .realm-preview { display: block; }
+  td.preview-col.realm-split { vertical-align: top; }
+  .realm-filter { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+  .realm-filter-on tbody tr:not([data-realm-differs]) { display: none; }
+
   /* Component Tests page: real control mockups built from the resolved
      values above, laid out with this page's own chrome (fonts, --text,
      --border, --bg-raised), same spirit as .preview-* but a full control
@@ -2183,7 +2200,12 @@
   function tokenPreview(path, token, lookup) {
     const raw = themedValue(token);
     if (raw === undefined) return "";
-    const value = substituteAliases(String(raw), lookup, 0);
+    return previewForValue(path, token.$type, substituteAliases(String(raw), lookup, 0));
+  }
+
+  // tokenPreview's drawing half, for a value already fully substituted (resolved/'s rows).
+  function previewForValue(path, type, value) {
+    const token = { $type: type };
     // A leftover {alias} means the real value is genuinely unknown here
     // (see loadComponentTokens's KNOWN GAP) -- drawing a preview from the
     // half-substituted string would be inventing one.
@@ -2225,14 +2247,15 @@
 
   // Same columns as a component page's Design tokens table, including the
   // real "In Figma" answer: figma-check.py now checks base families too.
-  function renderBaseTokenTable(paths, flat, lookup, figmaMap) {
-    const trs = paths.map(path =>
-      `<tr><td><code>${escapeBreakable(path)}</code></td>` +
-      `<td class="value-col">${formatResolvedValue(flat[path], lookup)}</td>` +
-      previewCell(path, flat[path], lookup) +
-      `<td class="css-prop-col"><code>${escapeBreakable(deriveCssVarName(path))}</code></td>` +
-      figmaCheckCell(deriveCssVarName(path), figmaMap) + `</tr>`
-    ).join("");
+  function renderBaseTokenTable(paths, flat, lookup, figmaMap, resolvedRows) {
+    const trs = paths.map(path => {
+      const row = resolvedRows[path];
+      return `<tr${row && realmDiffers(row) ? " data-realm-differs" : ""}><td><code>${escapeBreakable(path)}</code></td>` +
+        `<td class="value-col">${row ? realmValueCell(path, row) : formatResolvedValue(flat[path], lookup)}</td>` +
+        (row ? realmPreviewCell(path, row) : previewCell(path, flat[path], lookup)) +
+        `<td class="css-prop-col"><code>${escapeBreakable(deriveCssVarName(path))}</code></td>` +
+        figmaCheckCell(deriveCssVarName(path), figmaMap) + `</tr>`;
+    }).join("");
     return `<table class="attrs-table base-tokens-table"><thead><tr><th>Token</th><th>Value</th>` +
       `<th>Preview</th><th>CSS custom property</th><th>In Figma</th></tr></thead><tbody>${trs}</tbody></table>`;
   }
@@ -2264,33 +2287,50 @@
 
     titleEl.textContent = family.title;
 
-    if (!tokenPageCache[stem]) {
+    let pageHtml = tokenPageCache[stem];
+    if (!pageHtml) {
       const lookup = await loadBaseTokenLookup();
       const figmaMap = await loadFigmaTokenMap();
-      let html = "";
+      const resolvedRows = await loadResolved("_base.json");
+      const differing = Object.keys(family.flat).filter(path => resolvedRows[path] && realmDiffers(resolvedRows[path])).length;
+      let html = differing
+        ? `<label class="realm-filter"><input type="checkbox" id="realm-filter"${realmFilterOn ? " checked" : ""}> ` +
+          `Only the ${differing} token${differing === 1 ? "" : "s"} whose chrome values differ</label>`
+        : "";
       // Loose top-level tokens first, under no heading of their own: the
       // Token column already spells out each full path, so a heading
       // repeating the family name above them would say nothing new.
-      if (family.loose.length) html += renderBaseTokenTable(orderTokenPaths(family.loose), family.flat, lookup, figmaMap);
+      if (family.loose.length) html += renderBaseTokenTable(orderTokenPaths(family.loose), family.flat, lookup, figmaMap, resolvedRows);
       family.groups.forEach(g => {
         const paths = orderTokenPaths(Object.keys(family.flat).filter(path => tokenGroupOf(stem, path) === g));
         html += `<h2 class="section" id="${groupAnchorId(stem, g)}">${escapeHtml(g)}</h2>`;
-        html += renderBaseTokenTable(paths, family.flat, lookup, figmaMap);
+        html += renderBaseTokenTable(paths, family.flat, lookup, figmaMap, resolvedRows);
       });
-      tokenPageCache[stem] = html;
+      pageHtml = html;
+      // HTML built while resolved/ was unreachable is not kept, so the next visit tries again.
+      if (Object.keys(resolvedRows).length) tokenPageCache[stem] = html;
     }
-    bodyEl.innerHTML = tokenPageCache[stem];
+    bodyEl.innerHTML = pageHtml;
+    if (!inPlace && stem !== realmFilterStem) realmFilterOn = false;
+    realmFilterStem = stem;
+    // A group URL the filter would hide shows that group rather than an empty jump.
+    const target = group && !inPlace && document.getElementById(groupAnchorId(stem, group));
+    if (target && realmFilterOn && target.nextElementSibling && !target.nextElementSibling.querySelector("tr[data-realm-differs]")) {
+      realmFilterOn = false;
+    }
     // Each group heading already has a real URL (/tokens/<family>/<group>);
-    // this makes the heading itself that link.
-    decorateSections(bodyEl, slug => `tokens/${stem}/${slug}`);
+    // applyRealmFilter makes the heading itself that link, for the groups it leaves.
+    applyRealmFilter(bodyEl, stem);
 
     const files = [`token-api/base/${family.stem}.tokens.json`];
     if (await fetchTokenJson(`base/${family.stem}.nova.tokens.json`)) {
       files.push(`token-api/base/${family.stem}.nova.tokens.json`);
     }
-    noteEl.textContent = files.length > 1
-      ? `Loaded live from ${files.join(" and ")}. Both write the same token names, so Nova wins wherever they overlap.`
-      : `Loaded live from ${files[0]}. This family has no .nova sibling.`;
+    const fromResolved = tokenPageCache[stem] === pageHtml;  // cached only when built from resolved/
+    noteEl.textContent = (fromResolved ? "Values from token-api/resolved/_base.json, resolved from " : "Loaded live from ") +
+      (files.length > 1
+        ? `${files.join(" and ")}. Both write the same token names, so Nova wins wherever they overlap.`
+        : `${files[0]}. This family has no .nova sibling.`);
 
     if (inPlace) {
       // Re-rendered the page the reader is already reading. Jumping to the
@@ -2311,6 +2351,36 @@
       window.scrollTo(0, 0);
     }
   }
+
+  // The family page's "differs" filter: module state, so a theme switch's fresh HTML keeps it; a new family resets it.
+  let realmFilterOn = false;
+  let realmFilterStem = null;
+  function applyRealmFilter(bodyEl, stem) {
+    const box = bodyEl.querySelector("#realm-filter");
+    const on = realmFilterOn && !!box;
+    if (box) box.checked = on;
+    bodyEl.classList.toggle("realm-filter-on", on);
+    bodyEl.querySelectorAll("table.base-tokens-table").forEach(table => {
+      const empty = on && !table.querySelector("tr[data-realm-differs]");
+      table.hidden = empty;
+      const heading = table.previousElementSibling;
+      if (heading && heading.tagName === "H2") heading.hidden = empty;
+    });
+    // Cached HTML predates disclosures opened since, so open state is set from openRealmDetails.
+    bodyEl.querySelectorAll(".realm-more").forEach(button => {
+      const open = openRealmDetails.has(button.getAttribute("data-realm-path"));
+      button.setAttribute("aria-expanded", String(open));
+      const body = document.getElementById(button.getAttribute("aria-controls"));
+      if (body) body.hidden = !open;
+    });
+    // The rail lists only the groups and rows the filter leaves.
+    decorateSections(bodyEl, slug => `tokens/${stem}/${slug}`, "h2.section:not([hidden])");
+  }
+  document.addEventListener("change", e => {
+    if (!e.target || e.target.id !== "realm-filter") return;
+    realmFilterOn = e.target.checked;
+    applyRealmFilter(document.getElementById("tokens-body"), realmFilterStem);
+  });
 
   let baseTokenLookupPromise = null;
   // Cached across every component page visit in one session, base tokens
@@ -2527,6 +2597,96 @@
     return `<code>${escapeBreakable(raw)}</code>`;
   }
 
+  // Values come from token-api/resolved/ (its README's "Realms in resolved/"); the resolver above is only the fallback.
+  const REALMS = ["in-content", "chrome", "chrome-native"];
+  const NATIVE_LABEL = "Linux default theme, or an add-on theme (including Alpenglow)";
+  const resolvedFiles = {};
+  function loadResolved(file) {
+    if (!resolvedFiles[file]) {
+      resolvedFiles[file] = fetch(`token-api/resolved/${file}`)
+        .then(r => {
+          if (r.status >= 500) throw new Error(`${r.status}`);  // a server error is retried; a 404 means no such file
+          return r.ok ? r.json() : null;
+        }).then(d => (d && d.tokens) || {})
+        .catch(() => { delete resolvedFiles[file]; return {}; });  // a failed fetch is retried on the next render
+    }
+    return resolvedFiles[file];
+  }
+
+  // The consumer rule: realms[realm][scheme], else dark for dark, else the top level.
+  function realmEntry(row, realm, scheme) {
+    const fromRealm = row.realms && row.realms[realm] && row.realms[realm][scheme];
+    if (fromRealm) return fromRealm;
+    return scheme === "dark" && row.dark ? row.dark : row;
+  }
+
+  function entryKey(e) {
+    return e.declared === false ? `undeclared ${e.via || ""}` : String(e.substituted ?? e.value);
+  }
+
+  // Judged in the scheme the page is showing, so a dark-only difference looks as today in light.
+  function realmView(row) {
+    const scheme = activeTokenTheme();
+    const [ic, ch, nat] = REALMS.map(realm => realmEntry(row, realm, scheme));
+    return { ic, ch, nat, split: entryKey(ic) !== entryKey(ch), native: entryKey(nat) !== entryKey(ch) };
+  }
+
+  function formatEntry(e, shown) {
+    if (e.declared === false) {
+      return `<span class="meta">not set here${e.via ? ` (needs <code>${escapeHtml(e.via)}</code>)` : ""}</span>`;
+    }
+    const hops = (e.chain || []).map(hop => `<div class="alias-chain-hop">&#8618; <code class="token-id">${escapeBreakable(hop)}</code></div>`).join("");
+    return `<code>${escapeBreakable(String(shown ?? e.value))}</code>` + (hops ? `<div class="alias-chain">${hops}</div>` : "");
+  }
+
+  const openRealmDetails = new Set();
+  function realmValueCell(path, row) {
+    const v = realmView(row);
+    if (!v.split && !v.native) return formatEntry(v.ic);
+    const labelled = (label, e) => `<div class="realm-value"><span class="realm-label">${escapeHtml(label)}</span>${formatEntry(e, e.substituted)}</div>`;
+    let html = v.split ? labelled("In-content", v.ic) + labelled("Chrome", v.ch) : formatEntry(v.ic);
+    if (v.native) {
+      const open = openRealmDetails.has(path);
+      const bodyId = `realm-more-${path.replace(/[^\w-]/g, "_")}`;
+      html += `<button type="button" class="realm-more" aria-expanded="${open}" aria-controls="${bodyId}" ` +
+        `data-realm-path="${escapeHtml(path)}" aria-label="Other chrome values for ${escapeHtml(path)}">Other chrome values</button>` +
+        `<div class="realm-more-body" id="${bodyId}"${open ? "" : " hidden"}>${labelled(NATIVE_LABEL, v.nat)}` +
+        `<p class="meta">${v.nat.chain && v.nat.chain.length ? "Alias chain as this repo resolves it. " : ""}` +
+        `An add-on theme can also set some of these values itself.</p></div>`;
+    }
+    return html;
+  }
+
+  // On top of previewForValue's rules: values that only mean something in the page that paints them.
+  const REALM_NO_SWATCH = /currentcolor|var\(|-moz-|\b(inherit|initial|unset|AccentColor|AccentColorText|ActiveText|ButtonBorder|ButtonFace|ButtonText|Canvas|CanvasText|Field|FieldText|GrayText|Highlight|HighlightText|LinkText|Mark|MarkText|SelectedItem|SelectedItemText|VisitedText)\b/i;
+  function realmPreviewCell(path, row) {
+    const v = realmView(row);
+    const plain = e => (e.declared === false ? "" : previewForValue(path, row.type, String(e.substituted ?? e.value)));
+    if (!v.split) return `<td class="preview-col">${plain(v.ic)}</td>`;
+    const one = (label, e) => {
+      const text = e.declared === false ? "" : String(e.substituted ?? e.value);
+      const drawn = REALM_NO_SWATCH.test(text) ? "" : plain(e);
+      return `<span class="realm-preview"><span class="realm-label">${escapeHtml(label)}</span>${drawn || "&nbsp;"}</span>`;
+    };
+    return `<td class="preview-col realm-split">${one("In-content", v.ic)}${one("Chrome", v.ch)}</td>`;
+  }
+
+  function realmDiffers(row) {
+    const v = realmView(row);
+    return v.split || v.native;
+  }
+
+  document.addEventListener("click", e => {
+    const button = e.target.closest && e.target.closest(".realm-more");
+    if (!button) return;
+    const open = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(open));
+    const body = document.getElementById(button.getAttribute("aria-controls"));
+    if (body) body.hidden = !open;
+    const path = button.getAttribute("data-realm-path");
+    if (open) openRealmDetails.add(path); else openRealmDetails.delete(path);
+  });
+
 
   // Shared by the slots, events, methods and CSS parts sections, which are
   // all a name plus an optional description. `format` returns
@@ -2618,9 +2778,15 @@
   // needs no separate "override" column. A property with no token but a
   // real CEM "default" (its literal CSS-set value) shows that instead of a
   // blank Value cell.
-  function renderCssPropertyTable(rows, effectiveTokens, resolveLookup, figmaMap) {
+  function renderCssPropertyTable(rows, effectiveTokens, resolveLookup, figmaMap, resolvedRows) {
     const trs = rows.map(r => {
       const tokenCell = r.tokenPath ? `<code>${escapeBreakable(r.tokenPath)}</code>` : `<span class="meta">not a design token</span>`;
+      const res = r.tokenPath && resolvedRows[r.tokenPath];
+      if (res) {
+        return `<tr><td>${tokenCell}</td><td class="value-col">${realmValueCell(r.tokenPath, res)}</td>` +
+          realmPreviewCell(r.tokenPath, res) +
+          `<td class="css-prop-col"><code>${escapeBreakable(r.name)}</code></td>${figmaCheckCell(r.name, figmaMap)}</tr>`;
+      }
       const valueCell = r.tokenPath ? formatResolvedValue(effectiveTokens[r.tokenPath], resolveLookup)
         : r.default ? `<code>${escapeHtml(r.default)}</code>` : "";
       // A row with no token but a real CEM default still has a real value
@@ -2702,7 +2868,8 @@
   function countBetween(from, next) {
     let n = 0;
     for (let el = from.nextElementSibling; el && el !== next; el = el.nextElementSibling) {
-      n += el.querySelectorAll("tbody tr, li").length;
+      if (el.hidden) continue;
+      n += [...el.querySelectorAll("tbody tr, li")].filter(r => !(r.closest(".realm-filter-on") && r.tagName === "TR" && !r.hasAttribute("data-realm-differs"))).length;
     }
     return n;
   }
@@ -2893,6 +3060,8 @@
     const { flat: novaTokens } = await loadComponentTokens(id, novaTokenLookup, ".nova");
     const effectiveTokens = { ...(componentTokens || {}), ...(novaTokens || {}) };
     const effectiveLookup = novaTokenLookup;
+    // One fetch for both the table and its note, so the note says what the table used.
+    const resolvedRows = await loadResolved(`${id}.json`);
 
     // Title leads with THIS wiki's own name, not the real tag: several ids
     // deliberately share one real tag on purpose (split-button and
@@ -2968,7 +3137,7 @@
       const rows = buildCssPropertyRows(api.cssProperties, effectiveTokens);
       const figmaMap = await loadFigmaTokenMap();
       html += `<h2 class="section">Design tokens</h2>`;
-      html += renderCssPropertyTable(rows, effectiveTokens, effectiveLookup, figmaMap);
+      html += renderCssPropertyTable(rows, effectiveTokens, effectiveLookup, figmaMap, resolvedRows);
       const hasAnyToken = rows.some(r => r.tokenPath);
       if (api.cssProperties && api.cssProperties.length && !hasAnyToken) {
         html += `<p class="meta">No matching entry in token-api/components/ for this component (checked: ${escapeHtml(basenames.join(", "))}). These CSS custom properties are real, but this component's styling is not wired into Firefox's shared design-token source yet, that is a gap in Firefox itself, not a fetch failure here.</p>`;
@@ -3027,8 +3196,9 @@
     if (guidance) src.push(`Guidance API: guidance-api/${id}.json`);
     if (componentTokens && Object.keys(componentTokens).length) src.push(`Token API: token-api/components/{${basenames.join(", ")}}.tokens.json`);
     if (novaTokens && Object.keys(novaTokens).length) src.push(`token-api/components/{${basenames.join(", ")}}.nova.tokens.json`);
+    const values = Object.keys(resolvedRows).length ? ` Token values from token-api/resolved/${id}.json.` : "";
     document.getElementById("dyn-note").textContent =
-      `Loaded live from ${src.join(" and ")}. Not hand-written, this page is a direct render of that data.`;
+      `Loaded live from ${src.join(" and ")}.${values} Not hand-written, this page is a direct render of that data.`;
   }
 
   // `opts.inPlace` marks a re-render of the page the reader is already on

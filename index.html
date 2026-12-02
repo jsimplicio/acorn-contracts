@@ -586,6 +586,8 @@
     h2.section { font-size: 24px; margin-top: 36px; }
     /* Nothing to hang into: #main's padding drops to 16px here. */
     .section-anchor::before { display: none; }
+    /* A display:block table is its own scroll box here, so a sticky header pins inside it, onto row 1. */
+    thead th { position: static; }
   }
   .plain-summary { font-size: 17px; color: var(--text); line-height: 1.5; margin: 16px 0 8px; }
   p { line-height: 1.55; margin: 0 0 22px; }

@@ -203,8 +203,10 @@
     "input-folder": {
       "componentApi": true,
       "guidanceApi": true,
-      "tokenApi": false,
-      "tokenBasenames": [],
+      "tokenApi": true,
+      "tokenBasenames": [
+        "moz-input-folder"
+      ],
       "novaTokenBasenames": []
     },
     "input-number": {

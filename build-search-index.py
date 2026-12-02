@@ -94,9 +94,9 @@ def build():
                 pages[pid]["text"].append(item.get("text", ""))
 
     # A component's token names live on that component's page, so searching
-    # for a token name finds the component that actually uses it. The four
-    # resolved files with no component page (icon, table, opacity,
-    # moz-reorderable-list) have nowhere to land and are skipped.
+    # for a token name finds the component that actually uses it. The three
+    # resolved files with no component page (icon, table, opacity) have
+    # nowhere to land and are skipped.
     for _, data in entries("token-api/resolved/*.json"):
         pid = data.get("id")
         if pid in pages:

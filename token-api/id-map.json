@@ -89,6 +89,9 @@
     "input-color": [
       "moz-input-color"
     ],
+    "input-folder": [
+      "moz-input-folder"
+    ],
     "input-text": [
       "input"
     ],

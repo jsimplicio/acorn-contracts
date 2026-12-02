@@ -11,7 +11,17 @@
       "unresolvedRefs": [
         "border.width",
         "segmented-control.border.color"
-      ]
+      ],
+      "substituted": "1px solid #817f84",
+      "dark": {
+        "value": "{border.width} solid {segmented-control.border.color}",
+        "chain": [],
+        "unresolvedRefs": [
+          "border.width",
+          "segmented-control.border.color"
+        ],
+        "substituted": "1px solid #949297"
+      }
     },
     "moz-segmented-control.border.color": {
       "value": "#817f84",
@@ -19,7 +29,14 @@
       "chain": [
         "border.color.interactive.@base",
         "color.gray.45"
-      ]
+      ],
+      "dark": {
+        "value": "#949297",
+        "chain": [
+          "border.color.interactive.@base",
+          "color.gray.40"
+        ]
+      }
     },
     "moz-segmented-control.border.radius": {
       "value": "calc({button.border.radius} + {focus.outline.width} + {focus.outline.offset} + {border.width})",
@@ -30,7 +47,8 @@
         "focus.outline.width",
         "focus.outline.offset",
         "border.width"
-      ]
+      ],
+      "substituted": "calc(24px + 2px + 2px + 1px)"
     },
     "moz-segmented-control.padding": {
       "value": "0.25rem",

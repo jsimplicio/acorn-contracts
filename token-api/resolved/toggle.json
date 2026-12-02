@@ -17,7 +17,68 @@
       "chain": [
         "button.background.color.active",
         "color.violet-desaturated.30"
-      ]
+      ],
+      "dark": {
+        "value": "#9687c0",
+        "chain": [
+          "button.background.color.active",
+          "color.violet-desaturated.40"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#b6aad9",
+            "chain": [
+              "button.background.color.active",
+              "color.violet-desaturated.30"
+            ]
+          },
+          "dark": {
+            "value": "#9687c0",
+            "chain": [
+              "button.background.color.active",
+              "color.violet-desaturated.40"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 50%, transparent)",
+            "chain": [
+              "button.background.color.active"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #764edd 50%, transparent)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 75%, transparent)",
+            "chain": [
+              "button.background.color.active"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #b89cff 75%, transparent)"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 30%, transparent)",
+            "chain": [
+              "button.background.color.active"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 30%, transparent)",
+            "chain": [
+              "button.background.color.active"
+            ]
+          }
+        }
+      }
     },
     "moz-toggle.background.color.disabled": {
       "value": "transparent",
@@ -33,7 +94,68 @@
       "chain": [
         "button.background.color.hover",
         "color.violet-desaturated.20"
-      ]
+      ],
+      "dark": {
+        "value": "#75669f",
+        "chain": [
+          "button.background.color.hover",
+          "color.violet-desaturated.50"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#d2c8ec",
+            "chain": [
+              "button.background.color.hover",
+              "color.violet-desaturated.20"
+            ]
+          },
+          "dark": {
+            "value": "#75669f",
+            "chain": [
+              "button.background.color.hover",
+              "color.violet-desaturated.50"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 32%, transparent)",
+            "chain": [
+              "button.background.color.hover"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #764edd 32%, transparent)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 55%, transparent)",
+            "chain": [
+              "button.background.color.hover"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #b89cff 55%, transparent)"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.hover"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.hover"
+            ]
+          }
+        }
+      }
     },
     "moz-toggle.background.color.pressed.@base": {
       "value": "#764edd",
@@ -42,7 +164,69 @@
         "button.background.color.primary.@base",
         "color.accent.primary.@base",
         "color.violet.50"
-      ]
+      ],
+      "dark": {
+        "value": "#b89cff",
+        "chain": [
+          "button.background.color.primary.@base",
+          "color.accent.primary.@base",
+          "color.violet.30"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "button.background.color.primary.@base",
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "button.background.color.primary.@base",
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "button.background.color.primary.@base",
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "button.background.color.primary.@base",
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": [
+              "button.background.color.primary.@base",
+              "color.accent.primary.@base"
+            ]
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": [
+              "button.background.color.primary.@base",
+              "color.accent.primary.@base"
+            ]
+          }
+        }
+      }
     },
     "moz-toggle.background.color.pressed.active": {
       "value": "#3e2976",
@@ -51,7 +235,77 @@
         "button.background.color.primary.active",
         "color.accent.primary.active",
         "color.violet.70"
-      ]
+      ],
+      "dark": {
+        "value": "#eaddff",
+        "chain": [
+          "button.background.color.primary.active",
+          "color.accent.primary.active",
+          "color.violet.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#3e2976",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active",
+              "color.violet.70"
+            ]
+          },
+          "dark": {
+            "value": "#eaddff",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active",
+              "color.violet.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#3e2976",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active",
+              "color.violet.70"
+            ]
+          },
+          "dark": {
+            "value": "#eaddff",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active",
+              "color.violet.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, black 20%, {color.accent.primary.@base})",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, black 20%, AccentColor)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, black 20%, {color.accent.primary.@base})",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, black 20%, AccentColor)"
+          }
+        }
+      }
     },
     "moz-toggle.background.color.pressed.disabled": {
       "value": "#75669f",
@@ -59,7 +313,14 @@
       "chain": [
         "button.background.color.primary.disabled",
         "color.violet-desaturated.50"
-      ]
+      ],
+      "dark": {
+        "value": "#9687c0",
+        "chain": [
+          "button.background.color.primary.disabled",
+          "color.violet-desaturated.40"
+        ]
+      }
     },
     "moz-toggle.background.color.pressed.hover": {
       "value": "#5939a8",
@@ -68,7 +329,77 @@
         "button.background.color.primary.hover",
         "color.accent.primary.hover",
         "color.violet.60"
-      ]
+      ],
+      "dark": {
+        "value": "#d4c1ff",
+        "chain": [
+          "button.background.color.primary.hover",
+          "color.accent.primary.hover",
+          "color.violet.20"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#5939a8",
+            "chain": [
+              "button.background.color.primary.hover",
+              "color.accent.primary.hover",
+              "color.violet.60"
+            ]
+          },
+          "dark": {
+            "value": "#d4c1ff",
+            "chain": [
+              "button.background.color.primary.hover",
+              "color.accent.primary.hover",
+              "color.violet.20"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#5939a8",
+            "chain": [
+              "button.background.color.primary.hover",
+              "color.accent.primary.hover",
+              "color.violet.60"
+            ]
+          },
+          "dark": {
+            "value": "#d4c1ff",
+            "chain": [
+              "button.background.color.primary.hover",
+              "color.accent.primary.hover",
+              "color.violet.20"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, black 10%, {color.accent.primary.@base})",
+            "chain": [
+              "button.background.color.primary.hover",
+              "color.accent.primary.hover"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, black 10%, AccentColor)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, black 10%, {color.accent.primary.@base})",
+            "chain": [
+              "button.background.color.primary.hover",
+              "color.accent.primary.hover"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, black 10%, AccentColor)"
+          }
+        }
+      }
     },
     "moz-toggle.border.color.@base": {
       "value": "#817f84",
@@ -76,7 +407,14 @@
       "chain": [
         "border.color.interactive.@base",
         "color.gray.45"
-      ]
+      ],
+      "dark": {
+        "value": "#949297",
+        "chain": [
+          "border.color.interactive.@base",
+          "color.gray.40"
+        ]
+      }
     },
     "moz-toggle.border.color.active": {
       "value": "#67666a",
@@ -84,7 +422,14 @@
       "chain": [
         "border.color.interactive.active",
         "color.gray.50"
-      ]
+      ],
+      "dark": {
+        "value": "#e3e2e7",
+        "chain": [
+          "border.color.interactive.active",
+          "color.gray.15"
+        ]
+      }
     },
     "moz-toggle.border.color.disabled": {
       "value": "#c7c6cb",
@@ -92,7 +437,14 @@
       "chain": [
         "border.color.interactive.disabled",
         "color.gray.25"
-      ]
+      ],
+      "dark": {
+        "value": "#515054",
+        "chain": [
+          "border.color.interactive.disabled",
+          "color.gray.55"
+        ]
+      }
     },
     "moz-toggle.border.color.hover": {
       "value": "#67666a",
@@ -100,7 +452,14 @@
       "chain": [
         "border.color.interactive.hover",
         "color.gray.50"
-      ]
+      ],
+      "dark": {
+        "value": "#d6d5da",
+        "chain": [
+          "border.color.interactive.hover",
+          "color.gray.20"
+        ]
+      }
     },
     "moz-toggle.border.radius": {
       "value": "9999px",
@@ -123,7 +482,15 @@
         "toggle.border.color.@base",
         "border.color.interactive.@base",
         "color.gray.45"
-      ]
+      ],
+      "dark": {
+        "value": "#949297",
+        "chain": [
+          "toggle.border.color.@base",
+          "border.color.interactive.@base",
+          "color.gray.40"
+        ]
+      }
     },
     "moz-toggle.dot.background.color.active": {
       "value": "#67666a",
@@ -132,7 +499,15 @@
         "toggle.border.color.active",
         "border.color.interactive.active",
         "color.gray.50"
-      ]
+      ],
+      "dark": {
+        "value": "#e3e2e7",
+        "chain": [
+          "toggle.border.color.active",
+          "border.color.interactive.active",
+          "color.gray.15"
+        ]
+      }
     },
     "moz-toggle.dot.background.color.disabled": {
       "value": "#161423",
@@ -141,7 +516,15 @@
         "button.text.color.disabled",
         "button.text.color.@base",
         "color.violet.90"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "button.text.color.disabled",
+          "button.text.color.@base",
+          "color.gray.0"
+        ]
+      }
     },
     "moz-toggle.dot.background.color.hover": {
       "value": "#67666a",
@@ -150,7 +533,15 @@
         "toggle.border.color.hover",
         "border.color.interactive.hover",
         "color.gray.50"
-      ]
+      ],
+      "dark": {
+        "value": "#d6d5da",
+        "chain": [
+          "toggle.border.color.hover",
+          "border.color.interactive.hover",
+          "color.gray.20"
+        ]
+      }
     },
     "moz-toggle.dot.background.color.on-pressed.@base": {
       "value": "#ffffff",
@@ -158,7 +549,64 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        }
+      }
     },
     "moz-toggle.dot.background.color.on-pressed.disabled": {
       "value": "#ffffff",
@@ -167,7 +615,15 @@
         "button.text.color.primary.disabled",
         "button.text.color.primary.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "button.text.color.primary.disabled",
+          "button.text.color.primary.@base",
+          "color.gray.70"
+        ]
+      }
     },
     "moz-toggle.dot.height": {
       "value": "calc({toggle.height} - 2 * {toggle.dot.margin} - 2 * {toggle.border.width})",
@@ -177,7 +633,8 @@
         "toggle.height",
         "toggle.dot.margin",
         "toggle.border.width"
-      ]
+      ],
+      "substituted": "calc(16px - 2 * 1px - 2 * 1px)"
     },
     "moz-toggle.dot.margin": {
       "value": "1px",
@@ -192,7 +649,8 @@
         "toggle.width",
         "toggle.dot.margin",
         "toggle.dot.width"
-      ]
+      ],
+      "substituted": "calc(32px - 2 * 1px - 2px - calc(16px - 2 * 1px - 2 * 1px))"
     },
     "moz-toggle.dot.width": {
       "value": "calc({toggle.height} - 2 * {toggle.dot.margin} - 2 * {toggle.border.width})",
@@ -204,7 +662,8 @@
         "toggle.height",
         "toggle.dot.margin",
         "toggle.border.width"
-      ]
+      ],
+      "substituted": "calc(16px - 2 * 1px - 2 * 1px)"
     },
     "moz-toggle.height": {
       "value": "16px",

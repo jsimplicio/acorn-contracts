@@ -30,7 +30,7 @@ SKIP = {"schema.json", "drift-manifest.json", "sync-manifest.json",
 # shape may change at any time and is not to be treated as stable, which is
 # the honest position while nothing consumes this and fields are still
 # landing. See the Versioning note in README.md for what 1.0.0 would mean.
-SCHEMA_VERSION = "0.1.0"
+SCHEMA_VERSION = "0.2.0"
 
 APIS = {
     "componentApi": "component-api/<id>.json",

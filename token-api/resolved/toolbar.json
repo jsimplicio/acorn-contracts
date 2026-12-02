@@ -7,14 +7,106 @@
     "toolbar.background.color": {
       "value": "rgba(255, 255, 255, 0.4)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "rgba(0, 0, 0, 0.2)",
+        "chain": []
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "rgba(255, 255, 255, 0.4)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgba(0, 0, 0, 0.2)",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "rgba(255, 255, 255, 0.4)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgba(0, 0, 0, 0.2)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, -moz-dialog 85%, {color.white.@base})",
+            "chain": [],
+            "unresolvedRefs": [
+              "color.white.@base"
+            ],
+            "substituted": "color-mix(in srgb, -moz-dialog 85%, #ffffff)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, -moz-dialog 85%, {color.white.@base})",
+            "chain": [],
+            "unresolvedRefs": [
+              "color.white.@base"
+            ],
+            "substituted": "color-mix(in srgb, -moz-dialog 85%, #ffffff)"
+          }
+        }
+      }
     },
     "toolbar.field.background.color.@base": {
       "value": "oklch(1 0 0 / 40%)",
       "type": "color",
       "chain": [
         "color.white.alpha.40"
-      ]
+      ],
+      "dark": {
+        "value": "oklch(0 0 0 / 20%)",
+        "chain": [
+          "color.black.alpha.20"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "oklch(1 0 0 / 40%)",
+            "chain": [
+              "color.white.alpha.40"
+            ]
+          },
+          "dark": {
+            "value": "oklch(0 0 0 / 20%)",
+            "chain": [
+              "color.black.alpha.20"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "oklch(1 0 0 / 40%)",
+            "chain": [
+              "color.white.alpha.40"
+            ]
+          },
+          "dark": {
+            "value": "oklch(0 0 0 / 20%)",
+            "chain": [
+              "color.black.alpha.20"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "rgba(0, 0, 0, 0.05)",
+            "chain": []
+          },
+          "dark": {
+            "value": "oklch(0 0 0 / 30%)",
+            "chain": [
+              "color.black.alpha.30"
+            ]
+          }
+        }
+      }
     },
     "toolbar.field.background.color.focus": {
       "value": "#ffffff",
@@ -22,14 +114,115 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "Field",
+            "chain": []
+          },
+          "dark": {
+            "value": "Field",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbar.field.border.color.@base": {
       "value": "#d6d5da",
       "type": "color",
       "chain": [
         "color.gray.20"
-      ]
+      ],
+      "dark": {
+        "value": "#3f3e42",
+        "chain": [
+          "color.gray.60"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#d6d5da",
+            "chain": [
+              "color.gray.20"
+            ]
+          },
+          "dark": {
+            "value": "#3f3e42",
+            "chain": [
+              "color.gray.60"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#d6d5da",
+            "chain": [
+              "color.gray.20"
+            ]
+          },
+          "dark": {
+            "value": "#3f3e42",
+            "chain": [
+              "color.gray.60"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "transparent",
+            "chain": [
+              "border.color.transparent"
+            ]
+          },
+          "dark": {
+            "value": "transparent",
+            "chain": [
+              "border.color.transparent"
+            ]
+          }
+        }
+      }
     },
     "toolbar.field.border.color.focus": {
       "value": "#764edd",
@@ -38,14 +231,124 @@
         "focus.outline.color",
         "color.accent.primary.@base",
         "color.violet.50"
-      ]
+      ],
+      "dark": {
+        "value": "#b89cff",
+        "chain": [
+          "focus.outline.color",
+          "color.accent.primary.@base",
+          "color.violet.30"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "focus.outline.color",
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "focus.outline.color",
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "focus.outline.color",
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "focus.outline.color",
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, {focus.outline.color} 50%, transparent)",
+            "chain": [],
+            "unresolvedRefs": [
+              "focus.outline.color"
+            ],
+            "substituted": "color-mix(in srgb, AccentColor 50%, transparent)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, {focus.outline.color} 50%, transparent)",
+            "chain": [],
+            "unresolvedRefs": [
+              "focus.outline.color"
+            ],
+            "substituted": "color-mix(in srgb, AccentColor 50%, transparent)"
+          }
+        }
+      }
     },
     "toolbar.field.text.color.@base": {
       "value": "#3e315f",
       "type": "color",
       "chain": [
         "color.violet-desaturated.70"
-      ]
+      ],
+      "dark": {
+        "value": "#e7e1f8",
+        "chain": [
+          "color.violet-desaturated.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#3e315f",
+            "chain": [
+              "color.violet-desaturated.70"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#3e315f",
+            "chain": [
+              "color.violet-desaturated.70"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "inherit",
+            "chain": []
+          },
+          "dark": {
+            "value": "inherit",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbar.field.text.color.focus": {
       "value": "#3e315f",
@@ -53,7 +356,58 @@
       "chain": [
         "toolbar.field.text.color.@base",
         "color.violet-desaturated.70"
-      ]
+      ],
+      "dark": {
+        "value": "#e7e1f8",
+        "chain": [
+          "toolbar.field.text.color.@base",
+          "color.violet-desaturated.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#3e315f",
+            "chain": [
+              "toolbar.field.text.color.@base",
+              "color.violet-desaturated.70"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbar.field.text.color.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#3e315f",
+            "chain": [
+              "toolbar.field.text.color.@base",
+              "color.violet-desaturated.70"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbar.field.text.color.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "FieldText",
+            "chain": []
+          },
+          "dark": {
+            "value": "FieldText",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbar.padding.inline": {
       "value": "6px",
@@ -65,7 +419,53 @@
       "type": "color",
       "chain": [
         "color.gray.100"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "color.gray.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#15141a",
+            "chain": [
+              "color.gray.100"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#15141a",
+            "chain": [
+              "color.gray.100"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-dialogtext",
+            "chain": []
+          },
+          "dark": {
+            "value": "-moz-dialogtext",
+            "chain": []
+          }
+        }
+      }
     }
   }
 }

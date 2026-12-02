@@ -10,7 +10,57 @@
       "type": "color",
       "chain": [
         "color.violet-desaturated.20"
-      ]
+      ],
+      "dark": {
+        "value": "#3f3e42",
+        "chain": [
+          "color.gray.60"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#d2c8ec",
+            "chain": [
+              "color.violet-desaturated.20"
+            ]
+          },
+          "dark": {
+            "value": "#3f3e42",
+            "chain": [
+              "color.gray.60"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#d2c8ec",
+            "chain": [
+              "color.violet-desaturated.20"
+            ]
+          },
+          "dark": {
+            "value": "#3f3e42",
+            "chain": [
+              "color.gray.60"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 24%, transparent)",
+            "chain": [
+              "border.color.deemphasized.@base"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 24%, transparent)",
+            "chain": [
+              "border.color.deemphasized.@base"
+            ]
+          }
+        }
+      }
     },
     "info-bar.margin": {
       "value": "0",

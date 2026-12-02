@@ -11,7 +11,71 @@
         "popup.background.color",
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "popup.background.color",
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "popup.background.color",
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "popup.background.color",
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "popup.background.color",
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "popup.background.color",
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "popup.background.color",
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "popup.background.color",
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        }
+      }
     },
     "dialog.border.color": {
       "value": "color-mix(in srgb, currentColor 24%, transparent)",
@@ -39,7 +103,20 @@
       "unresolvedRefs": [
         "box-shadow.color.lighter.layer-1",
         "box-shadow.color.lighter.layer-2"
-      ]
+      ],
+      "substituted": "0 0.375px 1.5px rgba(0, 0, 0, 0.02), 0 3px 12px rgba(0, 0, 0, 0.04)",
+      "dark": {
+        "value": "0 0.375px 1.5px {box-shadow.color.lighter.layer-1}, 0 3px 12px {box-shadow.color.lighter.layer-2}",
+        "chain": [
+          "popup.box.shadow",
+          "box-shadow.level-3"
+        ],
+        "unresolvedRefs": [
+          "box-shadow.color.lighter.layer-1",
+          "box-shadow.color.lighter.layer-2"
+        ],
+        "substituted": "0 0.375px 1.5px rgba(0, 0, 0, 0.06), 0 3px 12px rgba(0, 0, 0, 0.12)"
+      }
     },
     "dialog.padding": {
       "value": "1rem",

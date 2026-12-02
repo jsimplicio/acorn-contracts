@@ -12,7 +12,39 @@
     "tabs-navbar.separator.style": {
       "value": "none",
       "type": null,
-      "chain": []
+      "chain": [],
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "none",
+            "chain": []
+          },
+          "dark": {
+            "value": "none",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "none",
+            "chain": []
+          },
+          "dark": {
+            "value": "none",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "solid",
+            "chain": []
+          },
+          "dark": {
+            "value": "solid",
+            "chain": []
+          }
+        }
+      }
     }
   }
 }

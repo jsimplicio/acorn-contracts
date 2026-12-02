@@ -12,7 +12,49 @@
     "toolbarbutton.background.color.active": {
       "value": "rgba(117, 102, 159, 0.4)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "rgba(182, 170, 217, 0.4)",
+        "chain": []
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "rgba(117, 102, 159, 0.4)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgba(182, 170, 217, 0.4)",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "rgba(117, 102, 159, 0.4)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgba(182, 170, 217, 0.4)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 30%, transparent)",
+            "chain": [
+              "button.background.color.ghost.active",
+              "button.background.color.active"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 30%, transparent)",
+            "chain": [
+              "button.background.color.ghost.active",
+              "button.background.color.active"
+            ]
+          }
+        }
+      }
     },
     "toolbarbutton.background.color.disabled": {
       "value": "transparent",
@@ -24,14 +66,62 @@
     "toolbarbutton.background.color.hover": {
       "value": "rgba(117, 102, 159, 0.25)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "rgba(182, 170, 217, 0.25)",
+        "chain": []
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "rgba(117, 102, 159, 0.25)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgba(182, 170, 217, 0.25)",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "rgba(117, 102, 159, 0.25)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgba(182, 170, 217, 0.25)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.ghost.hover",
+              "button.background.color.hover"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.ghost.hover",
+              "button.background.color.hover"
+            ]
+          }
+        }
+      }
     },
     "toolbarbutton.badge.background.color": {
       "value": "#961e3d",
       "type": "color",
       "chain": [
         "color.red.60"
-      ]
+      ],
+      "dark": {
+        "value": "#ed566e",
+        "chain": [
+          "color.red.40"
+        ]
+      }
     },
     "toolbarbutton.badge.font.size": {
       "value": "10px",
@@ -76,7 +166,53 @@
       "type": "color",
       "chain": [
         "color.violet-desaturated.50"
-      ]
+      ],
+      "dark": {
+        "value": "#e7e1f8",
+        "chain": [
+          "color.violet-desaturated.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#75669f",
+            "chain": [
+              "color.violet-desaturated.50"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#75669f",
+            "chain": [
+              "color.violet-desaturated.50"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": []
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbarbutton.icon.fill.active": {
       "value": "#75669f",
@@ -84,7 +220,62 @@
       "chain": [
         "toolbarbutton.icon.fill.@base",
         "color.violet-desaturated.50"
-      ]
+      ],
+      "dark": {
+        "value": "#e7e1f8",
+        "chain": [
+          "toolbarbutton.icon.fill.@base",
+          "color.violet-desaturated.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#75669f",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.50"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#75669f",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.50"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "toolbarbutton.icon.fill.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "toolbarbutton.icon.fill.@base"
+            ]
+          }
+        }
+      }
     },
     "toolbarbutton.icon.fill.attention.@base": {
       "value": "#764edd",
@@ -92,14 +283,111 @@
       "chain": [
         "color.accent.primary.@base",
         "color.violet.50"
-      ]
+      ],
+      "dark": {
+        "value": "#b89cff",
+        "chain": [
+          "color.accent.primary.@base",
+          "color.violet.30"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": []
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbarbutton.icon.fill.attention.text": {
       "value": "#d6d5da",
       "type": "color",
       "chain": [
         "color.gray.20"
-      ]
+      ],
+      "dark": {
+        "value": "#121114",
+        "chain": [
+          "color.gray.90"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#d6d5da",
+            "chain": [
+              "color.gray.20"
+            ]
+          },
+          "dark": {
+            "value": "#121114",
+            "chain": [
+              "color.gray.90"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#d6d5da",
+            "chain": [
+              "color.gray.20"
+            ]
+          },
+          "dark": {
+            "value": "#121114",
+            "chain": [
+              "color.gray.90"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColorText",
+            "chain": []
+          },
+          "dark": {
+            "value": "AccentColorText",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbarbutton.icon.fill.disabled": {
       "value": "#75669f",
@@ -107,7 +395,62 @@
       "chain": [
         "toolbarbutton.icon.fill.@base",
         "color.violet-desaturated.50"
-      ]
+      ],
+      "dark": {
+        "value": "#e7e1f8",
+        "chain": [
+          "toolbarbutton.icon.fill.@base",
+          "color.violet-desaturated.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#75669f",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.50"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#75669f",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.50"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "toolbarbutton.icon.fill.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "toolbarbutton.icon.fill.@base"
+            ]
+          }
+        }
+      }
     },
     "toolbarbutton.icon.fill.hover": {
       "value": "#75669f",
@@ -115,7 +458,62 @@
       "chain": [
         "toolbarbutton.icon.fill.@base",
         "color.violet-desaturated.50"
-      ]
+      ],
+      "dark": {
+        "value": "#e7e1f8",
+        "chain": [
+          "toolbarbutton.icon.fill.@base",
+          "color.violet-desaturated.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#75669f",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.50"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#75669f",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.50"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbarbutton.icon.fill.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "toolbarbutton.icon.fill.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "toolbarbutton.icon.fill.@base"
+            ]
+          }
+        }
+      }
     },
     "toolbarbutton.opacity.disabled": {
       "value": "0.4",
@@ -129,7 +527,8 @@
       "unresolvedRefs": [
         "border.width",
         "toolbarbutton.outline.color.@base"
-      ]
+      ],
+      "substituted": "1px solid transparent"
     },
     "toolbarbutton.outline.color.@base": {
       "value": "transparent",

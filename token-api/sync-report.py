@@ -80,6 +80,11 @@ def resolved_index(load):
     return out
 
 
+def same_top(old, new):
+    """Whether a resolved row's top-level value and chain are unchanged; dark and realms are not shown yet."""
+    return (old.get("value"), old.get("chain")) == (new.get("value"), new.get("chain"))
+
+
 def resolved_key(stem, path):
     base = stem[: -len(".nova")] if stem.endswith(".nova") else stem
     return f"{base}.{'.'.join(s for s in path.split('.') if s != 'nova')}"
@@ -114,7 +119,7 @@ def collect():
                 "marker": marker, "stem": stem, "path": path, "fields": field_diffs(old.get(path), new.get(path)),
                 "res_old": old_res.get(key), "res_new": new_res.get(key), "via": False})
     for key in sorted(set(old_res) | set(new_res)):
-        if key in seen or old_res.get(key) == new_res.get(key) or key not in old_res or key not in new_res:
+        if key in seen or key not in old_res or key not in new_res or same_top(old_res[key], new_res[key]):
             continue
         stem, _, path = key.partition(".")
         groups.setdefault(owner_label(stem, "", id_map), []).append({

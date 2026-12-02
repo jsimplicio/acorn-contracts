@@ -14,17 +14,31 @@
       "type": "color",
       "chain": [
         "color.green.50"
-      ]
+      ],
+      "dark": {
+        "value": "#90e3c6",
+        "chain": [
+          "color.green.20"
+        ]
+      }
     },
     "moz-badge.border.color.@base": {
       "value": "rgba(21, 20, 26, 0.4)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "rgba(251, 251, 254, 0.4)",
+        "chain": []
+      }
     },
     "moz-badge.border.color.filled": {
       "value": "rgba(251, 251, 254, 0.4)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "rgba(21, 20, 26, 0.4)",
+        "chain": []
+      }
     },
     "moz-badge.border.radius": {
       "value": "9999px",
@@ -57,7 +71,8 @@
       "unresolvedRefs": [
         "space.xsmall",
         "space.xxsmall"
-      ]
+      ],
+      "substituted": "calc(0.25rem + 0.125rem)"
     },
     "moz-badge.text.color.@base": {
       "value": "#180e30",
@@ -65,7 +80,62 @@
       "chain": [
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "moz-badge.text.color.filled": {
       "value": "#ffffff",
@@ -73,7 +143,62 @@
       "chain": [
         "button.text.color.primary.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "button.text.color.primary.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "button.text.color.primary.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "button.text.color.primary.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "button.text.color.primary.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "button.text.color.primary.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColorText",
+            "chain": [
+              "button.text.color.primary.@base"
+            ]
+          },
+          "dark": {
+            "value": "AccentColorText",
+            "chain": [
+              "button.text.color.primary.@base"
+            ]
+          }
+        }
+      }
     }
   }
 }

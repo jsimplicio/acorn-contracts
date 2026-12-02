@@ -11,13 +11,17 @@ $value to a literal, alias by alias, recording the hop chain.
 
 This is a convenience export, not a new source of truth: base/, components/,
 and id-map.json (written by sync.py, by hand, respectively) remain the real
-data. Re-run this any time those change.
+data, with sync-manifest.json's source_paths saying which files are
+per-component sheets. Re-run this any time those change.
 
     python3 token-api/resolve.py
 
 Writes one token-api/resolved/<id>.json per id that id-map.json's
 "foundational" list or "map" actually resolves to a real file for (an id
-with no real token coverage gets no output file, not an empty one).
+with no real token coverage gets no output file, not an empty one), and
+resolved/_base.json for the base tokens. Each row also gets `dark` and
+`realms` where its in-content dark or its chrome values differ (see the
+README's "Realms in resolved/").
 """
 
 import json
@@ -220,7 +224,7 @@ def load_basename_into(basename, lookup, effective):
         effective.update(nova)
 
 
-def resolve_component(id_, entry, base_lookup):
+def resolve_component(id_, entry, base_lookup, index):
     """Steps 3-4: this id's own files (non-nova then nova, nova winning),
     merged into a copy of the base lookup, then every one of its own real
     tokens resolved against that merged lookup.
@@ -286,7 +290,263 @@ def resolve_component(id_, entry, base_lookup):
         refs = ALIAS_REF_RE.findall(value) if isinstance(value, str) else []
         if refs:
             resolved[path]["unresolvedRefs"] = list(dict.fromkeys(refs))
+        add_realms(path, resolved[path], index, effective_value(token))
     return resolved
+
+
+# Realms: per realm and scheme, as upstream's desktop-format/*.mjs builds them; realm-check.py checks it.
+REALMS = ("in-content", "chrome", "chrome-native")
+SCHEMES = ("light", "dark")
+# token-paths.mjs: files here are per-component sheets, not global tokens.
+COMPONENT_ROOTS = ("toolkit/content/widgets/", "browser/themes/shared/")
+LIGHT_DARK_RE = re.compile(r"(?<![\w-])light-dark\(", re.IGNORECASE)
+# Keys a theme-keyed value may hold; any other fails the run rather than being ignored.
+THEME_KEYS = {"default", "light", "dark", "brand", "platform", "nativeTheme", "browserTheme",
+              "forcedColors", "prefersContrast", "nova", "comment"}
+
+
+class RealmError(Exception):
+    """The token data holds something the realm picker does not model."""
+
+
+def css_name(path):
+    """A token path's CSS custom property name, as upstream's build writes it."""
+    parts = [p for p in path.split(".") if p != "@base"]
+    if parts[0].startswith("moz-"):
+        parts[0] = parts[0][len("moz-"):]
+    return "--" + "-".join(parts)
+
+
+def load_realm_index():
+    """{css name: {"component", "base", "nova"}}, each pass's raw value read from the token files."""
+    sources = json.loads((SCRIPT_DIR / "sync-manifest.json").read_text(encoding="utf-8"))["source_paths"]
+    index = {}
+    for folder in ("base", "components"):
+        for f in sorted((SCRIPT_DIR / folder).glob("*.tokens.json")):
+            rel = f"{folder}/{f.name}"
+            stem = f.name.split(".")[0]
+            in_nova_file = ".nova." in f.name
+            component = sources.get(rel, "").startswith(COMPONENT_ROOTS)
+            flat = {}
+            flatten(json.loads(f.read_text(encoding="utf-8")), [stem], flat)
+            for path, token in flat.items():
+                ext = token.get("$extensions") or {}
+                raw = ext.get("org.mozilla.themes", token["$value"])
+                css = css_name(path)
+                entry = index.setdefault(css, {"component": component, "base": None, "nova": None, "files": {}})
+
+                def claim(pass_, value):
+                    if entry["files"].setdefault(pass_, rel) != rel or entry[pass_] is not None:
+                        raise RealmError(f"{css} declared twice in the {pass_} pass ({entry['files'][pass_]}, {rel})")
+                    entry[pass_] = value
+
+                if in_nova_file:
+                    claim("nova", raw)
+                    continue
+                if not (ext.get("org.mozilla.meta") or {}).get("override"):
+                    claim("base", raw)
+                # should-skip-token.mjs keeps a token for the Nova pass when its value has a nova key.
+                if isinstance(raw, dict) and raw.get("nova") is not None:
+                    nova = raw["nova"].get("value") if isinstance(raw["nova"], dict) else None
+                    claim("nova", nova if _truthy(nova) else raw)
+    return index
+
+
+def _emit(value):
+    """formatToken: the template a layer declares from this value, or None."""
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (str, int, float)):
+        return value
+    if not isinstance(value, dict):
+        return None
+    if _truthy(value.get("default")):
+        return value["default"]
+    if _truthy(value.get("light")) and _truthy(value.get("dark")):
+        return ("light-dark", value["light"], value["dark"])
+    return None
+
+
+def _value_object(root):
+    """get-browser-theme-value.mjs's getValueObject."""
+    if isinstance(root, dict) and _truthy(root.get("light")):
+        return {"light": root["light"], "dark": root.get("dark")}
+    return {"default": root.get("default") if isinstance(root, dict) else None}
+
+
+def _candidates(value, component, realm):
+    """The pass's declarations for this realm, lowest-ranked first, as upstream's layers and file order."""
+    if not isinstance(value, dict):
+        return [value]
+    if set(value) - THEME_KEYS:
+        raise RealmError(f"unknown theme keys {sorted(set(value) - THEME_KEYS)} in {value!r}")
+    if any(v == {} or v == [] for v in value.values()):
+        raise RealmError(f"an empty object in {value!r}, which JS treats as truthy and _truthy does not")
+    native = value.get("nativeTheme")
+    if component:
+        # A component sheet emits its browser-theme layer for every token (get-token-css.mjs).
+        if not _truthy(native):
+            return [value] + ([value.get("browserTheme")] if realm != "chrome-native" else [])
+        return [native] + ([_value_object(value)] if realm != "chrome-native" else [])
+    if realm == "in-content":
+        return [value, value.get("brand")]
+    if _truthy(native):
+        platform = {"default": native,
+                    "browserTheme": _value_object(value["platform"] if _truthy(value.get("platform")) else value)}
+    else:
+        platform = value.get("platform")
+    out = [value, platform]
+    if realm == "chrome" and isinstance(platform, dict):
+        out.append(platform.get("browserTheme"))
+    return out
+
+
+def realm_pick(index, css, realm):
+    """The winning template for css in realm, light-dark kept, or None if nothing declares it."""
+    entry = index.get(css)
+    if entry is None:
+        raise RealmError(f"no token named {css}")
+    best = None
+    for pass_ in ("base", "nova"):
+        if entry[pass_] is None:
+            continue
+        for candidate in _candidates(entry[pass_], entry["component"], realm):
+            emitted = _emit(candidate)
+            if emitted is not None:
+                best = emitted
+    return best
+
+
+def split_scheme(template, scheme):
+    """template for one scheme: a light-dark pair picked, and literal light-dark() split in its text."""
+    if isinstance(template, tuple):
+        template = template[1] if scheme == "light" else template[2]
+    if not isinstance(template, str):
+        return template
+    out, i = [], 0
+    while True:
+        m = LIGHT_DARK_RE.search(template, i)
+        if m is None:
+            out.append(template[i:])
+            return "".join(out)
+        out.append(template[i:m.start()])
+        k, level, commas = m.end(), 1, []
+        while k < len(template) and level:
+            level += {"(": 1, ")": -1}.get(template[k], 0)
+            if template[k] == "," and level == 1:
+                commas.append(k)
+            k += 1
+        if level or len(commas) != 1:
+            raise RealmError(f"light-dark() without exactly two arguments in {template!r}")
+        args = (template[m.end():commas[0]], template[commas[0] + 1:k - 1])
+        out.append(split_scheme(args[scheme == "dark"].strip(), scheme))
+        i = k
+
+
+def _refs(template):
+    """The {refs} in a template, both schemes, in text order."""
+    if isinstance(template, tuple):
+        return _refs(template[1]) + _refs(template[2])
+    return ALIAS_REF_RE.findall(template) if isinstance(template, str) else []
+
+
+def _dangling(index, template, realm, depth=0):
+    """The first ref, depth-first in text order, that nothing declares in realm, or None."""
+    if depth > MAX_DEPTH:
+        raise RealmError(f"reference depth over {MAX_DEPTH} in {template!r}")
+    for ref in _refs(template):
+        target = realm_pick(index, css_name(ref), realm)
+        if target is None:
+            return css_name(ref)
+        deeper = _dangling(index, target, realm, depth + 1)
+        if deeper:
+            return deeper
+    return None
+
+
+def realm_entry(index, css, realm, scheme):
+    """A resolved/ entry for css in one realm and scheme."""
+    template = realm_pick(index, css, realm)
+    if template is None:
+        return {"value": None, "declared": False}
+    return entry_from_template(index, template, realm, scheme)
+
+
+def entry_from_template(index, template, realm, scheme):
+    """A resolved/ entry for a declared template: aliases followed, refs listed and substituted."""
+    via = _dangling(index, template, realm)
+    if via:
+        return {"value": None, "declared": False, "via": via}
+    value, chain = split_scheme(template, scheme), []
+    while isinstance(value, str) and ALIAS_RE.match(value):
+        if len(chain) > MAX_DEPTH:
+            raise RealmError(f"alias chain over {MAX_DEPTH} from {template!r}")
+        ref = ALIAS_RE.match(value).group(1)
+        chain.append(ref)
+        value = split_scheme(realm_pick(index, css_name(ref), realm), scheme)
+    entry = {"value": value, "chain": chain}
+    refs = list(dict.fromkeys(ALIAS_REF_RE.findall(value))) if isinstance(value, str) else []
+    if refs:
+        entry["unresolvedRefs"] = refs
+        entry["substituted"] = realm_substitute(index, value, realm, scheme)
+    return entry
+
+
+def realm_substitute(index, value, realm, scheme):
+    """value with every {ref} replaced by its own fully substituted value in this realm and scheme."""
+    def one(m):
+        e = realm_entry(index, css_name(m.group(1)), realm, scheme)
+        inner = e.get("substituted", e["value"])
+        if isinstance(inner, float) and inner.is_integer():
+            inner = int(inner)  # as JS writes a number into a string
+        return inner if isinstance(inner, str) else json.dumps(inner)
+    return ALIAS_REF_RE.sub(one, value)
+
+
+def _differs_key(entry):
+    if entry.get("declared") is False:
+        return ("undeclared", entry.get("via"))
+    return str(entry.get("substituted", entry["value"]))
+
+
+def add_realms(path, row, index, value):
+    """Give row its dark and realms blocks where they differ; fail where the picker disagrees with row."""
+    if isinstance(row["value"], str) and "(unresolved)" in row["value"]:
+        return  # a ref this repo's id-map cannot reach: today's top level only
+    css = css_name(path)
+    entries = {(r, s): realm_entry(index, css, r, s) for r in REALMS for s in SCHEMES}
+    if all(e.get("declared") is False and "via" not in e for e in entries.values()):
+        # Undeclared in every realm (moz-toggle's *.disabled): dark from $value, as the site resolves it.
+        dark = entry_from_template(index, value, "in-content", "dark")
+        if _differs_key(dark) != _differs_key(row):
+            row["dark"] = dark
+        return
+    light = entries[("in-content", "light")]
+    if (light.get("value"), light.get("chain")) != (row["value"], row["chain"]):
+        raise RealmError(f"{path}: in-content light {light!r} is not the top-level {row['value']!r} {row['chain']!r}")
+    if "substituted" in light:
+        row["substituted"] = light["substituted"]
+    keys = {k: _differs_key(e) for k, e in entries.items()}
+    if keys[("in-content", "dark")] != keys[("in-content", "light")]:
+        row["dark"] = entries[("in-content", "dark")]
+    if any(keys[(r, s)] != keys[("in-content", s)] for r in REALMS for s in SCHEMES):
+        row["realms"] = {r: {s: entries[(r, s)] for s in SCHEMES} for r in REALMS}
+
+
+def resolve_base(base_lookup, index):
+    """Every base token's top-level entry, keyed <stem>.<path> like the component files."""
+    out = {}
+    for f in sorted((SCRIPT_DIR / "base").glob("*.tokens.json")):
+        stem = f.name.split(".")[0]
+        for path in load_and_flatten(f"base/{f.name}", stem_override=stem):
+            token = base_lookup[path]
+            value, chain = resolve_alias(effective_value(token), base_lookup)
+            out[path] = {"value": value, "type": token.get("$type"), "chain": chain}
+            refs = ALIAS_REF_RE.findall(value) if isinstance(value, str) else []
+            if refs:
+                out[path]["unresolvedRefs"] = list(dict.fromkeys(refs))
+            add_realms(path, out[path], index, effective_value(token))
+    return dict(sorted(out.items()))
 
 
 def main():
@@ -311,24 +571,26 @@ def main():
             ids.setdefault(stem, [stem])
 
     out_dir = SCRIPT_DIR / "resolved"
-    out_dir.mkdir(exist_ok=True)
-    for stale in out_dir.glob("*.json"):
-        stale.unlink()
-
-    written = 0
+    # Everything is computed before anything is written, so a RealmError leaves resolved/ as it was.
+    index = load_realm_index()
+    outputs = {"_base.json": {"tokens": resolve_base(base_lookup, index)}}
     for id_, entry in sorted(ids.items()):
-        resolved = resolve_component(id_, entry, base_lookup)
+        resolved = resolve_component(id_, entry, base_lookup, index)
         if resolved is None:
             continue
         own = entry if isinstance(entry, list) else entry["own"]
         own_basenames = [o if isinstance(o, str) else o["basename"] for o in own]
-        out_file = out_dir / f"{id_}.json"
-        with open(out_file, "w", encoding="utf-8") as fh:
-            json.dump({"id": id_, "basenames": own_basenames, "tokens": resolved}, fh, indent=2, ensure_ascii=False)
-            fh.write("\n")
-        written += 1
+        outputs[f"{id_}.json"] = {"id": id_, "basenames": own_basenames, "tokens": resolved}
 
-    print(f"Wrote {written} resolved token files to {out_dir}")
+    out_dir.mkdir(exist_ok=True)
+    for stale in out_dir.glob("*.json"):
+        stale.unlink()
+    for name, data in outputs.items():
+        with open(out_dir / name, "w", encoding="utf-8") as fh:
+            json.dump(data, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+
+    print(f"Wrote {len(outputs) - 1} resolved token files and _base.json to {out_dir}")
 
 
 if __name__ == "__main__":

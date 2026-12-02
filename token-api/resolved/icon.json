@@ -10,42 +10,127 @@
       "chain": [
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "icon.color.accent.primary.desaturated": {
       "value": "#584a7d",
       "type": "color",
       "chain": [
         "color.violet-desaturated.60"
-      ]
+      ],
+      "dark": {
+        "value": "#9687c0",
+        "chain": [
+          "color.violet-desaturated.40"
+        ]
+      }
     },
     "icon.color.critical": {
       "value": "#c52d4f",
       "type": "color",
       "chain": [
         "color.red.50"
-      ]
+      ],
+      "dark": {
+        "value": "#ffb6bf",
+        "chain": [
+          "color.red.20"
+        ]
+      }
     },
     "icon.color.information": {
       "value": "#764edd",
       "type": "color",
       "chain": [
         "color.violet.50"
-      ]
+      ],
+      "dark": {
+        "value": "#d4c1ff",
+        "chain": [
+          "color.violet.20"
+        ]
+      }
     },
     "icon.color.success": {
       "value": "#008865",
       "type": "color",
       "chain": [
         "color.green.50"
-      ]
+      ],
+      "dark": {
+        "value": "#90e3c6",
+        "chain": [
+          "color.green.20"
+        ]
+      }
     },
     "icon.color.warning": {
       "value": "#b26100",
       "type": "color",
       "chain": [
         "color.yellow.50"
-      ]
+      ],
+      "dark": {
+        "value": "#fbcc77",
+        "chain": [
+          "color.yellow.20"
+        ]
+      }
     },
     "icon.size.@base": {
       "value": "16px",

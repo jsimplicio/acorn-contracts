@@ -10,7 +10,58 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "Field",
+            "chain": []
+          },
+          "dark": {
+            "value": "Field",
+            "chain": []
+          }
+        }
+      }
     },
     "input.background.color.disabled": {
       "value": "transparent",
@@ -28,7 +79,17 @@
       "unresolvedRefs": [
         "border.width",
         "input.border.color.@base"
-      ]
+      ],
+      "substituted": "1px solid #817f84",
+      "dark": {
+        "value": "{border.width} solid {input.border.color.@base}",
+        "chain": [],
+        "unresolvedRefs": [
+          "border.width",
+          "input.border.color.@base"
+        ],
+        "substituted": "1px solid #949297"
+      }
     },
     "input.border.color.@base": {
       "value": "#817f84",
@@ -36,7 +97,14 @@
       "chain": [
         "border.color.interactive.@base",
         "color.gray.45"
-      ]
+      ],
+      "dark": {
+        "value": "#949297",
+        "chain": [
+          "border.color.interactive.@base",
+          "color.gray.40"
+        ]
+      }
     },
     "input.border.color.disabled": {
       "value": "#c7c6cb",
@@ -44,7 +112,14 @@
       "chain": [
         "border.color.interactive.disabled",
         "color.gray.25"
-      ]
+      ],
+      "dark": {
+        "value": "#515054",
+        "chain": [
+          "border.color.interactive.disabled",
+          "color.gray.55"
+        ]
+      }
     },
     "input.border.radius": {
       "value": "12px",
@@ -104,7 +179,52 @@
       "chain": [
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "rgb(21, 20, 26)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgb(251, 251, 254)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "FieldText",
+            "chain": []
+          },
+          "dark": {
+            "value": "FieldText",
+            "chain": []
+          }
+        }
+      }
     },
     "input.text.color.disabled": {
       "value": "#180e30",
@@ -113,7 +233,63 @@
         "input.text.color.@base",
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "input.text.color.@base",
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "input.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "input.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "rgb(21, 20, 26)",
+            "chain": [
+              "input.text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "rgb(251, 251, 254)",
+            "chain": [
+              "input.text.color.@base"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "FieldText",
+            "chain": [
+              "input.text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "FieldText",
+            "chain": [
+              "input.text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "input.width": {
       "value": "16px",

@@ -7,12 +7,80 @@
     "sidebar.background.color": {
       "value": "white",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "rgb(28, 27, 34)",
+        "chain": []
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "white",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgb(28, 27, 34)",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "white",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgb(28, 27, 34)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-sidebar",
+            "chain": []
+          },
+          "dark": {
+            "value": "-moz-sidebar",
+            "chain": []
+          }
+        }
+      }
     },
     "sidebar.border.color": {
       "value": "var(--chrome-content-separator-color)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "var(--chrome-content-separator-color)",
+            "chain": []
+          },
+          "dark": {
+            "value": "var(--chrome-content-separator-color)",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "var(--chrome-content-separator-color)",
+            "chain": []
+          },
+          "dark": {
+            "value": "var(--chrome-content-separator-color)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-sidebarborder",
+            "chain": []
+          },
+          "dark": {
+            "value": "-moz-sidebarborder",
+            "chain": []
+          }
+        }
+      }
     },
     "sidebar.motion.duration.enter": {
       "value": "200ms",
@@ -56,7 +124,43 @@
     "sidebar.text.color": {
       "value": "rgb(21, 20, 26)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "rgb(249, 249, 250)",
+        "chain": []
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "rgb(21, 20, 26)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgb(249, 249, 250)",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "rgb(21, 20, 26)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgb(249, 249, 250)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-sidebartext",
+            "chain": []
+          },
+          "dark": {
+            "value": "-moz-sidebartext",
+            "chain": []
+          }
+        }
+      }
     }
   }
 }

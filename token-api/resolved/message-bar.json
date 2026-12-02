@@ -11,7 +11,8 @@
       "unresolvedRefs": [
         "space.xsmall",
         "space.large"
-      ]
+      ],
+      "substituted": "0.25rem 1rem"
     },
     "moz-message-bar.actions.gap": {
       "value": "0.5rem",
@@ -26,7 +27,64 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        }
+      }
     },
     "moz-message-bar.background.color.critical": {
       "value": "#ffffff",
@@ -34,7 +92,64 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        }
+      }
     },
     "moz-message-bar.background.color.success": {
       "value": "#ffffff",
@@ -42,7 +157,64 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        }
+      }
     },
     "moz-message-bar.background.color.warning": {
       "value": "#ffffff",
@@ -50,7 +222,64 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        }
+      }
     },
     "moz-message-bar.border.color": {
       "value": "oklch(from {message-bar.icon.color} l c h / 12%)",
@@ -58,7 +287,16 @@
       "chain": [],
       "unresolvedRefs": [
         "message-bar.icon.color"
-      ]
+      ],
+      "substituted": "oklch(from #764edd l c h / 12%)",
+      "dark": {
+        "value": "oklch(from {message-bar.icon.color} l c h / 12%)",
+        "chain": [],
+        "unresolvedRefs": [
+          "message-bar.icon.color"
+        ],
+        "substituted": "oklch(from #d4c1ff l c h / 12%)"
+      }
     },
     "moz-message-bar.border.radius": {
       "value": "12px",
@@ -117,7 +355,8 @@
       "unresolvedRefs": [
         "space.small",
         "space.medium"
-      ]
+      ],
+      "substituted": "0.5rem 0.75rem"
     },
     "moz-message-bar.content.padding.block": {
       "value": "0.5rem",
@@ -137,7 +376,14 @@
       "chain": [
         "background.color.information",
         "color.violet.10"
-      ]
+      ],
+      "dark": {
+        "value": "#3e2976",
+        "chain": [
+          "background.color.information",
+          "color.violet.70"
+        ]
+      }
     },
     "moz-message-bar.icon.background.color.critical": {
       "value": "#ffd9df",
@@ -145,7 +391,14 @@
       "chain": [
         "background.color.critical",
         "color.red.10"
-      ]
+      ],
+      "dark": {
+        "value": "#69172d",
+        "chain": [
+          "background.color.critical",
+          "color.red.70"
+        ]
+      }
     },
     "moz-message-bar.icon.background.color.success": {
       "value": "#c4f1e0",
@@ -153,7 +406,14 @@
       "chain": [
         "background.color.success",
         "color.green.10"
-      ]
+      ],
+      "dark": {
+        "value": "#004933",
+        "chain": [
+          "background.color.success",
+          "color.green.70"
+        ]
+      }
     },
     "moz-message-bar.icon.background.color.warning": {
       "value": "#fde8b5",
@@ -161,7 +421,14 @@
       "chain": [
         "background.color.warning",
         "color.yellow.10"
-      ]
+      ],
+      "dark": {
+        "value": "#5f3100",
+        "chain": [
+          "background.color.warning",
+          "color.yellow.70"
+        ]
+      }
     },
     "moz-message-bar.icon.color": {
       "value": "#764edd",
@@ -169,7 +436,14 @@
       "chain": [
         "icon.color.information",
         "color.violet.50"
-      ]
+      ],
+      "dark": {
+        "value": "#d4c1ff",
+        "chain": [
+          "icon.color.information",
+          "color.violet.20"
+        ]
+      }
     },
     "moz-message-bar.icon.container.align-items": {
       "value": "flex-start",
@@ -182,7 +456,8 @@
       "chain": [],
       "unresolvedRefs": [
         "message-bar.icon.container.border.color"
-      ]
+      ],
+      "substituted": "1px solid transparent"
     },
     "moz-message-bar.icon.container.border.color": {
       "value": "transparent",
@@ -195,7 +470,8 @@
       "chain": [],
       "unresolvedRefs": [
         "message-bar.border.radius"
-      ]
+      ],
+      "substituted": "calc(12px - 1px)"
     },
     "moz-message-bar.icon.container.border.radius-end-end": {
       "value": "0",
@@ -210,7 +486,8 @@
       ],
       "unresolvedRefs": [
         "message-bar.border.radius"
-      ]
+      ],
+      "substituted": "calc(12px - 1px)"
     },
     "moz-message-bar.icon.container.border.radius-start-end": {
       "value": "0",
@@ -225,7 +502,8 @@
       ],
       "unresolvedRefs": [
         "message-bar.border.radius"
-      ]
+      ],
+      "substituted": "calc(12px - 1px)"
     },
     "moz-message-bar.icon.container.height": {
       "value": "auto",
@@ -248,7 +526,8 @@
       "chain": [],
       "unresolvedRefs": [
         "space.small"
-      ]
+      ],
+      "substituted": "calc(0.5rem + 0.5rem)"
     },
     "moz-message-bar.icon.container.padding.@base": {
       "value": "0.5rem",
@@ -279,7 +558,62 @@
       "chain": [
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "moz-message-bar.text.color.critical": {
       "value": "#180e30",
@@ -287,7 +621,62 @@
       "chain": [
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "moz-message-bar.text.color.success": {
       "value": "#180e30",
@@ -295,7 +684,62 @@
       "chain": [
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "moz-message-bar.text.color.warning": {
       "value": "#180e30",
@@ -303,7 +747,62 @@
       "chain": [
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "moz-message-bar.text.container.gap": {
       "value": "{space.xsmall} {space.small}",
@@ -312,7 +811,8 @@
       "unresolvedRefs": [
         "space.xsmall",
         "space.small"
-      ]
+      ],
+      "substituted": "0.25rem 0.5rem"
     },
     "moz-message-bar.text.container.padding.block": {
       "value": "0",
@@ -326,7 +826,8 @@
       "unresolvedRefs": [
         "space.xsmall",
         "space.small"
-      ]
+      ],
+      "substituted": "0.25rem 0.5rem"
     }
   }
 }

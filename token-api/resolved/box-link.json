@@ -21,7 +21,82 @@
         "button.background.color.ghost.active",
         "button.background.color.active",
         "color.violet-desaturated.30"
-      ]
+      ],
+      "dark": {
+        "value": "#9687c0",
+        "chain": [
+          "button.background.color.menu.active",
+          "button.background.color.ghost.active",
+          "button.background.color.active",
+          "color.violet-desaturated.40"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#b6aad9",
+            "chain": [
+              "button.background.color.menu.active",
+              "button.background.color.ghost.active",
+              "button.background.color.active",
+              "color.violet-desaturated.30"
+            ]
+          },
+          "dark": {
+            "value": "#9687c0",
+            "chain": [
+              "button.background.color.menu.active",
+              "button.background.color.ghost.active",
+              "button.background.color.active",
+              "color.violet-desaturated.40"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 50%, transparent)",
+            "chain": [
+              "button.background.color.menu.active",
+              "button.background.color.ghost.active",
+              "button.background.color.active"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #764edd 50%, transparent)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 75%, transparent)",
+            "chain": [
+              "button.background.color.menu.active",
+              "button.background.color.ghost.active",
+              "button.background.color.active"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #b89cff 75%, transparent)"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 30%, transparent)",
+            "chain": [
+              "button.background.color.menu.active",
+              "button.background.color.ghost.active",
+              "button.background.color.active"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 30%, transparent)",
+            "chain": [
+              "button.background.color.menu.active",
+              "button.background.color.ghost.active",
+              "button.background.color.active"
+            ]
+          }
+        }
+      }
     },
     "moz-box.button.background.color.disabled": {
       "value": "transparent",
@@ -41,7 +116,82 @@
         "button.background.color.ghost.hover",
         "button.background.color.hover",
         "color.violet-desaturated.20"
-      ]
+      ],
+      "dark": {
+        "value": "#75669f",
+        "chain": [
+          "button.background.color.menu.hover",
+          "button.background.color.ghost.hover",
+          "button.background.color.hover",
+          "color.violet-desaturated.50"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#d2c8ec",
+            "chain": [
+              "button.background.color.menu.hover",
+              "button.background.color.ghost.hover",
+              "button.background.color.hover",
+              "color.violet-desaturated.20"
+            ]
+          },
+          "dark": {
+            "value": "#75669f",
+            "chain": [
+              "button.background.color.menu.hover",
+              "button.background.color.ghost.hover",
+              "button.background.color.hover",
+              "color.violet-desaturated.50"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 32%, transparent)",
+            "chain": [
+              "button.background.color.menu.hover",
+              "button.background.color.ghost.hover",
+              "button.background.color.hover"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #764edd 32%, transparent)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 55%, transparent)",
+            "chain": [
+              "button.background.color.menu.hover",
+              "button.background.color.ghost.hover",
+              "button.background.color.hover"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #b89cff 55%, transparent)"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.menu.hover",
+              "button.background.color.ghost.hover",
+              "button.background.color.hover"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.menu.hover",
+              "button.background.color.ghost.hover",
+              "button.background.color.hover"
+            ]
+          }
+        }
+      }
     },
     "moz-box.button.text.color.@base": {
       "value": "#161423",
@@ -51,7 +201,70 @@
         "button.text.color.ghost.@base",
         "button.text.color.@base",
         "color.violet.90"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "button.text.color.menu.@base",
+          "button.text.color.ghost.@base",
+          "button.text.color.@base",
+          "color.gray.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.menu.@base",
+              "button.text.color.ghost.@base",
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.menu.@base",
+              "button.text.color.ghost.@base",
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.@base",
+              "button.text.color.ghost.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.@base",
+              "button.text.color.ghost.@base"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.@base",
+              "button.text.color.ghost.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.@base",
+              "button.text.color.ghost.@base"
+            ]
+          }
+        }
+      }
     },
     "moz-box.button.text.color.active": {
       "value": "#161423",
@@ -62,7 +275,77 @@
         "button.text.color.ghost.@base",
         "button.text.color.@base",
         "color.violet.90"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "button.text.color.menu.active",
+          "button.text.color.ghost.active",
+          "button.text.color.ghost.@base",
+          "button.text.color.@base",
+          "color.gray.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.menu.active",
+              "button.text.color.ghost.active",
+              "button.text.color.ghost.@base",
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.menu.active",
+              "button.text.color.ghost.active",
+              "button.text.color.ghost.@base",
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.active",
+              "button.text.color.ghost.active",
+              "button.text.color.ghost.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.active",
+              "button.text.color.ghost.active",
+              "button.text.color.ghost.@base"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.active",
+              "button.text.color.ghost.active",
+              "button.text.color.ghost.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.active",
+              "button.text.color.ghost.active",
+              "button.text.color.ghost.@base"
+            ]
+          }
+        }
+      }
     },
     "moz-box.button.text.color.disabled": {
       "value": "#161423",
@@ -73,7 +356,73 @@
         "button.text.color.ghost.@base",
         "button.text.color.@base",
         "color.violet.90"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "button.text.color.menu.disabled",
+          "button.text.color.ghost.disabled",
+          "button.text.color.ghost.@base",
+          "button.text.color.@base",
+          "color.gray.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.menu.disabled",
+              "button.text.color.ghost.disabled",
+              "button.text.color.ghost.@base",
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.menu.disabled",
+              "button.text.color.ghost.disabled",
+              "button.text.color.ghost.@base",
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.disabled",
+              "button.text.color.ghost.disabled"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.disabled",
+              "button.text.color.ghost.disabled"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.disabled",
+              "button.text.color.ghost.disabled"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.disabled",
+              "button.text.color.ghost.disabled"
+            ]
+          }
+        }
+      }
     },
     "moz-box.button.text.color.hover": {
       "value": "#161423",
@@ -84,7 +433,77 @@
         "button.text.color.ghost.@base",
         "button.text.color.@base",
         "color.violet.90"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "button.text.color.menu.hover",
+          "button.text.color.ghost.hover",
+          "button.text.color.ghost.@base",
+          "button.text.color.@base",
+          "color.gray.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.menu.hover",
+              "button.text.color.ghost.hover",
+              "button.text.color.ghost.@base",
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.menu.hover",
+              "button.text.color.ghost.hover",
+              "button.text.color.ghost.@base",
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.hover",
+              "button.text.color.ghost.hover",
+              "button.text.color.ghost.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.hover",
+              "button.text.color.ghost.hover",
+              "button.text.color.ghost.@base"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.hover",
+              "button.text.color.ghost.hover",
+              "button.text.color.ghost.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.menu.hover",
+              "button.text.color.ghost.hover",
+              "button.text.color.ghost.@base"
+            ]
+          }
+        }
+      }
     }
   }
 }

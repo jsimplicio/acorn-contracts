@@ -9,7 +9,57 @@
       "type": "color",
       "chain": [
         "urlbar.box.background.color.@base"
-      ]
+      ],
+      "dark": {
+        "value": "color-mix(in srgb, currentColor 20%, transparent)",
+        "chain": [
+          "urlbar.box.background.color.@base"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 20%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.@base"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 20%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.@base"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 16%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 16%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.@base"
+            ]
+          }
+        }
+      }
     },
     "urlbarview.action.button.background.color.hover": {
       "value": "color-mix(in srgb, currentColor 27%, transparent)",
@@ -17,17 +67,150 @@
       "chain": [
         "urlbar.box.background.color.hover",
         "urlbarview.background.color.selected"
-      ]
+      ],
+      "dark": {
+        "value": "color-mix(in srgb, currentColor 32%, transparent)",
+        "chain": [
+          "urlbar.box.background.color.hover",
+          "urlbarview.background.color.selected"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 27%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.hover",
+              "urlbarview.background.color.selected"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 32%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.hover",
+              "urlbarview.background.color.selected"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 27%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.hover",
+              "urlbarview.background.color.selected"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 32%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.hover",
+              "urlbarview.background.color.selected"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 22%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.hover"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 22%, transparent)",
+            "chain": [
+              "urlbar.box.background.color.hover"
+            ]
+          }
+        }
+      }
     },
     "urlbarview.background.color.hover": {
       "value": "color-mix(in srgb, currentColor 17%, transparent)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "color-mix(in srgb, currentColor 20%, transparent)",
+        "chain": []
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 20%, transparent)",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 20%, transparent)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.ghost.hover",
+              "button.background.color.hover"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.ghost.hover",
+              "button.background.color.hover"
+            ]
+          }
+        }
+      }
     },
     "urlbarview.background.color.selected": {
       "value": "color-mix(in srgb, currentColor 27%, transparent)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "color-mix(in srgb, currentColor 32%, transparent)",
+        "chain": []
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 27%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 32%, transparent)",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 27%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 32%, transparent)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "SelectedItem",
+            "chain": []
+          },
+          "dark": {
+            "value": "SelectedItem",
+            "chain": []
+          }
+        }
+      }
     },
     "urlbarview.border.radius": {
       "value": "24px",
@@ -66,7 +249,53 @@
       "type": "color",
       "chain": [
         "color.gray.20"
-      ]
+      ],
+      "dark": {
+        "value": "#3f3e42",
+        "chain": [
+          "color.gray.60"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#d6d5da",
+            "chain": [
+              "color.gray.20"
+            ]
+          },
+          "dark": {
+            "value": "#3f3e42",
+            "chain": [
+              "color.gray.60"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#d6d5da",
+            "chain": [
+              "color.gray.20"
+            ]
+          },
+          "dark": {
+            "value": "#3f3e42",
+            "chain": [
+              "color.gray.60"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 14%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 14%, transparent)",
+            "chain": []
+          }
+        }
+      }
     },
     "urlbarview.text.color.action": {
       "value": "#3e315f",
@@ -75,7 +304,63 @@
         "toolbar.field.text.color.focus",
         "toolbar.field.text.color.@base",
         "color.violet-desaturated.70"
-      ]
+      ],
+      "dark": {
+        "value": "#e7e1f8",
+        "chain": [
+          "toolbar.field.text.color.focus",
+          "toolbar.field.text.color.@base",
+          "color.violet-desaturated.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#3e315f",
+            "chain": [
+              "toolbar.field.text.color.focus",
+              "toolbar.field.text.color.@base",
+              "color.violet-desaturated.70"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbar.field.text.color.focus",
+              "toolbar.field.text.color.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#3e315f",
+            "chain": [
+              "toolbar.field.text.color.focus",
+              "toolbar.field.text.color.@base",
+              "color.violet-desaturated.70"
+            ]
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": [
+              "toolbar.field.text.color.focus",
+              "toolbar.field.text.color.@base",
+              "color.violet-desaturated.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "LinkText",
+            "chain": []
+          },
+          "dark": {
+            "value": "LinkText",
+            "chain": []
+          }
+        }
+      }
     },
     "urlbarview.text.color.hover": {
       "value": "currentColor",
@@ -85,12 +370,80 @@
     "urlbarview.text.color.secondary": {
       "value": "#3e315f",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "#e7e1f8",
+        "chain": []
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#3e315f",
+            "chain": []
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#3e315f",
+            "chain": []
+          },
+          "dark": {
+            "value": "#e7e1f8",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 73%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 73%, transparent)",
+            "chain": []
+          }
+        }
+      }
     },
     "urlbarview.text.color.selected": {
       "value": "currentColor",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "currentColor",
+            "chain": []
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "currentColor",
+            "chain": []
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "SelectedItemText",
+            "chain": []
+          },
+          "dark": {
+            "value": "SelectedItemText",
+            "chain": []
+          }
+        }
+      }
     }
   }
 }

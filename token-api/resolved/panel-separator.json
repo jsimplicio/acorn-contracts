@@ -16,7 +16,8 @@
       "unresolvedRefs": [
         "panel.separator.padding.block",
         "panel.separator.padding.inline"
-      ]
+      ],
+      "substituted": "4px 8px"
     },
     "panel.separator.padding.block": {
       "value": "4px",

@@ -47,7 +47,7 @@ A segment match is exact and position-independent: the token taxonomy only inclu
 
 ## How to resolve a real token's value
 
-The algorithm `resolve.py` uses, so a consumer reading only `token-api/` can reproduce `resolved/*.json`, which is this already done. `resolved/` holds one value per token, the branch the pick order below selects (light/default where a token has one; see the `moz-toggle` warning below for where it does not); the site re-resolves for whichever theme is active, so dark-mode values come only from resolving per theme yourself. The last two warnings below are the known gaps.
+The algorithm `resolve.py` uses for each row's top-level value, so a consumer reading only `token-api/` can reproduce it; `resolved/*.json` is this already done. A row's top-level value in `resolved/` is the branch the pick order below selects: in-content, light/default where a token has one (see the `moz-toggle` warning below for where it does not). Dark and the other realms are published beside it where they differ, from a separate per-realm resolver; see "Realms in `resolved/`" below. The site still re-resolves for whichever theme is active.
 
 1. **Build the shared lookup.** Flatten every non-`.nova.` `base/*.tokens.json` into a `"<basename>.<dotted.path>"` map keyed by each file's stem, then the `foundational` files from `components/` the same way.
 2. **Layer Nova on top, in a separate, later pass.** Flatten every `base/*.nova.tokens.json`, and every `components/<name>.nova.tokens.json` for a `foundational` name, under its **non-nova** stem, overwriting matching keys.
@@ -60,9 +60,9 @@ The algorithm `resolve.py` uses, so a consumer reading only `token-api/` can rep
 
 > **Warning** Resolving `$value` alone silently shows Proton wherever a `nova` branch exists. `text.color.@base` is `{color.gray.100}`, a Proton grey, in `$value`, and `{color.violet-desaturated.90}` light / `{color.violet-desaturated.0}` dark in its Nova branch.
 
-> **Warning** Known gap in conversion: a token whose only theme key is a high-contrast one gets that value as `$value`, from `sync.py`'s `pick_default`, so `resolved/` and the site both show it as the normal value. `moz-toggle`'s `*.disabled` colours are the case today; upstream uses them only under `forced-colors`.
+> **Warning** Known gap in conversion: a token whose only theme key is a high-contrast one gets that value as `$value`, from `sync.py`'s `pick_default`, so `resolved/` and the site both show it as the normal value. `moz-toggle`'s `*.disabled` colours are the case today; upstream uses them only under `forced-colors`. Their `dark` resolves that same `$value` in dark, and they get no `realms`.
 
-> **Warning** Known gap: chrome and in-content values. Upstream builds browser chrome from `tokens-platform.css` and in-content pages from `tokens-brand.css` (both on top of `tokens-shared.css`), and a Nova branch can give each its own value. For every current token, `resolved/` and the site take the in-content (`brand`) value wherever a Nova branch has one, so for those the chrome value is not shown: `button.background.color.hover` is the in-content `{color.violet-desaturated.20}` in both, while chrome's Nova value in `tokens-platform.css` is a `color-mix` of the accent colour (32% light, 55% dark), or of `currentColor` under the native theme. The exception is a branch with only `brand.default`, the ghost button text colours (and the menu, toolbar-selected, `moz-box` and `moz-page-nav` button text colours aliasing them): there the site shows the chrome value, `currentColor`, and `resolved/` the in-content one. Showing both surfaces, with a full list of the tokens that differ, is planned.
+> **Warning** The site does not show chrome values yet. `resolved/` carries them (see "Realms in `resolved/`" below), but the site still shows the in-content value it resolves itself, except where a Nova branch has only `brand.default` (the ghost button text colours and the tokens aliasing them), where it shows chrome's `currentColor`.
 
 > **Note** A `moz-*` file also registers under its unprefixed name, because Firefox's own files refer to these components without the prefix (`moz-message-bar.tokens.json` contains `oklch(from {message-bar.icon.color} l c h / 20%)`). Flatten such a file a second time under the bare name for lookup only; the exported path keeps the real basename.
 
@@ -81,6 +81,28 @@ A value can change in dark mode three ways, and only the first is visible in the
 3. **Its value is relative to `currentColor`.** `text.color.deemphasized` is `color-mix(in srgb, currentColor 69%, transparent)`, the same string in both themes, rendering from whatever text colour is in force.
 
 So "does this change in dark mode" can only be answered by a fully resolved value per theme. Primitives (`color.blue.50`, `space.small`, every `font.*` and `size.*`) have no theme variance; the semantic layer above them is where light and dark diverge.
+
+## Realms in `resolved/`
+
+Firefox resolves a token per realm, as upstream's `toolkit/themes/tools/token_resolve.py` names them: **in-content** pages load `tokens-shared.css` + `tokens-brand.css`, browser **chrome** loads `tokens-shared.css` + `tokens-platform.css`. `resolved/` adds a third, **chrome-native**: chrome without the in-app browser-theme layers, which is the Linux default theme (native theme) and any add-on theme, Alpenglow included. Chrome is the Windows and macOS default, and chrome under the built-in Light and Dark themes on any OS.
+
+Each row keeps its top-level `value`, `chain` and `unresolvedRefs` (in-content, light) and may add:
+
+```jsonc
+"dark":   { "value": ..., "chain": [...], ... },   // in-content dark, only where it differs from light
+"realms": {                                   // only where any realm differs from in-content
+  "in-content":    { "light": {...}, "dark": {...} },
+  "chrome":        { "light": {...}, "dark": {...} },
+  "chrome-native": { "light": {...}, "dark": {...} }
+}
+```
+
+- **Reading a value:** `realms[realm][scheme]`, else `dark` for dark, else the top-level entry. `realms["in-content"].light` always equals the top level, and `realms["in-content"].dark` equals `dark`.
+- **Entries** hold only `value`, `chain`, `unresolvedRefs`, `substituted`, `declared` and `via`; `type` stays at the top level. "Differs" compares `substituted` where present, else `value`, never `chain`.
+- **Not set in a realm:** `{"value": null, "declared": false}`, plus `"via": "--name"` when the value needs a token that realm does not declare. `moz-page-nav.margin.block.start` in both chrome realms is the case today: it is `var(--page-space-block-start)`, which only `tokens-brand.css` sets.
+- **`resolved/_base.json`** holds every base token (`<stem>.<path>`, 229 today) in the same shape.
+- **Not covered:** values an add-on theme sets inline, sheets that are not token sheets, and consumer overrides; these are the token sheets' values, not the painted ones. Three `tab.text.color.*` rows reference tokens tab's id-map does not load and carry no blocks.
+- **Checked against upstream** by `realm-check.py`, which runs upstream's own resolver over the generated sheets.
 
 ## The "In Figma" column
 
@@ -108,13 +130,14 @@ Every component page and every base token page answers one narrow question per r
 | `base/*.tokens.json` | Converted central base tokens, `.nova.` variants included. |
 | `components/*.tokens.json` | Every component-level file, central and colocated, by basename. `sync-manifest.json`'s `source_paths` records where each came from. |
 | `id-map.json` | Component id to token basename(s), plus the `foundational` list. |
-| `resolve.py`, `resolved/*.json` | Pre-resolved export: every value already walked to its literal. Derived, not a source of truth. |
+| `resolve.py`, `resolved/*.json` | Pre-resolved export: every value already walked to its literal, per realm and scheme where they differ; `_base.json` holds the base tokens. Derived, not a source of truth. |
+| `realm-check.py` | Read-only check of `resolved/` against upstream's own token resolver at the synced commit. |
 | `sync.py` | The fetch and convert script. |
 | `sync-manifest.json` | Last sync's record: commit, timestamp, counts, `source_paths`, every `$type`-omitted and meta-flagged token. |
 | `sync-report.py` | Writes a gitignored `sync-report.html` of every token change since the last commit; while it exists, the local site's nav shows it as "Last sync report"; the published site never has it. |
 | `schema.json` | The `base/`/`components/` tree as a draft 2020-12 JSON Schema, enforced by `validate-schemas.py`. |
 | `figma-variables-dump.json`, `figma-dump.py`, `figma-check.py`, `figma-token-map.json` | The "In Figma" column: a REST snapshot of the Figma file, the script that converts the raw response into it, the local matcher, and the map the site fetches. |
 
-**`resolved/` leaves embedded references alone.** A value holding a reference inside a longer string (`{border.width} solid {button.border.color.@base}`) is not substituted; only a value that is entirely one alias is walked. Each such token carries an `unresolvedRefs` array naming the references still in its `value`, so a consumer wanting a fully substituted string knows which to replace.
+**`resolved/` leaves embedded references alone.** A value holding a reference inside a longer string (`{border.width} solid {button.border.color.@base}`) is not substituted; only a value that is entirely one alias is walked. Each such token carries an `unresolvedRefs` array naming the references still in its `value`, and `substituted`, the same string with each reference replaced by its own resolved value, where this repo can resolve them all.
 
 **Not covered:** composite values are not decomposed into DTCG's structured `border`/`shadow` types, and there is no general cross-component alias resolution beyond `id-map.json`.

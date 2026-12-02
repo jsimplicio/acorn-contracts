@@ -1,0 +1,2225 @@
+{
+  "tokens": {
+    "background.color.box.@base": {
+      "value": "#ffffff",
+      "type": "color",
+      "chain": [
+        "color.white.@base"
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "color.gray.80"
+            ]
+          }
+        }
+      }
+    },
+    "background.color.box.info": {
+      "value": "#e3e2e7",
+      "type": "color",
+      "chain": [
+        "color.gray.15"
+      ],
+      "dark": {
+        "value": "#312f33",
+        "chain": [
+          "color.gray.65"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#e3e2e7",
+            "chain": [
+              "color.gray.15"
+            ]
+          },
+          "dark": {
+            "value": "#312f33",
+            "chain": [
+              "color.gray.65"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 6%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 6%, transparent)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 6%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 6%, transparent)",
+            "chain": []
+          }
+        }
+      }
+    },
+    "background.color.canvas": {
+      "value": "#f7f6fb",
+      "type": "color",
+      "chain": [
+        "color.gray.05"
+      ],
+      "dark": {
+        "value": "#131215",
+        "chain": [
+          "color.gray.85"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#f7f6fb",
+            "chain": [
+              "color.gray.05"
+            ]
+          },
+          "dark": {
+            "value": "#131215",
+            "chain": [
+              "color.gray.85"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "Canvas",
+            "chain": []
+          },
+          "dark": {
+            "value": "Canvas",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "Canvas",
+            "chain": []
+          },
+          "dark": {
+            "value": "Canvas",
+            "chain": []
+          }
+        }
+      }
+    },
+    "background.color.critical": {
+      "value": "#ffd9df",
+      "type": "color",
+      "chain": [
+        "color.red.10"
+      ],
+      "dark": {
+        "value": "#69172d",
+        "chain": [
+          "color.red.70"
+        ]
+      }
+    },
+    "background.color.information": {
+      "value": "#eaddff",
+      "type": "color",
+      "chain": [
+        "color.violet.10"
+      ],
+      "dark": {
+        "value": "#3e2976",
+        "chain": [
+          "color.violet.70"
+        ]
+      }
+    },
+    "background.color.list.item.hover": {
+      "value": "color-mix(in srgb, {color.accent.primary.@base} 20%, transparent)",
+      "type": "color",
+      "chain": [],
+      "unresolvedRefs": [
+        "color.accent.primary.@base"
+      ],
+      "substituted": "color-mix(in srgb, #764edd 20%, transparent)",
+      "dark": {
+        "value": "color-mix(in srgb, {color.accent.primary.@base} 20%, transparent)",
+        "chain": [],
+        "unresolvedRefs": [
+          "color.accent.primary.@base"
+        ],
+        "substituted": "color-mix(in srgb, #b89cff 20%, transparent)"
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 20%, transparent)",
+            "chain": [],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #764edd 20%, transparent)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 20%, transparent)",
+            "chain": [],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #b89cff 20%, transparent)"
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 20%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 20%, transparent)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 20%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 20%, transparent)",
+            "chain": []
+          }
+        }
+      }
+    },
+    "background.color.overlay": {
+      "value": "oklch(0 0 0 / 50%)",
+      "type": "color",
+      "chain": [
+        "color.black.alpha.50"
+      ]
+    },
+    "background.color.success": {
+      "value": "#c4f1e0",
+      "type": "color",
+      "chain": [
+        "color.green.10"
+      ],
+      "dark": {
+        "value": "#004933",
+        "chain": [
+          "color.green.70"
+        ]
+      }
+    },
+    "background.color.warning": {
+      "value": "#fde8b5",
+      "type": "color",
+      "chain": [
+        "color.yellow.10"
+      ],
+      "dark": {
+        "value": "#5f3100",
+        "chain": [
+          "color.yellow.70"
+        ]
+      }
+    },
+    "border.color.@base": {
+      "value": "#b7b6ba",
+      "type": "color",
+      "chain": [
+        "color.gray.30"
+      ],
+      "dark": {
+        "value": "#949297",
+        "chain": [
+          "color.gray.40"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#b7b6ba",
+            "chain": [
+              "color.gray.30"
+            ]
+          },
+          "dark": {
+            "value": "#949297",
+            "chain": [
+              "color.gray.40"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 50%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 50%, transparent)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 50%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 50%, transparent)",
+            "chain": []
+          }
+        }
+      }
+    },
+    "border.color.deemphasized.@base": {
+      "value": "color-mix(in srgb, currentColor 24%, transparent)",
+      "type": "color",
+      "chain": []
+    },
+    "border.color.error": {
+      "value": "#c52d4f",
+      "type": "color",
+      "chain": [
+        "color.red.50"
+      ],
+      "dark": {
+        "value": "#ffb6bf",
+        "chain": [
+          "color.red.20"
+        ]
+      }
+    },
+    "border.color.interactive.@base": {
+      "value": "#817f84",
+      "type": "color",
+      "chain": [
+        "color.gray.45"
+      ],
+      "dark": {
+        "value": "#949297",
+        "chain": [
+          "color.gray.40"
+        ]
+      }
+    },
+    "border.color.interactive.active": {
+      "value": "#67666a",
+      "type": "color",
+      "chain": [
+        "color.gray.50"
+      ],
+      "dark": {
+        "value": "#e3e2e7",
+        "chain": [
+          "color.gray.15"
+        ]
+      }
+    },
+    "border.color.interactive.disabled": {
+      "value": "#c7c6cb",
+      "type": "color",
+      "chain": [
+        "color.gray.25"
+      ],
+      "dark": {
+        "value": "#515054",
+        "chain": [
+          "color.gray.55"
+        ]
+      }
+    },
+    "border.color.interactive.hover": {
+      "value": "#67666a",
+      "type": "color",
+      "chain": [
+        "color.gray.50"
+      ],
+      "dark": {
+        "value": "#d6d5da",
+        "chain": [
+          "color.gray.20"
+        ]
+      }
+    },
+    "border.color.selected": {
+      "value": "#764edd",
+      "type": "color",
+      "chain": [
+        "color.accent.primary.@base",
+        "color.violet.50"
+      ],
+      "dark": {
+        "value": "#b89cff",
+        "chain": [
+          "color.accent.primary.@base",
+          "color.violet.30"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.primary.@base"
+            ]
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.primary.@base"
+            ]
+          }
+        }
+      }
+    },
+    "border.color.transparent": {
+      "value": "transparent",
+      "type": "color",
+      "chain": []
+    },
+    "border.radius.circle": {
+      "value": "9999px",
+      "type": "dimension",
+      "chain": []
+    },
+    "border.radius.large": {
+      "value": "16px",
+      "type": "dimension",
+      "chain": []
+    },
+    "border.radius.medium": {
+      "value": "12px",
+      "type": "dimension",
+      "chain": []
+    },
+    "border.radius.small": {
+      "value": "8px",
+      "type": "dimension",
+      "chain": []
+    },
+    "border.radius.xlarge": {
+      "value": "24px",
+      "type": "dimension",
+      "chain": []
+    },
+    "border.radius.xsmall": {
+      "value": "4px",
+      "type": "dimension",
+      "chain": []
+    },
+    "border.width": {
+      "value": "1px",
+      "type": "dimension",
+      "chain": []
+    },
+    "box-shadow.color.darker.layer-1": {
+      "value": "rgba(0, 0, 0, 0.15)",
+      "type": "color",
+      "chain": [],
+      "dark": {
+        "value": "rgba(0, 0, 0, 0.2)",
+        "chain": []
+      }
+    },
+    "box-shadow.color.darker.layer-2": {
+      "value": "rgba(0, 0, 0, 0.2)",
+      "type": "color",
+      "chain": [],
+      "dark": {
+        "value": "rgba(0, 0, 0, 0.4)",
+        "chain": []
+      }
+    },
+    "box-shadow.color.lighter.layer-1": {
+      "value": "rgba(0, 0, 0, 0.02)",
+      "type": "color",
+      "chain": [],
+      "dark": {
+        "value": "rgba(0, 0, 0, 0.06)",
+        "chain": []
+      }
+    },
+    "box-shadow.color.lighter.layer-2": {
+      "value": "rgba(0, 0, 0, 0.04)",
+      "type": "color",
+      "chain": [],
+      "dark": {
+        "value": "rgba(0, 0, 0, 0.12)",
+        "chain": []
+      }
+    },
+    "box-shadow.level-1": {
+      "value": "0 0 1px {box-shadow.color.darker.layer-1}, 0 1px 2px {box-shadow.color.darker.layer-2}",
+      "type": null,
+      "chain": [],
+      "unresolvedRefs": [
+        "box-shadow.color.darker.layer-1",
+        "box-shadow.color.darker.layer-2"
+      ],
+      "substituted": "0 0 1px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.2)",
+      "dark": {
+        "value": "0 0 1px {box-shadow.color.darker.layer-1}, 0 1px 2px {box-shadow.color.darker.layer-2}",
+        "chain": [],
+        "unresolvedRefs": [
+          "box-shadow.color.darker.layer-1",
+          "box-shadow.color.darker.layer-2"
+        ],
+        "substituted": "0 0 1px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.4)"
+      }
+    },
+    "box-shadow.level-2": {
+      "value": "0 0.25px 0.75px {box-shadow.color.lighter.layer-1}, 0 2px 6px {box-shadow.color.lighter.layer-2}",
+      "type": null,
+      "chain": [],
+      "unresolvedRefs": [
+        "box-shadow.color.lighter.layer-1",
+        "box-shadow.color.lighter.layer-2"
+      ],
+      "substituted": "0 0.25px 0.75px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.04)",
+      "dark": {
+        "value": "0 0.25px 0.75px {box-shadow.color.lighter.layer-1}, 0 2px 6px {box-shadow.color.lighter.layer-2}",
+        "chain": [],
+        "unresolvedRefs": [
+          "box-shadow.color.lighter.layer-1",
+          "box-shadow.color.lighter.layer-2"
+        ],
+        "substituted": "0 0.25px 0.75px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.12)"
+      }
+    },
+    "box-shadow.level-3": {
+      "value": "0 0.375px 1.5px {box-shadow.color.lighter.layer-1}, 0 3px 12px {box-shadow.color.lighter.layer-2}",
+      "type": null,
+      "chain": [],
+      "unresolvedRefs": [
+        "box-shadow.color.lighter.layer-1",
+        "box-shadow.color.lighter.layer-2"
+      ],
+      "substituted": "0 0.375px 1.5px rgba(0, 0, 0, 0.02), 0 3px 12px rgba(0, 0, 0, 0.04)",
+      "dark": {
+        "value": "0 0.375px 1.5px {box-shadow.color.lighter.layer-1}, 0 3px 12px {box-shadow.color.lighter.layer-2}",
+        "chain": [],
+        "unresolvedRefs": [
+          "box-shadow.color.lighter.layer-1",
+          "box-shadow.color.lighter.layer-2"
+        ],
+        "substituted": "0 0.375px 1.5px rgba(0, 0, 0, 0.06), 0 3px 12px rgba(0, 0, 0, 0.12)"
+      }
+    },
+    "box-shadow.level-4": {
+      "value": "0 0.5px 2px {box-shadow.color.lighter.layer-1}, 0 4px 16px {box-shadow.color.lighter.layer-2}",
+      "type": null,
+      "chain": [],
+      "unresolvedRefs": [
+        "box-shadow.color.lighter.layer-1",
+        "box-shadow.color.lighter.layer-2"
+      ],
+      "substituted": "0 0.5px 2px rgba(0, 0, 0, 0.02), 0 4px 16px rgba(0, 0, 0, 0.04)",
+      "dark": {
+        "value": "0 0.5px 2px {box-shadow.color.lighter.layer-1}, 0 4px 16px {box-shadow.color.lighter.layer-2}",
+        "chain": [],
+        "unresolvedRefs": [
+          "box-shadow.color.lighter.layer-1",
+          "box-shadow.color.lighter.layer-2"
+        ],
+        "substituted": "0 0.5px 2px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.12)"
+      }
+    },
+    "color.accent.attention": {
+      "value": "#008865",
+      "type": "color",
+      "chain": [
+        "color.green.50"
+      ],
+      "dark": {
+        "value": "#90e3c6",
+        "chain": [
+          "color.green.20"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#008865",
+            "chain": [
+              "color.green.50"
+            ]
+          },
+          "dark": {
+            "value": "#90e3c6",
+            "chain": [
+              "color.green.20"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#008865",
+            "chain": [
+              "color.green.50"
+            ]
+          },
+          "dark": {
+            "value": "#90e3c6",
+            "chain": [
+              "color.green.20"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": []
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": []
+          }
+        }
+      }
+    },
+    "color.accent.primary.@base": {
+      "value": "#764edd",
+      "type": "color",
+      "chain": [
+        "color.violet.50"
+      ],
+      "dark": {
+        "value": "#b89cff",
+        "chain": [
+          "color.violet.30"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": []
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": []
+          }
+        }
+      }
+    },
+    "color.accent.primary.active": {
+      "value": "#3e2976",
+      "type": "color",
+      "chain": [
+        "color.violet.70"
+      ],
+      "dark": {
+        "value": "#eaddff",
+        "chain": [
+          "color.violet.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#3e2976",
+            "chain": [
+              "color.violet.70"
+            ]
+          },
+          "dark": {
+            "value": "#eaddff",
+            "chain": [
+              "color.violet.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#3e2976",
+            "chain": [
+              "color.violet.70"
+            ]
+          },
+          "dark": {
+            "value": "#eaddff",
+            "chain": [
+              "color.violet.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, black 20%, {color.accent.primary.@base})",
+            "chain": [],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, black 20%, AccentColor)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, black 20%, {color.accent.primary.@base})",
+            "chain": [],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, black 20%, AccentColor)"
+          }
+        }
+      }
+    },
+    "color.accent.primary.hover": {
+      "value": "#5939a8",
+      "type": "color",
+      "chain": [
+        "color.violet.60"
+      ],
+      "dark": {
+        "value": "#d4c1ff",
+        "chain": [
+          "color.violet.20"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#5939a8",
+            "chain": [
+              "color.violet.60"
+            ]
+          },
+          "dark": {
+            "value": "#d4c1ff",
+            "chain": [
+              "color.violet.20"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#5939a8",
+            "chain": [
+              "color.violet.60"
+            ]
+          },
+          "dark": {
+            "value": "#d4c1ff",
+            "chain": [
+              "color.violet.20"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, black 10%, {color.accent.primary.@base})",
+            "chain": [],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, black 10%, AccentColor)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, black 10%, {color.accent.primary.@base})",
+            "chain": [],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, black 10%, AccentColor)"
+          }
+        }
+      }
+    },
+    "color.accent.primary.selected": {
+      "value": "#3e2976",
+      "type": "color",
+      "chain": [
+        "button.background.color.primary.active",
+        "color.accent.primary.active",
+        "color.violet.70"
+      ],
+      "dark": {
+        "value": "#eaddff",
+        "chain": [
+          "button.background.color.primary.active",
+          "color.accent.primary.active",
+          "color.violet.10"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#3e2976",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active",
+              "color.violet.70"
+            ]
+          },
+          "dark": {
+            "value": "#eaddff",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active",
+              "color.violet.10"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#3e2976",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active",
+              "color.violet.70"
+            ]
+          },
+          "dark": {
+            "value": "#eaddff",
+            "chain": [
+              "button.background.color.primary.active",
+              "color.accent.primary.active",
+              "color.violet.10"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "SelectedItem",
+            "chain": []
+          },
+          "dark": {
+            "value": "SelectedItem",
+            "chain": []
+          }
+        }
+      }
+    },
+    "color.black.@base": {
+      "value": "#000000",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.10": {
+      "value": "oklch(0 0 0 / 10%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.20": {
+      "value": "oklch(0 0 0 / 20%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.30": {
+      "value": "oklch(0 0 0 / 30%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.40": {
+      "value": "oklch(0 0 0 / 40%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.50": {
+      "value": "oklch(0 0 0 / 50%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.60": {
+      "value": "oklch(0 0 0 / 60%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.70": {
+      "value": "oklch(0 0 0 / 70%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.80": {
+      "value": "oklch(0 0 0 / 80%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.black.alpha.90": {
+      "value": "oklch(0 0 0 / 90%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.0": {
+      "value": "#ecf3f8",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.10": {
+      "value": "#c5eafe",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.20": {
+      "value": "#a2d3ff",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.30": {
+      "value": "#7bb2ff",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.40": {
+      "value": "#5a87fd",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.50": {
+      "value": "#455fe7",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.60": {
+      "value": "#3246b0",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.70": {
+      "value": "#23327b",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.80": {
+      "value": "#17214c",
+      "type": "color",
+      "chain": []
+    },
+    "color.blue.90": {
+      "value": "#111524",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.0": {
+      "value": "#ebf4f5",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.10": {
+      "value": "#c3eef8",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.20": {
+      "value": "#8fddf0",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.30": {
+      "value": "#4cc4e1",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.40": {
+      "value": "#10a4ca",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.50": {
+      "value": "#0a809f",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.60": {
+      "value": "#066077",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.70": {
+      "value": "#034554",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.80": {
+      "value": "#002d38",
+      "type": "color",
+      "chain": []
+    },
+    "color.cyan.90": {
+      "value": "#011c23",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.0": {
+      "value": "#fcfbff",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.05": {
+      "value": "#f7f6fb",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.10": {
+      "value": "#efedf2",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.100": {
+      "value": "#15141a",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.15": {
+      "value": "#e3e2e7",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.20": {
+      "value": "#d6d5da",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.25": {
+      "value": "#c7c6cb",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.30": {
+      "value": "#b7b6ba",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.35": {
+      "value": "#a6a4a9",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.40": {
+      "value": "#949297",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.45": {
+      "value": "#817f84",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.50": {
+      "value": "#67666a",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.55": {
+      "value": "#515054",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.60": {
+      "value": "#3f3e42",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.65": {
+      "value": "#312f33",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.70": {
+      "value": "#252428",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.75": {
+      "value": "#1d1b1f",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.80": {
+      "value": "#171519",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.85": {
+      "value": "#131215",
+      "type": "color",
+      "chain": []
+    },
+    "color.gray.90": {
+      "value": "#121114",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.0": {
+      "value": "#ecf4f1",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.10": {
+      "value": "#c4f1e0",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.20": {
+      "value": "#90e3c6",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.30": {
+      "value": "#4acca6",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.40": {
+      "value": "#11ae84",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.50": {
+      "value": "#008865",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.60": {
+      "value": "#06674b",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.70": {
+      "value": "#004933",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.80": {
+      "value": "#003020",
+      "type": "color",
+      "chain": []
+    },
+    "color.green.90": {
+      "value": "#001e12",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.0": {
+      "value": "#f8f0ec",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.10": {
+      "value": "#ffdbc5",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.20": {
+      "value": "#febd99",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.30": {
+      "value": "#ff9565",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.40": {
+      "value": "#f4682c",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.50": {
+      "value": "#cd4208",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.60": {
+      "value": "#9c2c05",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.70": {
+      "value": "#701c07",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.80": {
+      "value": "#461209",
+      "type": "color",
+      "chain": []
+    },
+    "color.orange.90": {
+      "value": "#250e0b",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.0": {
+      "value": "#f7eff3",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.10": {
+      "value": "#ffd5ee",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.20": {
+      "value": "#ffb0e2",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.30": {
+      "value": "#f585d3",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.40": {
+      "value": "#db54bf",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.50": {
+      "value": "#b32e9f",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.60": {
+      "value": "#882078",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.70": {
+      "value": "#5f1854",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.80": {
+      "value": "#3c1334",
+      "type": "color",
+      "chain": []
+    },
+    "color.pink.90": {
+      "value": "#1e111b",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.0": {
+      "value": "#faebff",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.10": {
+      "value": "#f6d7ff",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.20": {
+      "value": "#e8b7ff",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.30": {
+      "value": "#d490ff",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.40": {
+      "value": "#b864ee",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.50": {
+      "value": "#9540c8",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.60": {
+      "value": "#702e98",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.70": {
+      "value": "#4f216b",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.80": {
+      "value": "#311842",
+      "type": "color",
+      "chain": []
+    },
+    "color.purple.90": {
+      "value": "#1a1220",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.0": {
+      "value": "#fcf2f3",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.10": {
+      "value": "#ffd9df",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.20": {
+      "value": "#ffb6bf",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.30": {
+      "value": "#ff8998",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.40": {
+      "value": "#ed566e",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.50": {
+      "value": "#c52d4f",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.60": {
+      "value": "#961e3d",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.70": {
+      "value": "#69172d",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.80": {
+      "value": "#42121f",
+      "type": "color",
+      "chain": []
+    },
+    "color.red.90": {
+      "value": "#211014",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.0": {
+      "value": "#f2f0f8",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.10": {
+      "value": "#e7e1f8",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.20": {
+      "value": "#d2c8ec",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.30": {
+      "value": "#b6aad9",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.40": {
+      "value": "#9687c0",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.50": {
+      "value": "#75669f",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.60": {
+      "value": "#584a7d",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.70": {
+      "value": "#3e315f",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.80": {
+      "value": "#281d44",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet-desaturated.90": {
+      "value": "#180e30",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.0": {
+      "value": "#f5ecff",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.10": {
+      "value": "#eaddff",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.20": {
+      "value": "#d4c1ff",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.30": {
+      "value": "#b89cff",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.40": {
+      "value": "#9871ff",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.50": {
+      "value": "#764edd",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.60": {
+      "value": "#5939a8",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.70": {
+      "value": "#3e2976",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.80": {
+      "value": "#271c48",
+      "type": "color",
+      "chain": []
+    },
+    "color.violet.90": {
+      "value": "#161423",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.@base": {
+      "value": "#ffffff",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.10": {
+      "value": "oklch(1 0 0 / 10%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.20": {
+      "value": "oklch(1 0 0 / 20%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.30": {
+      "value": "oklch(1 0 0 / 30%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.40": {
+      "value": "oklch(1 0 0 / 40%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.50": {
+      "value": "oklch(1 0 0 / 50%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.60": {
+      "value": "oklch(1 0 0 / 60%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.70": {
+      "value": "oklch(1 0 0 / 70%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.80": {
+      "value": "oklch(1 0 0 / 80%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.white.alpha.90": {
+      "value": "oklch(1 0 0 / 90%)",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.0": {
+      "value": "#f9f5e6",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.10": {
+      "value": "#fde8b5",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.20": {
+      "value": "#fbcc77",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.30": {
+      "value": "#f3a81e",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.40": {
+      "value": "#db820e",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.50": {
+      "value": "#b26100",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.60": {
+      "value": "#854800",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.70": {
+      "value": "#5f3100",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.80": {
+      "value": "#3e1d00",
+      "type": "color",
+      "chain": []
+    },
+    "color.yellow.90": {
+      "value": "#270f00",
+      "type": "color",
+      "chain": []
+    },
+    "focus.outline.@base": {
+      "value": "{focus.outline.width} solid {focus.outline.color}",
+      "type": null,
+      "chain": [],
+      "unresolvedRefs": [
+        "focus.outline.width",
+        "focus.outline.color"
+      ],
+      "substituted": "2px solid #764edd",
+      "dark": {
+        "value": "{focus.outline.width} solid {focus.outline.color}",
+        "chain": [],
+        "unresolvedRefs": [
+          "focus.outline.width",
+          "focus.outline.color"
+        ],
+        "substituted": "2px solid #b89cff"
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid #764edd"
+          },
+          "dark": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid #b89cff"
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid #764edd"
+          },
+          "dark": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid #b89cff"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid AccentColor"
+          },
+          "dark": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid AccentColor"
+          }
+        }
+      }
+    },
+    "focus.outline.color": {
+      "value": "#764edd",
+      "type": "color",
+      "chain": [
+        "color.accent.primary.@base",
+        "color.violet.50"
+      ],
+      "dark": {
+        "value": "#b89cff",
+        "chain": [
+          "color.accent.primary.@base",
+          "color.violet.30"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.primary.@base"
+            ]
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.primary.@base"
+            ]
+          }
+        }
+      }
+    },
+    "focus.outline.inset": {
+      "value": "calc(-1 * {focus.outline.width})",
+      "type": "dimension",
+      "chain": [],
+      "unresolvedRefs": [
+        "focus.outline.width"
+      ],
+      "substituted": "calc(-1 * 2px)"
+    },
+    "focus.outline.offset": {
+      "value": "2px",
+      "type": "dimension",
+      "chain": []
+    },
+    "focus.outline.width": {
+      "value": "2px",
+      "type": "dimension",
+      "chain": []
+    },
+    "font.size.heading.large": {
+      "value": "1.467rem",
+      "type": "dimension",
+      "chain": [
+        "font.size.xlarge"
+      ]
+    },
+    "font.size.heading.medium": {
+      "value": "1.133rem",
+      "type": "dimension",
+      "chain": [
+        "font.size.large"
+      ]
+    },
+    "font.size.heading.xlarge": {
+      "value": "1.6rem",
+      "type": "dimension",
+      "chain": [
+        "font.size.xxlarge"
+      ]
+    },
+    "font.size.large": {
+      "value": "1.133rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "font.size.root": {
+      "value": "15px",
+      "type": "dimension",
+      "chain": [],
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "15px",
+            "chain": []
+          },
+          "dark": {
+            "value": "15px",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "unset",
+            "chain": []
+          },
+          "dark": {
+            "value": "unset",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "unset",
+            "chain": []
+          },
+          "dark": {
+            "value": "unset",
+            "chain": []
+          }
+        }
+      }
+    },
+    "font.size.small": {
+      "value": "0.867rem",
+      "type": "dimension",
+      "chain": [],
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "0.867rem",
+            "chain": []
+          },
+          "dark": {
+            "value": "0.867rem",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "1rem",
+            "chain": []
+          },
+          "dark": {
+            "value": "1rem",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "1rem",
+            "chain": []
+          },
+          "dark": {
+            "value": "1rem",
+            "chain": []
+          }
+        }
+      }
+    },
+    "font.size.xlarge": {
+      "value": "1.467rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "font.size.xxlarge": {
+      "value": "1.6rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "font.size.xxxlarge": {
+      "value": "2.2rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "font.weight.@base": {
+      "value": "normal",
+      "type": "fontWeight",
+      "chain": []
+    },
+    "font.weight.bold": {
+      "value": 700,
+      "type": "fontWeight",
+      "chain": []
+    },
+    "font.weight.heading": {
+      "value": 600,
+      "type": "fontWeight",
+      "chain": [
+        "font.weight.semibold"
+      ]
+    },
+    "font.weight.semibold": {
+      "value": 600,
+      "type": "fontWeight",
+      "chain": []
+    },
+    "motion.easing.emphasized": {
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "type": null,
+      "chain": []
+    },
+    "motion.easing.standard": {
+      "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "type": null,
+      "chain": []
+    },
+    "size.image.large": {
+      "value": "64px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.image.medium": {
+      "value": "56px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.image.small": {
+      "value": "48px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.image.xlarge": {
+      "value": "80px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.image.xsmall": {
+      "value": "40px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.image.xxlarge": {
+      "value": "96px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.item.large": {
+      "value": "32px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.item.medium": {
+      "value": "24px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.item.small": {
+      "value": "16px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.item.xlarge": {
+      "value": "48px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.item.xsmall": {
+      "value": "12px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.layout.large": {
+      "value": "400px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.layout.medium": {
+      "value": "300px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.layout.small": {
+      "value": "200px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.layout.xlarge": {
+      "value": "500px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.layout.xsmall": {
+      "value": "100px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.sidebar.@base": {
+      "value": "280px",
+      "type": "dimension",
+      "chain": []
+    },
+    "size.sidebar.narrow": {
+      "value": "118px",
+      "type": "dimension",
+      "chain": []
+    },
+    "space.large": {
+      "value": "1rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "space.medium": {
+      "value": "0.75rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "space.small": {
+      "value": "0.5rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "space.xlarge": {
+      "value": "1.5rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "space.xsmall": {
+      "value": "0.25rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "space.xxlarge": {
+      "value": "2rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "space.xxsmall": {
+      "value": "0.125rem",
+      "type": "dimension",
+      "chain": []
+    },
+    "text.color.@base": {
+      "value": "#180e30",
+      "type": "color",
+      "chain": [
+        "color.violet-desaturated.90"
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": []
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": []
+          }
+        }
+      }
+    },
+    "text.color.accent.primary.selected": {
+      "value": "#ffffff",
+      "type": "color",
+      "chain": [
+        "color.white.@base"
+      ],
+      "dark": {
+        "value": "#515054",
+        "chain": [
+          "color.gray.55"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#515054",
+            "chain": [
+              "color.gray.55"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "SelectedItemText",
+            "chain": []
+          },
+          "dark": {
+            "value": "SelectedItemText",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "SelectedItemText",
+            "chain": []
+          },
+          "dark": {
+            "value": "SelectedItemText",
+            "chain": []
+          }
+        }
+      }
+    },
+    "text.color.deemphasized": {
+      "value": "color-mix(in srgb, currentColor 69%, transparent)",
+      "type": "color",
+      "chain": []
+    },
+    "text.color.disabled": {
+      "value": "color-mix(in srgb, currentColor 40%, transparent)",
+      "type": "color",
+      "chain": []
+    },
+    "text.color.error": {
+      "value": "#c52d4f",
+      "type": "color",
+      "chain": [
+        "color.red.50"
+      ],
+      "dark": {
+        "value": "#ffb6bf",
+        "chain": [
+          "color.red.20"
+        ]
+      }
+    },
+    "text.color.list.item.hover": {
+      "value": "#180e30",
+      "type": "color",
+      "chain": [
+        "text.color.@base",
+        "color.violet-desaturated.90"
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "text.color.@base"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -9,315 +9,585 @@
       "type": "color",
       "chain": [
         "color.blue.50"
-      ]
+      ],
+      "dark": {
+        "value": "#7bb2ff",
+        "chain": [
+          "color.blue.30"
+        ]
+      }
     },
     "tab.group.blue.hover": {
       "value": "#3246b0",
       "type": "color",
       "chain": [
         "color.blue.60"
-      ]
+      ],
+      "dark": {
+        "value": "#5a87fd",
+        "chain": [
+          "color.blue.40"
+        ]
+      }
     },
     "tab.group.blue.invert": {
       "value": "#7bb2ff",
       "type": "color",
       "chain": [
         "color.blue.30"
-      ]
+      ],
+      "dark": {
+        "value": "#455fe7",
+        "chain": [
+          "color.blue.50"
+        ]
+      }
     },
     "tab.group.blue.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#111524",
+        "chain": [
+          "color.blue.90"
+        ]
+      }
     },
     "tab.group.blue.text.invert": {
       "value": "#111524",
       "type": "color",
       "chain": [
         "color.blue.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     },
     "tab.group.cyan.@base": {
       "value": "#0a809f",
       "type": "color",
       "chain": [
         "color.cyan.50"
-      ]
+      ],
+      "dark": {
+        "value": "#4cc4e1",
+        "chain": [
+          "color.cyan.30"
+        ]
+      }
     },
     "tab.group.cyan.hover": {
       "value": "#066077",
       "type": "color",
       "chain": [
         "color.cyan.60"
-      ]
+      ],
+      "dark": {
+        "value": "#10a4ca",
+        "chain": [
+          "color.cyan.40"
+        ]
+      }
     },
     "tab.group.cyan.invert": {
       "value": "#4cc4e1",
       "type": "color",
       "chain": [
         "color.cyan.30"
-      ]
+      ],
+      "dark": {
+        "value": "#0a809f",
+        "chain": [
+          "color.cyan.50"
+        ]
+      }
     },
     "tab.group.cyan.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#011c23",
+        "chain": [
+          "color.cyan.90"
+        ]
+      }
     },
     "tab.group.cyan.text.invert": {
       "value": "#011c23",
       "type": "color",
       "chain": [
         "color.cyan.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     },
     "tab.group.gray.@base": {
       "value": "#515054",
       "type": "color",
       "chain": [
         "color.gray.55"
-      ]
+      ],
+      "dark": {
+        "value": "#949297",
+        "chain": [
+          "color.gray.40"
+        ]
+      }
     },
     "tab.group.gray.hover": {
       "value": "#312f33",
       "type": "color",
       "chain": [
         "color.gray.65"
-      ]
+      ],
+      "dark": {
+        "value": "#67666a",
+        "chain": [
+          "color.gray.50"
+        ]
+      }
     },
     "tab.group.gray.invert": {
       "value": "#949297",
       "type": "color",
       "chain": [
         "color.gray.40"
-      ]
+      ],
+      "dark": {
+        "value": "#515054",
+        "chain": [
+          "color.gray.55"
+        ]
+      }
     },
     "tab.group.gray.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#121114",
+        "chain": [
+          "color.gray.90"
+        ]
+      }
     },
     "tab.group.gray.text.invert": {
       "value": "#121114",
       "type": "color",
       "chain": [
         "color.gray.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     },
     "tab.group.green.@base": {
       "value": "#008865",
       "type": "color",
       "chain": [
         "color.green.50"
-      ]
+      ],
+      "dark": {
+        "value": "#4acca6",
+        "chain": [
+          "color.green.30"
+        ]
+      }
     },
     "tab.group.green.hover": {
       "value": "#06674b",
       "type": "color",
       "chain": [
         "color.green.60"
-      ]
+      ],
+      "dark": {
+        "value": "#11ae84",
+        "chain": [
+          "color.green.40"
+        ]
+      }
     },
     "tab.group.green.invert": {
       "value": "#4acca6",
       "type": "color",
       "chain": [
         "color.green.30"
-      ]
+      ],
+      "dark": {
+        "value": "#008865",
+        "chain": [
+          "color.green.50"
+        ]
+      }
     },
     "tab.group.green.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#001e12",
+        "chain": [
+          "color.green.90"
+        ]
+      }
     },
     "tab.group.green.text.invert": {
       "value": "#001e12",
       "type": "color",
       "chain": [
         "color.green.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     },
     "tab.group.orange.@base": {
       "value": "#cd4208",
       "type": "color",
       "chain": [
         "color.orange.50"
-      ]
+      ],
+      "dark": {
+        "value": "#ff9565",
+        "chain": [
+          "color.orange.30"
+        ]
+      }
     },
     "tab.group.orange.hover": {
       "value": "#9c2c05",
       "type": "color",
       "chain": [
         "color.orange.60"
-      ]
+      ],
+      "dark": {
+        "value": "#f4682c",
+        "chain": [
+          "color.orange.40"
+        ]
+      }
     },
     "tab.group.orange.invert": {
       "value": "#ff9565",
       "type": "color",
       "chain": [
         "color.orange.30"
-      ]
+      ],
+      "dark": {
+        "value": "#cd4208",
+        "chain": [
+          "color.orange.50"
+        ]
+      }
     },
     "tab.group.orange.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#250e0b",
+        "chain": [
+          "color.orange.90"
+        ]
+      }
     },
     "tab.group.orange.text.invert": {
       "value": "#250e0b",
       "type": "color",
       "chain": [
         "color.orange.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     },
     "tab.group.pink.@base": {
       "value": "#b32e9f",
       "type": "color",
       "chain": [
         "color.pink.50"
-      ]
+      ],
+      "dark": {
+        "value": "#f585d3",
+        "chain": [
+          "color.pink.30"
+        ]
+      }
     },
     "tab.group.pink.hover": {
       "value": "#882078",
       "type": "color",
       "chain": [
         "color.pink.60"
-      ]
+      ],
+      "dark": {
+        "value": "#db54bf",
+        "chain": [
+          "color.pink.40"
+        ]
+      }
     },
     "tab.group.pink.invert": {
       "value": "#f585d3",
       "type": "color",
       "chain": [
         "color.pink.30"
-      ]
+      ],
+      "dark": {
+        "value": "#b32e9f",
+        "chain": [
+          "color.pink.50"
+        ]
+      }
     },
     "tab.group.pink.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#1e111b",
+        "chain": [
+          "color.pink.90"
+        ]
+      }
     },
     "tab.group.pink.text.invert": {
       "value": "#1e111b",
       "type": "color",
       "chain": [
         "color.pink.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     },
     "tab.group.purple.@base": {
       "value": "#9540c8",
       "type": "color",
       "chain": [
         "color.purple.50"
-      ]
+      ],
+      "dark": {
+        "value": "#d490ff",
+        "chain": [
+          "color.purple.30"
+        ]
+      }
     },
     "tab.group.purple.hover": {
       "value": "#702e98",
       "type": "color",
       "chain": [
         "color.purple.60"
-      ]
+      ],
+      "dark": {
+        "value": "#b864ee",
+        "chain": [
+          "color.purple.40"
+        ]
+      }
     },
     "tab.group.purple.invert": {
       "value": "#d490ff",
       "type": "color",
       "chain": [
         "color.purple.30"
-      ]
+      ],
+      "dark": {
+        "value": "#9540c8",
+        "chain": [
+          "color.purple.50"
+        ]
+      }
     },
     "tab.group.purple.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#1a1220",
+        "chain": [
+          "color.purple.90"
+        ]
+      }
     },
     "tab.group.purple.text.invert": {
       "value": "#1a1220",
       "type": "color",
       "chain": [
         "color.purple.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     },
     "tab.group.red.@base": {
       "value": "#c52d4f",
       "type": "color",
       "chain": [
         "color.red.50"
-      ]
+      ],
+      "dark": {
+        "value": "#ff8998",
+        "chain": [
+          "color.red.30"
+        ]
+      }
     },
     "tab.group.red.hover": {
       "value": "#961e3d",
       "type": "color",
       "chain": [
         "color.red.60"
-      ]
+      ],
+      "dark": {
+        "value": "#ed566e",
+        "chain": [
+          "color.red.40"
+        ]
+      }
     },
     "tab.group.red.invert": {
       "value": "#ff8998",
       "type": "color",
       "chain": [
         "color.red.30"
-      ]
+      ],
+      "dark": {
+        "value": "#c52d4f",
+        "chain": [
+          "color.red.50"
+        ]
+      }
     },
     "tab.group.red.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#211014",
+        "chain": [
+          "color.red.90"
+        ]
+      }
     },
     "tab.group.red.text.invert": {
       "value": "#211014",
       "type": "color",
       "chain": [
         "color.red.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     },
     "tab.group.yellow.@base": {
       "value": "#b26100",
       "type": "color",
       "chain": [
         "color.yellow.50"
-      ]
+      ],
+      "dark": {
+        "value": "#f3a81e",
+        "chain": [
+          "color.yellow.30"
+        ]
+      }
     },
     "tab.group.yellow.hover": {
       "value": "#854800",
       "type": "color",
       "chain": [
         "color.yellow.60"
-      ]
+      ],
+      "dark": {
+        "value": "#db820e",
+        "chain": [
+          "color.yellow.40"
+        ]
+      }
     },
     "tab.group.yellow.invert": {
       "value": "#f3a81e",
       "type": "color",
       "chain": [
         "color.yellow.30"
-      ]
+      ],
+      "dark": {
+        "value": "#b26100",
+        "chain": [
+          "color.yellow.50"
+        ]
+      }
     },
     "tab.group.yellow.text.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#270f00",
+        "chain": [
+          "color.yellow.90"
+        ]
+      }
     },
     "tab.group.yellow.text.invert": {
       "value": "#270f00",
       "type": "color",
       "chain": [
         "color.yellow.90"
-      ]
+      ],
+      "dark": {
+        "value": "#ffffff",
+        "chain": [
+          "color.white.@base"
+        ]
+      }
     }
   }
 }

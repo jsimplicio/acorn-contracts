@@ -10,7 +10,62 @@
       "chain": [
         "color.accent.attention",
         "color.green.50"
-      ]
+      ],
+      "dark": {
+        "value": "#90e3c6",
+        "chain": [
+          "color.accent.attention",
+          "color.green.20"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#008865",
+            "chain": [
+              "color.accent.attention",
+              "color.green.50"
+            ]
+          },
+          "dark": {
+            "value": "#90e3c6",
+            "chain": [
+              "color.accent.attention",
+              "color.green.20"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#008865",
+            "chain": [
+              "color.accent.attention",
+              "color.green.50"
+            ]
+          },
+          "dark": {
+            "value": "#90e3c6",
+            "chain": [
+              "color.accent.attention",
+              "color.green.20"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.attention"
+            ]
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.attention"
+            ]
+          }
+        }
+      }
     },
     "tab.background.color.@base": {
       "value": "transparent",
@@ -24,7 +79,53 @@
       "type": "color",
       "chain": [
         "toolbarbutton.background.color.hover"
-      ]
+      ],
+      "dark": {
+        "value": "rgba(182, 170, 217, 0.25)",
+        "chain": [
+          "toolbarbutton.background.color.hover"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "rgba(117, 102, 159, 0.25)",
+            "chain": [
+              "toolbarbutton.background.color.hover"
+            ]
+          },
+          "dark": {
+            "value": "rgba(182, 170, 217, 0.25)",
+            "chain": [
+              "toolbarbutton.background.color.hover"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "rgba(117, 102, 159, 0.25)",
+            "chain": [
+              "toolbarbutton.background.color.hover"
+            ]
+          },
+          "dark": {
+            "value": "rgba(182, 170, 217, 0.25)",
+            "chain": [
+              "toolbarbutton.background.color.hover"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": []
+          }
+        }
+      }
     },
     "tab.background.color.selected": {
       "value": "#ffffff",
@@ -32,7 +133,70 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, -moz-dialog 85%, {color.white.@base})",
+            "chain": [
+              "toolbar.background.color"
+            ],
+            "unresolvedRefs": [
+              "color.white.@base"
+            ],
+            "substituted": "color-mix(in srgb, -moz-dialog 85%, #ffffff)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, -moz-dialog 85%, {color.white.@base})",
+            "chain": [
+              "toolbar.background.color"
+            ],
+            "unresolvedRefs": [
+              "color.white.@base"
+            ],
+            "substituted": "color-mix(in srgb, -moz-dialog 85%, #ffffff)"
+          }
+        }
+      }
     },
     "tab.background.width.pinned.expanded": {
       "value": "40px",
@@ -46,7 +210,8 @@
       "unresolvedRefs": [
         "border.width",
         "tab.border.color.@base"
-      ]
+      ],
+      "substituted": "1px solid transparent"
     },
     "tab.border.color.@base": {
       "value": "transparent",
@@ -60,7 +225,8 @@
       "unresolvedRefs": [
         "tab.border.color.selected.leading",
         "tab.border.color.selected.trailing"
-      ]
+      ],
+      "substituted": "linear-gradient(96deg, #b89cff 20.68%, #ff9565 79.34%)"
     },
     "tab.border.color.hover": {
       "value": "transparent",
@@ -140,7 +306,62 @@
       "chain": [
         "color.accent.primary.@base",
         "color.violet.50"
-      ]
+      ],
+      "dark": {
+        "value": "#b89cff",
+        "chain": [
+          "color.accent.primary.@base",
+          "color.violet.30"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.primary.@base"
+            ]
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.primary.@base"
+            ]
+          }
+        }
+      }
     },
     "tab.icon.margin.inline.end": {
       "value": "5.5px",

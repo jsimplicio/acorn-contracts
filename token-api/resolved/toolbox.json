@@ -9,12 +9,90 @@
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-headerbar",
+            "chain": []
+          },
+          "dark": {
+            "value": "-moz-headerbar",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbox.background.color.inactive": {
       "value": "transparent",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "transparent",
+            "chain": []
+          },
+          "dark": {
+            "value": "transparent",
+            "chain": []
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "transparent",
+            "chain": []
+          },
+          "dark": {
+            "value": "transparent",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-headerbarinactive",
+            "chain": []
+          },
+          "dark": {
+            "value": "-moz-headerbarinactive",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbox.background.gradient.@base": {
       "value": "linear-gradient(96deg, color-mix({toolbox.background.gradient.leading} 50%, transparent) 39.84%, color-mix({toolbox.background.gradient.trailing} 50%, transparent) 101.72%)",
@@ -23,21 +101,95 @@
       "unresolvedRefs": [
         "toolbox.background.gradient.leading",
         "toolbox.background.gradient.trailing"
-      ]
+      ],
+      "substituted": "linear-gradient(96deg, color-mix(#eaddff 50%, transparent) 39.84%, color-mix(#ffdbc5 50%, transparent) 101.72%)",
+      "dark": {
+        "value": "linear-gradient(96deg, color-mix({toolbox.background.gradient.leading} 50%, transparent) 39.84%, color-mix({toolbox.background.gradient.trailing} 50%, transparent) 101.72%)",
+        "chain": [],
+        "unresolvedRefs": [
+          "toolbox.background.gradient.leading",
+          "toolbox.background.gradient.trailing"
+        ],
+        "substituted": "linear-gradient(96deg, color-mix(#3e315f 50%, transparent) 39.84%, color-mix(#701c07 50%, transparent) 101.72%)"
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "linear-gradient(96deg, color-mix({toolbox.background.gradient.leading} 50%, transparent) 39.84%, color-mix({toolbox.background.gradient.trailing} 50%, transparent) 101.72%)",
+            "chain": [],
+            "unresolvedRefs": [
+              "toolbox.background.gradient.leading",
+              "toolbox.background.gradient.trailing"
+            ],
+            "substituted": "linear-gradient(96deg, color-mix(#eaddff 50%, transparent) 39.84%, color-mix(#ffdbc5 50%, transparent) 101.72%)"
+          },
+          "dark": {
+            "value": "linear-gradient(96deg, color-mix({toolbox.background.gradient.leading} 50%, transparent) 39.84%, color-mix({toolbox.background.gradient.trailing} 50%, transparent) 101.72%)",
+            "chain": [],
+            "unresolvedRefs": [
+              "toolbox.background.gradient.leading",
+              "toolbox.background.gradient.trailing"
+            ],
+            "substituted": "linear-gradient(96deg, color-mix(#3e315f 50%, transparent) 39.84%, color-mix(#701c07 50%, transparent) 101.72%)"
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "linear-gradient(96deg, color-mix({toolbox.background.gradient.leading} 50%, transparent) 39.84%, color-mix({toolbox.background.gradient.trailing} 50%, transparent) 101.72%)",
+            "chain": [],
+            "unresolvedRefs": [
+              "toolbox.background.gradient.leading",
+              "toolbox.background.gradient.trailing"
+            ],
+            "substituted": "linear-gradient(96deg, color-mix(#eaddff 50%, transparent) 39.84%, color-mix(#ffdbc5 50%, transparent) 101.72%)"
+          },
+          "dark": {
+            "value": "linear-gradient(96deg, color-mix({toolbox.background.gradient.leading} 50%, transparent) 39.84%, color-mix({toolbox.background.gradient.trailing} 50%, transparent) 101.72%)",
+            "chain": [],
+            "unresolvedRefs": [
+              "toolbox.background.gradient.leading",
+              "toolbox.background.gradient.trailing"
+            ],
+            "substituted": "linear-gradient(96deg, color-mix(#3e315f 50%, transparent) 39.84%, color-mix(#701c07 50%, transparent) 101.72%)"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "image(transparent)",
+            "chain": []
+          },
+          "dark": {
+            "value": "image(transparent)",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbox.background.gradient.leading": {
       "value": "#eaddff",
       "type": null,
       "chain": [
         "color.violet.10"
-      ]
+      ],
+      "dark": {
+        "value": "#3e315f",
+        "chain": [
+          "color.violet-desaturated.70"
+        ]
+      }
     },
     "toolbox.background.gradient.trailing": {
       "value": "#ffdbc5",
       "type": null,
       "chain": [
         "color.orange.10"
-      ]
+      ],
+      "dark": {
+        "value": "#701c07",
+        "chain": [
+          "color.orange.70"
+        ]
+      }
     },
     "toolbox.text.color.@base": {
       "value": "#180e30",
@@ -45,7 +197,58 @@
       "chain": [
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-headerbartext",
+            "chain": []
+          },
+          "dark": {
+            "value": "-moz-headerbartext",
+            "chain": []
+          }
+        }
+      }
     },
     "toolbox.text.color.current": {
       "value": "#180e30",
@@ -54,7 +257,67 @@
         "toolbox.text.color.@base",
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "toolbox.text.color.@base",
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "toolbox.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "toolbox.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "toolbox.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "toolbox.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-headerbartext",
+            "chain": [
+              "toolbox.text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "-moz-headerbartext",
+            "chain": [
+              "toolbox.text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "toolbox.text.color.inactive": {
       "value": "#180e30",
@@ -63,7 +326,63 @@
         "toolbox.text.color.@base",
         "text.color.@base",
         "color.violet-desaturated.90"
-      ]
+      ],
+      "dark": {
+        "value": "#f2f0f8",
+        "chain": [
+          "toolbox.text.color.@base",
+          "text.color.@base",
+          "color.violet-desaturated.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "toolbox.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "toolbox.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#180e30",
+            "chain": [
+              "toolbox.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.90"
+            ]
+          },
+          "dark": {
+            "value": "#f2f0f8",
+            "chain": [
+              "toolbox.text.color.@base",
+              "text.color.@base",
+              "color.violet-desaturated.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "-moz-headerbarinactivetext",
+            "chain": []
+          },
+          "dark": {
+            "value": "-moz-headerbarinactivetext",
+            "chain": []
+          }
+        }
+      }
     }
   }
 }

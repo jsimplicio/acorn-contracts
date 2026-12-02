@@ -2,6 +2,12 @@
 
 What actually changed in this repo, by day. Not a promise of what's coming, a record of what's real now, same standard as everything else here. See `AGENTS.md` for the procedural rules behind these changes, not restated here. History before this changelog starts lives in `git log`.
 
+## 2026-12-02
+
+**`resolved/` now carries dark and chrome values.** Firefox resolves a token per realm: in-content pages from `tokens-brand.css`, browser chrome from `tokens-platform.css`, and chrome without the in-app theme layers on Linux's default theme and add-on themes. `resolve.py` now computes all three, light and dark, the way upstream's build does, and writes them beside each row as `dark` and `realms` wherever they differ: 335 rows differ in dark and 224 by realm, base tokens included. Base tokens get their own `resolved/_base.json`. Every existing top-level value is unchanged. The site does not show the new values yet. The Token API page's new "Realms in `resolved/`" section has the shape.
+
+**`realm-check.py` checks `resolved/` against upstream's own resolver**, `toolkit/themes/tools/token_resolve.py`, run over the generated sheets at the synced commit. It found an upstream bug: `--urlbar-icon-fill-opacity` is `light-dark(0.7, 0.95)`, which browsers reject because `light-dark()` takes only colours, so the declaration is invalid and the property falls back to its initial or inherited value.
+
 ## 2026-11-25
 
 **`resolved/` no longer exports high-contrast colours as normal values.** A Nova branch holding only high-contrast keys (`forcedColors`, `prefersContrast`) was reduced to that key, so `toolbarbutton.outline.color.hover` and `.active`, and the four tokens aliasing them (`toolbarbutton.outline.color.selected`, `tab.border.color.selected.@base`, `button.border.color.toolbar.hover`/`.active`), exported a forced-colors purple instead of `transparent`. `resolve.py` now uses a Nova branch only when it sets a normal-mode value, the same test upstream's build applies, and the six now match upstream's `tokens-shared.css` (and `tab.tokens.css` for the tab border). The site already showed `transparent`.

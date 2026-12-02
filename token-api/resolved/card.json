@@ -10,7 +10,64 @@
       "chain": [
         "background.color.box.@base",
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#252428",
+        "chain": [
+          "background.color.box.@base",
+          "color.gray.70"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#252428",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.70"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "background.color.box.@base",
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#171519",
+            "chain": [
+              "background.color.box.@base",
+              "color.gray.80"
+            ]
+          }
+        }
+      }
     },
     "card.border.@base": {
       "value": "{card.border.width} solid {card.border.color}",
@@ -19,12 +76,26 @@
       "unresolvedRefs": [
         "card.border.width",
         "card.border.color"
-      ]
+      ],
+      "substituted": "1px solid color-mix(in srgb, currentColor 10%, transparent)",
+      "dark": {
+        "value": "{card.border.width} solid {card.border.color}",
+        "chain": [],
+        "unresolvedRefs": [
+          "card.border.width",
+          "card.border.color"
+        ],
+        "substituted": "1px solid color-mix(in srgb, currentColor 6%, transparent)"
+      }
     },
     "card.border.color": {
       "value": "color-mix(in srgb, currentColor 10%, transparent)",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "color-mix(in srgb, currentColor 6%, transparent)",
+        "chain": []
+      }
     },
     "card.border.radius.@base": {
       "value": "16px",
@@ -56,7 +127,19 @@
       "unresolvedRefs": [
         "box-shadow.color.lighter.layer-1",
         "box-shadow.color.lighter.layer-2"
-      ]
+      ],
+      "substituted": "0 0.25px 0.75px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.04)",
+      "dark": {
+        "value": "0 0.25px 0.75px {box-shadow.color.lighter.layer-1}, 0 2px 6px {box-shadow.color.lighter.layer-2}",
+        "chain": [
+          "box-shadow.level-2"
+        ],
+        "unresolvedRefs": [
+          "box-shadow.color.lighter.layer-1",
+          "box-shadow.color.lighter.layer-2"
+        ],
+        "substituted": "0 0.25px 0.75px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.12)"
+      }
     },
     "card.box.shadow.hover": {
       "value": "0 0.5px 2px {box-shadow.color.lighter.layer-1}, 0 4px 16px {box-shadow.color.lighter.layer-2}",
@@ -67,7 +150,19 @@
       "unresolvedRefs": [
         "box-shadow.color.lighter.layer-1",
         "box-shadow.color.lighter.layer-2"
-      ]
+      ],
+      "substituted": "0 0.5px 2px rgba(0, 0, 0, 0.02), 0 4px 16px rgba(0, 0, 0, 0.04)",
+      "dark": {
+        "value": "0 0.5px 2px {box-shadow.color.lighter.layer-1}, 0 4px 16px {box-shadow.color.lighter.layer-2}",
+        "chain": [
+          "box-shadow.level-4"
+        ],
+        "unresolvedRefs": [
+          "box-shadow.color.lighter.layer-1",
+          "box-shadow.color.lighter.layer-2"
+        ],
+        "substituted": "0 0.5px 2px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.12)"
+      }
     },
     "card.cover.image.border.radius": {
       "value": "12px",
@@ -114,21 +209,195 @@
       "unresolvedRefs": [
         "focus.outline.width",
         "focus.outline.color"
-      ]
+      ],
+      "substituted": "2px solid #764edd",
+      "dark": {
+        "value": "{focus.outline.width} solid {focus.outline.color}",
+        "chain": [
+          "focus.outline.@base"
+        ],
+        "unresolvedRefs": [
+          "focus.outline.width",
+          "focus.outline.color"
+        ],
+        "substituted": "2px solid #b89cff"
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [
+              "focus.outline.@base"
+            ],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid #764edd"
+          },
+          "dark": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [
+              "focus.outline.@base"
+            ],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid #b89cff"
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [
+              "focus.outline.@base"
+            ],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid #764edd"
+          },
+          "dark": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [
+              "focus.outline.@base"
+            ],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid #b89cff"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [
+              "focus.outline.@base"
+            ],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid AccentColor"
+          },
+          "dark": {
+            "value": "{focus.outline.width} solid {focus.outline.color}",
+            "chain": [
+              "focus.outline.@base"
+            ],
+            "unresolvedRefs": [
+              "focus.outline.width",
+              "focus.outline.color"
+            ],
+            "substituted": "2px solid AccentColor"
+          }
+        }
+      }
     },
     "card.font.size.@base": {
       "value": "15px",
       "type": "dimension",
       "chain": [
         "font.size.root"
-      ]
+      ],
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "15px",
+            "chain": [
+              "font.size.root"
+            ]
+          },
+          "dark": {
+            "value": "15px",
+            "chain": [
+              "font.size.root"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "unset",
+            "chain": [
+              "font.size.root"
+            ]
+          },
+          "dark": {
+            "value": "unset",
+            "chain": [
+              "font.size.root"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "unset",
+            "chain": [
+              "font.size.root"
+            ]
+          },
+          "dark": {
+            "value": "unset",
+            "chain": [
+              "font.size.root"
+            ]
+          }
+        }
+      }
     },
     "card.font.size.compact": {
       "value": "0.867rem",
       "type": "dimension",
       "chain": [
         "font.size.small"
-      ]
+      ],
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "0.867rem",
+            "chain": [
+              "font.size.small"
+            ]
+          },
+          "dark": {
+            "value": "0.867rem",
+            "chain": [
+              "font.size.small"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "1rem",
+            "chain": [
+              "font.size.small"
+            ]
+          },
+          "dark": {
+            "value": "1rem",
+            "chain": [
+              "font.size.small"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "1rem",
+            "chain": [
+              "font.size.small"
+            ]
+          },
+          "dark": {
+            "value": "1rem",
+            "chain": [
+              "font.size.small"
+            ]
+          }
+        }
+      }
     },
     "card.gap.@base": {
       "value": "0.75rem",
@@ -164,7 +433,68 @@
       "chain": [
         "button.background.color.active",
         "color.violet-desaturated.30"
-      ]
+      ],
+      "dark": {
+        "value": "#9687c0",
+        "chain": [
+          "button.background.color.active",
+          "color.violet-desaturated.40"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#b6aad9",
+            "chain": [
+              "button.background.color.active",
+              "color.violet-desaturated.30"
+            ]
+          },
+          "dark": {
+            "value": "#9687c0",
+            "chain": [
+              "button.background.color.active",
+              "color.violet-desaturated.40"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 50%, transparent)",
+            "chain": [
+              "button.background.color.active"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #764edd 50%, transparent)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 75%, transparent)",
+            "chain": [
+              "button.background.color.active"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #b89cff 75%, transparent)"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 30%, transparent)",
+            "chain": [
+              "button.background.color.active"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 30%, transparent)",
+            "chain": [
+              "button.background.color.active"
+            ]
+          }
+        }
+      }
     },
     "card.header.background.color.hover": {
       "value": "#d2c8ec",
@@ -172,7 +502,68 @@
       "chain": [
         "button.background.color.hover",
         "color.violet-desaturated.20"
-      ]
+      ],
+      "dark": {
+        "value": "#75669f",
+        "chain": [
+          "button.background.color.hover",
+          "color.violet-desaturated.50"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#d2c8ec",
+            "chain": [
+              "button.background.color.hover",
+              "color.violet-desaturated.20"
+            ]
+          },
+          "dark": {
+            "value": "#75669f",
+            "chain": [
+              "button.background.color.hover",
+              "color.violet-desaturated.50"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 32%, transparent)",
+            "chain": [
+              "button.background.color.hover"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #764edd 32%, transparent)"
+          },
+          "dark": {
+            "value": "color-mix(in srgb, {color.accent.primary.@base} 55%, transparent)",
+            "chain": [
+              "button.background.color.hover"
+            ],
+            "unresolvedRefs": [
+              "color.accent.primary.@base"
+            ],
+            "substituted": "color-mix(in srgb, #b89cff 55%, transparent)"
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.hover"
+            ]
+          },
+          "dark": {
+            "value": "color-mix(in srgb, currentColor 17%, transparent)",
+            "chain": [
+              "button.background.color.hover"
+            ]
+          }
+        }
+      }
     },
     "card.header.border.color.@base": {
       "value": "transparent",
@@ -195,7 +586,62 @@
       "chain": [
         "button.text.color.@base",
         "color.violet.90"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "button.text.color.@base",
+          "color.gray.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "card.header.text.color.active": {
       "value": "#161423",
@@ -204,7 +650,69 @@
         "button.text.color.active",
         "button.text.color.@base",
         "color.violet.90"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "button.text.color.active",
+          "button.text.color.@base",
+          "color.gray.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.active",
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.active",
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.active",
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.active",
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.active",
+              "button.text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.active",
+              "button.text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "card.header.text.color.hover": {
       "value": "#161423",
@@ -213,7 +721,69 @@
         "button.text.color.hover",
         "button.text.color.@base",
         "color.violet.90"
-      ]
+      ],
+      "dark": {
+        "value": "#fcfbff",
+        "chain": [
+          "button.text.color.hover",
+          "button.text.color.@base",
+          "color.gray.0"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.hover",
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.hover",
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#161423",
+            "chain": [
+              "button.text.color.hover",
+              "button.text.color.@base",
+              "color.violet.90"
+            ]
+          },
+          "dark": {
+            "value": "#fcfbff",
+            "chain": [
+              "button.text.color.hover",
+              "button.text.color.@base",
+              "color.gray.0"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.hover",
+              "button.text.color.@base"
+            ]
+          },
+          "dark": {
+            "value": "currentColor",
+            "chain": [
+              "button.text.color.hover",
+              "button.text.color.@base"
+            ]
+          }
+        }
+      }
     },
     "card.padding.@base": {
       "value": "1rem",

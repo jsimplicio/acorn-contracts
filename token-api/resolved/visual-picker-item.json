@@ -10,7 +10,14 @@
       "chain": [
         "border.color.interactive.@base",
         "color.gray.45"
-      ]
+      ],
+      "dark": {
+        "value": "#949297",
+        "chain": [
+          "border.color.interactive.@base",
+          "color.gray.40"
+        ]
+      }
     },
     "moz-visual-picker-item.border.radius.@base": {
       "value": "12px",
@@ -32,7 +39,8 @@
       "chain": [],
       "unresolvedRefs": [
         "border.width"
-      ]
+      ],
+      "substituted": "calc(1px * 3)"
     }
   }
 }

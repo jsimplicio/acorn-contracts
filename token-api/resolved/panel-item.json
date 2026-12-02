@@ -19,7 +19,8 @@
       "unresolvedRefs": [
         "panel-menuitem.padding.inline",
         "icon.size.@base"
-      ]
+      ],
+      "substituted": "calc(8px + 16px)"
     },
     "panel-item.button.border.radius": {
       "value": "16px",
@@ -37,7 +38,8 @@
       ],
       "unresolvedRefs": [
         "panel-menuitem.margin.inline"
-      ]
+      ],
+      "substituted": "0 8px"
     },
     "panel-item.button.padding.@base": {
       "value": "{panel-menuitem.padding.block} {panel-menuitem.padding.inline}",
@@ -48,7 +50,8 @@
       "unresolvedRefs": [
         "panel-menuitem.padding.block",
         "panel-menuitem.padding.inline"
-      ]
+      ],
+      "substituted": "8px 8px"
     },
     "panel-item.button.padding.inline.start.@base": {
       "value": "calc({panel-menuitem.padding.inline} + {icon.size.@base})",
@@ -57,7 +60,8 @@
       "unresolvedRefs": [
         "panel-menuitem.padding.inline",
         "icon.size.@base"
-      ]
+      ],
+      "substituted": "calc(8px + 16px)"
     },
     "panel-item.button.padding.inline.start.offset": {
       "value": "0.5rem",
@@ -84,7 +88,8 @@
       "chain": [],
       "unresolvedRefs": [
         "panel-menuitem.margin.inline"
-      ]
+      ],
+      "substituted": "0 8px"
     },
     "panel-menuitem.margin.inline": {
       "value": "8px",
@@ -98,7 +103,8 @@
       "unresolvedRefs": [
         "panel-menuitem.padding.block",
         "panel-menuitem.padding.inline"
-      ]
+      ],
+      "substituted": "8px 8px"
     },
     "panel-menuitem.padding.block": {
       "value": "8px",

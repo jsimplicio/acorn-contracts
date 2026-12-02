@@ -7,7 +7,11 @@
     "table.background.color": {
       "value": "#f8f8fa",
       "type": "color",
-      "chain": []
+      "chain": [],
+      "dark": {
+        "value": "rgb(35, 34, 43)",
+        "chain": []
+      }
     },
     "table.border.color": {
       "value": "color-mix(in srgb, currentColor 41%, transparent)",
@@ -20,14 +24,111 @@
       "chain": [
         "color.accent.primary.@base",
         "color.violet.50"
-      ]
+      ],
+      "dark": {
+        "value": "#b89cff",
+        "chain": [
+          "color.accent.primary.@base",
+          "color.violet.30"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "#764edd",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.50"
+            ]
+          },
+          "dark": {
+            "value": "#b89cff",
+            "chain": [
+              "color.accent.primary.@base",
+              "color.violet.30"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.primary.@base"
+            ]
+          },
+          "dark": {
+            "value": "AccentColor",
+            "chain": [
+              "color.accent.primary.@base"
+            ]
+          }
+        }
+      }
     },
     "table.header.text.color.@base": {
       "value": "#ffffff",
       "type": "color",
       "chain": [
         "color.white.@base"
-      ]
+      ],
+      "dark": {
+        "value": "#15141a",
+        "chain": [
+          "color.gray.100"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#ffffff",
+            "chain": [
+              "color.white.@base"
+            ]
+          },
+          "dark": {
+            "value": "#15141a",
+            "chain": [
+              "color.gray.100"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "AccentColorText",
+            "chain": []
+          },
+          "dark": {
+            "value": "AccentColorText",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "AccentColorText",
+            "chain": []
+          },
+          "dark": {
+            "value": "AccentColorText",
+            "chain": []
+          }
+        }
+      }
     },
     "table.row.background.color.@base": {
       "value": "#f7f6fb",
@@ -35,14 +136,109 @@
       "chain": [
         "background.color.canvas",
         "color.gray.05"
-      ]
+      ],
+      "dark": {
+        "value": "#131215",
+        "chain": [
+          "background.color.canvas",
+          "color.gray.85"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#f7f6fb",
+            "chain": [
+              "background.color.canvas",
+              "color.gray.05"
+            ]
+          },
+          "dark": {
+            "value": "#131215",
+            "chain": [
+              "background.color.canvas",
+              "color.gray.85"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "Canvas",
+            "chain": [
+              "background.color.canvas"
+            ]
+          },
+          "dark": {
+            "value": "Canvas",
+            "chain": [
+              "background.color.canvas"
+            ]
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "Canvas",
+            "chain": [
+              "background.color.canvas"
+            ]
+          },
+          "dark": {
+            "value": "Canvas",
+            "chain": [
+              "background.color.canvas"
+            ]
+          }
+        }
+      }
     },
     "table.row.background.color.alternate": {
       "value": "#d6d5da",
       "type": "color",
       "chain": [
         "color.gray.20"
-      ]
+      ],
+      "dark": {
+        "value": "#312f33",
+        "chain": [
+          "color.gray.65"
+        ]
+      },
+      "realms": {
+        "in-content": {
+          "light": {
+            "value": "#d6d5da",
+            "chain": [
+              "color.gray.20"
+            ]
+          },
+          "dark": {
+            "value": "#312f33",
+            "chain": [
+              "color.gray.65"
+            ]
+          }
+        },
+        "chrome": {
+          "light": {
+            "value": "rgba(0, 0, 0, 0.05)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgba(255, 255, 255, 0.05)",
+            "chain": []
+          }
+        },
+        "chrome-native": {
+          "light": {
+            "value": "rgba(0, 0, 0, 0.05)",
+            "chain": []
+          },
+          "dark": {
+            "value": "rgba(255, 255, 255, 0.05)",
+            "chain": []
+          }
+        }
+      }
     }
   }
 }

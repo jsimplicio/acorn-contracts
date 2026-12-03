@@ -11,9 +11,9 @@ description: >
 
 # Sync and drift
 
-This repo has no single command that runs the whole chain. It's four independently-readable
-scripts, run in order, then derived files regenerated, then one human-facing summary.
-Building one combined script was considered and rejected: it would couple four
+This repo has no single command that runs the whole chain. It's a chain of
+independently-readable scripts, run in order, then derived files regenerated, then one human-facing summary.
+Building one combined script was considered and rejected: it would couple several
 independently-debuggable things into one thing that's harder to debug when one leg
 breaks. Run them separately, every time.
 
@@ -21,29 +21,37 @@ breaks. Run them separately, every time.
 
 ```sh
 python3 token-api/sync.py              # 1. fetch + convert real upstream tokens (network)
-python3 token-api/figma-check.py       # 2. token-level Figma existence check
-python3 component-api/check-drift.py   # 3. component source-file drift (no --advance)
-python3 component-api/figma-check.py   # 4. component-level Figma existence check (no --advance)
-python3 token-api/resolve.py           # 5. re-resolve: sync.py just rewrote its inputs
-python3 build-manifest.py              # 6. token basenames may have changed
-python3 build-search-index.py          # 7. any of the above, or any doc edit, feeds this
-python3 check-index-data.py            # 8. validate index.html DATA vs component-api/
-python3 validate-schemas.py            # 9. validate every entry against its schema
-python3 token-api/sync-report.py --open  # 10. browser view of token changes, for the human to review
+python3 token-api/resolve.py           # 2. re-resolve: sync.py just rewrote its inputs
+python3 token-api/realm-check.py       # 3. check resolved/ against upstream's own resolver (network)
+python3 token-api/figma-check.py       # 4. token-level Figma existence check; reads resolved/
+python3 component-api/check-drift.py   # 5. component source-file drift (no --advance)
+python3 component-api/figma-check.py   # 6. component-level Figma existence check (no --advance)
+python3 build-manifest.py              # 7. token basenames may have changed
+python3 build-search-index.py          # 8. any of the above, or any doc edit, feeds this
+python3 check-index-data.py            # 9. validate index.html DATA vs component-api/
+python3 validate-schemas.py            # 10. validate every entry against its schema
+python3 token-api/sync-report.py --open  # 11. browser view of token changes, for the human to review
 ```
 
-**Step 10 is the review, not a check.** Hand the user `token-api/sync-report.html` before
+**Step 11 is the review, not a check.** Hand the user `token-api/sync-report.html` before
 committing a token sync; it diffs the working tree against HEAD, so it only means
 something while the sync is uncommitted.
 
-**Step 4 needs a fresh pull first to mean anything.** `component-api/figma-check.py`
+**Step 6 needs a fresh pull first to mean anything.** `component-api/figma-check.py`
 only diffs whatever's sitting in `component-api/figma-components-dump.json`. It does not
 fetch. Re-pull that dump via the Runlayer Figma MCP connector
-(`figma_list_file_components_for_code_connect`) before step 4 if you want it to report
+(`figma_list_file_components_for_code_connect`) before step 6 if you want it to report
 real additions/removals since last time, not just "no changes" because nothing refreshed.
-Same logic applies to `token-api/figma-token-map.json` from step 2 feeding step 1's
-cross-reference annotations, so run step 1 before step 2, not after, or the annotations
-reflect a stale prior sync's Figma state.
+
+**Step 1's printed `[figma ...]` notes are always one run behind.** `sync.py` reads
+`token-api/figma-token-map.json` as the previous step 4 left it, before step 4 regenerates
+it. Take Figma status from step 11's report, whose In Figma column reads the fresh map.
+
+**Step 3 fails on a mismatch, and its exceptions are permanent states.** A `MISMATCHES`
+line is a real finding: `resolve.py` or upstream changed how a value resolves, so read it
+before committing. Its "known exceptions" are listed in `realm-check.py` with a reason (the
+`tab.text.color.*` rows, `urlbar.icon.fill.opacity`); name each row once, not each of its
+exception lines. A "no longer fires" line means one was fixed and its entry should go.
 
 **Never pass `--advance`** to `check-drift.py` or `component-api/figma-check.py` without
 the user explicitly triaging the diff first. Advancing before looking spends the signal
@@ -60,10 +68,10 @@ between as checked when nobody looked at it.
 - **Re-read the actual current output, every time.** Don't paraphrase from memory of an
   earlier run, even one from the same session. A tool's bucket/count is cheap to re-check
   and expensive to misreport.
-- **Give ONE consolidated summary across all 9 steps**, not a separate dump per script.
+- **Give ONE consolidated summary across every step**, not a separate dump per script.
   `sync.py`'s own token-change report already groups by owning component (via
-  `token-api/id-map.json`) and annotates each with Figma status. Lead with that, not a
-  flat list.
+  `token-api/id-map.json`). Lead with that grouping, not a flat list, but take each
+  token's Figma status from step 11's report: `sync.py`'s notes are one run behind.
 - **Separate genuinely new findings from permanent, expected states.** Some things will
   show up on every single run and are not regressions: a component id whose words are a
   strict subset of a compound Figma name (e.g. `textarea` vs "Input Textarea") will always

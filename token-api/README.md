@@ -101,7 +101,12 @@ Each row keeps its top-level `value`, `chain` and `unresolvedRefs` (in-content, 
 - **Entries** hold only `value`, `chain`, `unresolvedRefs`, `substituted`, `declared` and `via`; `type` stays at the top level. "Differs" compares `substituted` where present, else `value`, never `chain`.
 - **Not set in a realm:** `{"value": null, "declared": false}`, plus `"via": "--name"` when the value needs a token that realm does not declare. `moz-page-nav.margin.block.start` in both chrome realms is the case today: it is `var(--page-space-block-start)`, which only `tokens-brand.css` sets. A token set in no realm at all is undeclared at the top level too, keeping its `type` and naming in `onlyIn` the high-contrast keys it is set under.
 - **`resolved/_base.json`** holds every base token (`<stem>.<path>`, 229 today) in the same shape.
-- **Not covered:** values an add-on theme sets inline, sheets that are not token sheets, and consumer overrides; these are the token sheets' values, not the painted ones. Three `tab.text.color.*` rows reference tokens tab's id-map does not load and carry no blocks.
+- **Not covered:** these are the token sheets' values, not always the painted ones. Sheets that are not token sheets and consumer overrides are not read, and three `tab.text.color.*` rows reference tokens tab's id-map does not load, so they carry no blocks.
+- **Edges** (`toolkit/modules/LightweightThemeConsumer.sys.mjs`):
+  - An add-on theme sets some values inline from its own data, through `toolkitVariableMap` and `browser/themes/ThemeVariableMap.sys.mjs` (toolbar, field, panel, tab and sidebar colours among them), which override the chrome-native values here. A theme's experiment data can set any property, and load a whole stylesheet.
+  - A Nova private window, outside permanent private browsing and with `browser.theme.dark-private-windows` on, swaps a default or in-app theme for the built-in private theme. Chrome there gets the in-app layer, on Linux too, plus that theme's inline values.
+  - An AI window swaps in its own theme: the window gets the in-app layer, plus that theme's inline values.
+  - A sidebar panel is a separate document. A token sheet imported into its shadow DOM (`sidebar-tab-row.css` imports `tab.tokens.css`) matches `:host` under any theme, but the native-theme switch every non-default theme sets (`forceNonNativeTheme`) applies only to the window's own document, so on Linux such a panel gets chrome-native's values under every theme, built-in Light and Dark included.
 - **Checked against upstream** by `realm-check.py`, which runs upstream's own resolver over the generated sheets.
 
 ## The "In Figma" column

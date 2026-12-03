@@ -9,16 +9,19 @@ Several checked-in files are derived from others, and **no sync regenerates them
 ```sh
 python3 token-api/sync.py         # 1. fetch + convert real upstream tokens (network)
 python3 token-api/resolve.py      # 2. re-resolve: sync.py just rewrote its inputs
-python3 token-api/figma-check.py  # 3. re-check names: resolved/ and base/ moved
-python3 build-manifest.py         # 4. token basenames may have changed
-python3 build-search-index.py     # 5. any of the above, or any README edit, feeds this
+python3 token-api/realm-check.py  # 3. check resolved/ against upstream's own resolver (network)
+python3 token-api/figma-check.py  # 4. re-check names: resolved/ and base/ moved
+python3 build-manifest.py         # 5. token basenames may have changed
+python3 build-search-index.py     # 6. any of the above, or any README edit, feeds this
 ```
 
 `update-meta.py` is the one exception to the order: it reads this repo's own git history, so it runs *after* committing a change to `component-api/` or `guidance-api/`, not before.
 
 `component-api/figma-check.py` is a second exception: it runs on its own schedule, not as part of this chain. Re-run it whenever `component-api/figma-components-dump.json` gets re-pulled (see `component-api/README.md`), and pass `--advance` only once its diff has actually been triaged.
 
-**Steps 2-5 are the easy half to forget, and forgetting them is silent.** A stale derived file still validates against its schema and still looks plausible. Each derived file therefore has a CI guard in `.github/workflows/check-derived.yml`. Treat that as the backstop, not the reminder: run the chain locally and CI has nothing to say.
+**Steps 2 and 4-6 are the easy half to forget, and forgetting them is silent.** A stale derived file still validates against its schema and still looks plausible. Each derived file therefore has a CI guard in `.github/workflows/check-derived.yml`. Treat that as the backstop, not the reminder: run the chain locally and CI has nothing to say.
+
+**Step 3 is the one with no CI guard**, because it fetches upstream. `realm-check.py` runs upstream's own token resolver, `toolkit/themes/tools/token_resolve.py`, over the generated token sheets at `sync-manifest.json`'s commit, and compares every value in `resolved/` with its answer in each realm, light and dark. It writes nothing. Exit 0 means everything matches or is a listed exception; 1 is a mismatch, a change in `resolve.py` or upstream to understand before committing; 2 means it could not fetch or found something in the sheets it does not model, such as a new `@media` condition. Its exceptions sit in the script, each with a reason, and a run fails when one stops firing, so a fixed one gets removed rather than lingering. `--top-level` compares only each row's top-level value.
 
 **`component-api/` has no sync at all, deliberately.** `check-drift.py` reports which tracked components' real source moved and which real widgets have no entry yet; writing an actual `<id>.json` still means reading real upstream source (see `component-api/README.md`). A plain run is read-only and safe to repeat. `--advance` stores this run's hashes as the new baseline, recording every finding as checked whether or not anyone acted on it, so pass it only once the findings are triaged, and pin it with `--ref` to the commit you triaged. `AGENTS.md` has the triage procedure.
 

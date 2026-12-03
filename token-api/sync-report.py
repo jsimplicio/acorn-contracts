@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Write token-api/sync-report.html: what an uncommitted token sync changed, readable in a browser.
 
-Compares the working tree against HEAD, so run it after sync.py, figma-check.py
-and resolve.py, before committing. The output is gitignored and never published.
+Compares the working tree against HEAD, so run it after sync.py, resolve.py and
+figma-check.py, before committing. The output is gitignored and never published.
 
 Rows come from the raw token files, so every change shows (Proton values and
-theme branches included); resolved/ only annotates them with the Nova value,
-and adds rows for tokens whose own entry is untouched but whose alias target moved.
+theme branches included); resolved/ annotates them with the Nova value and any
+dark or chrome value that moved, and adds rows for tokens whose own entry is
+untouched but whose resolved value, or one of its dark or chrome values, moved.
 
 Usage: python3 token-api/sync-report.py [--open]
 """
@@ -70,19 +71,51 @@ def field_diffs(old_leaf, new_leaf):
 
 
 def resolved_index(load):
-    """resolved key -> token across every resolved/*.json, from HEAD or the working tree."""
+    """(resolved key -> token across every resolved/*.json, the keys _base.json holds), from HEAD or the tree."""
     names = {Path(n).name for n in git("ls-tree", "--name-only", "HEAD", "resolved/").split()}
     names |= {p.name for p in (SCRIPT_DIR / "resolved").glob("*.json")}
-    out = {}
+    out, base = {}, set()
     for name in sorted(names):
         for key, tok in ((load(f"resolved/{name}") or {}).get("tokens") or {}).items():
             out.setdefault(key, tok)
-    return out
+            if name == "_base.json":
+                base.add(key)
+    return out, base
+
+
+REALM_PAIRS = [("in-content", "dark")] + [(r, s) for r in ("chrome", "chrome-native") for s in ("light", "dark")]
+
+
+def shown(entry):
+    """What a resolved entry shows: its substituted value, else its value; not set, with its via."""
+    if entry.get("declared") is False:
+        return ("not set", entry.get("via"))
+    return entry.get("substituted", entry.get("value"))
+
+
+def realm_entry(row, realm, scheme):
+    """resolved/'s consumer rule: realms[realm][scheme], else dark for dark, else the top level."""
+    entry = ((row.get("realms") or {}).get(realm) or {}).get(scheme)
+    if entry is None and scheme == "dark":
+        entry = row.get("dark")
+    return entry if entry is not None else row
 
 
 def same_top(old, new):
-    """Whether a resolved row's top-level value and chain are unchanged; dark and realms are not shown yet."""
-    return (old.get("value"), old.get("chain")) == (new.get("value"), new.get("chain"))
+    """Whether a resolved row's in-content light value, as written and as shown, and its chain are unchanged."""
+    return (shown(old), old.get("value"), old.get("chain")) == (shown(new), new.get("value"), new.get("chain"))
+
+
+def realm_diffs(old, new):
+    """(label, old, new) per dark or chrome value that moved, leaving out any that only repeats in-content's change."""
+    in_content = {s: (shown(realm_entry(old, "in-content", s)), shown(realm_entry(new, "in-content", s))) for s in ("light", "dark")}
+    out = []
+    for realm, scheme in REALM_PAIRS:
+        o, n = shown(realm_entry(old, realm, scheme)), shown(realm_entry(new, realm, scheme))
+        repeats = (o, n) == ((shown(old), shown(new)) if realm == "in-content" else in_content[scheme])
+        if o != n and not repeats:
+            out.append((f"{realm} {scheme}", o, n))
+    return out
 
 
 def resolved_key(stem, path):
@@ -90,11 +123,11 @@ def resolved_key(stem, path):
     return f"{base}.{'.'.join(s for s in path.split('.') if s != 'nova')}"
 
 
-def owner_label(stem, rel, id_map):
+def owner_label(stem, rel, id_map, is_base=False):
     owners = id_map.get(stem) or (id_map.get(stem[: -len(".nova")]) if stem.endswith(".nova") else None)
     if owners:
         return ", ".join(owners)
-    if rel.startswith("base/"):
+    if rel.startswith("base/") or is_base:
         return "base tokens"
     return "not in id-map.json"
 
@@ -103,7 +136,7 @@ def collect():
     old_m, new_m = head_json("sync-manifest.json") or {}, tree_json("sync-manifest.json") or {}
     files = sorted(set(old_m.get("files_converted", [])) | set(new_m.get("files_converted", [])))
     id_map = sync._load_id_map()
-    old_res, new_res = resolved_index(head_json), resolved_index(tree_json)
+    (old_res, old_base), (new_res, new_base) = resolved_index(head_json), resolved_index(tree_json)
 
     groups, seen = {}, set()
     for rel in files:
@@ -117,14 +150,19 @@ def collect():
             marker = "+" if path not in old else "-" if path not in new else "~"
             groups.setdefault(owner_label(stem, rel, id_map), []).append({
                 "marker": marker, "stem": stem, "path": path, "fields": field_diffs(old.get(path), new.get(path)),
-                "res_old": old_res.get(key), "res_new": new_res.get(key), "via": False})
+                "res_old": old_res.get(key), "res_new": new_res.get(key), "via": False,
+                "realms": realm_diffs(old_res[key], new_res[key]) if key in old_res and key in new_res else []})
     for key in sorted(set(old_res) | set(new_res)):
-        if key in seen or key not in old_res or key not in new_res or same_top(old_res[key], new_res[key]):
+        if key in seen or key not in old_res or key not in new_res:
+            continue
+        top_moved, realms = not same_top(old_res[key], new_res[key]), realm_diffs(old_res[key], new_res[key])
+        if not top_moved and not realms:
             continue
         stem, _, path = key.partition(".")
-        groups.setdefault(owner_label(stem, "", id_map), []).append({
+        groups.setdefault(owner_label(stem, "", id_map, key in old_base | new_base), []).append({
             "marker": "~", "stem": stem, "path": path, "fields": [],
-            "res_old": old_res[key], "res_new": new_res[key], "via": True})
+            "res_old": old_res[key], "res_new": new_res[key], "via": "alias" if top_moved else "realm",
+            "realms": realms})
     order = sorted(groups, key=lambda g: (g == "base tokens", g == "not in id-map.json", g))
     return old_m, new_m, [(g, groups[g]) for g in order]
 
@@ -158,6 +196,8 @@ def swatch(value, type_):
 
 
 def fields_cell(row):
+    if row["via"] == "realm":
+        return '<td><span class="note via">own entry unchanged, a chrome or dark value moved</span></td>'
     if row["via"]:
         return '<td><span class="note via">own entry unchanged, an alias it points at moved</span></td>'
     whole = row["marker"] in ("+", "-")
@@ -182,16 +222,22 @@ def nova_cell(row):
     def one(t):
         if t.get("declared") is False:
             return '<span class="note">not set</span>'
-        return f'{swatch(t.get("value"), t.get("type"))}<code>{esc(t.get("value"))}</code>'
-    if o == n:
-        return f'<td>{one(n)}<div class="note">unchanged</div></td>'
+        sub = f' <span class="chain">= <code>{esc(t["substituted"])}</code></span>' if "substituted" in t else ""
+        return f'{swatch(t.get("substituted", t.get("value")), t.get("type"))}<code>{esc(t.get("value"))}</code>{sub}'
+    def text(v):
+        if isinstance(v, tuple):
+            return "not set" + (f" (needs <code>{esc(v[1])}</code>)" if v[1] else "")
+        return f"<code>{esc(v)}</code>"
+    realms = "".join(f'<div class="chain">{esc(label)}: {text(a)} &rarr; {text(b)}</div>' for label, a, b in row.get("realms") or [])
+    if o == n or (o and n and same_top(o, n)):
+        return f'<td>{one(n)}<div class="note">unchanged</div>{realms}</td>'
     chain = (n or {}).get("chain") or []
     via = f'<div class="chain">via {" &rarr; ".join(f"<code>{esc(c)}</code>" for c in chain)}</div>' if chain else ""
     if o is None:
         return f"<td>{one(n)}{via}</td>"
     if n is None:
         return f'<td><span class="pill pill-rem">removed</span> {one(o)}</td>'
-    return f"<td>{one(o)} &rarr; {one(n)}{via}</td>"
+    return f"<td>{one(o)} &rarr; {one(n)}{via}{realms}</td>"
 
 
 def figma_cell(figma_map, row):
@@ -209,12 +255,14 @@ MARK = {"+": ("added", "add"), "-": ("removed", "rem"), "~": ("changed", "chg")}
 def render(old_m, new_m, groups, warns, figma_map, fetched_at):
     parts = [f'<p class="warn"><strong>Warning:</strong> {esc(w)}</p>' for w in warns]
     counts = {m: sum(1 for _, rows in groups for r in rows if r["marker"] == m and not r["via"]) for m in MARK}
-    via = sum(1 for _, rows in groups for r in rows if r["via"])
+    via = sum(1 for _, rows in groups for r in rows if r["via"] == "alias")
+    realm_only = sum(1 for _, rows in groups for r in rows if r["via"] == "realm")
     if not groups:
         parts.append("<p>No token changed since the last commit.</p>")
     else:
         parts.append(f'<p class="summary">{counts["+"]} added, {counts["-"]} removed, {counts["~"]} changed'
-                     f'{f", plus {via} changed through an alias" if via else ""}.</p>')
+                     f'{f", plus {via} changed through an alias" if via else ""}'
+                     f'{f", plus {realm_only} with only a chrome or dark value changed" if realm_only else ""}.</p>')
         parts.append('<ul class="toc">' + "".join(
             f'<li><a href="#g{i}">{esc(g)}</a> <span class="n">{len(rows)}</span></li>'
             for i, (g, rows) in enumerate(groups)) + "</ul>")

@@ -515,6 +515,39 @@
   td .classif { margin-left: 0; font-size: 12px; padding: 2px 7px; white-space: nowrap; }
   h3.table-group { margin: 24px 0 8px; }
   .check.na { color: var(--neutral); font-weight: normal; }
+  .fd-counts { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; padding: 0; }
+  .fd-pick, #fd-section { max-width: 100%; min-width: 0; }
+  .fd-filters label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
+  .fd-table th:not(:first-child) { white-space: nowrap; }
+  .fd-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
+  .fd-val { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 2px 0; }
+  .fd-side { color: var(--text-muted); font-size: 12px; min-width: 3.2em; }
+  .fd-chain, .fd-count { color: var(--text-faint); font-size: 12px; overflow-wrap: anywhere; }
+  .fd-val .fd-chain { flex-basis: 100%; min-width: 0; }
+  .fd-val code { min-width: 0; overflow-wrap: anywhere; }
+  .fd-reason { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+  .fd-missing { columns: 2 18em; }
+  .fd-group { border: 1px solid var(--border-soft); border-radius: 6px; margin: 0 0 8px; padding: 0 12px; }
+  .fd-group > summary { cursor: pointer; padding: 10px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .fd-group[open] > summary { border-bottom: 1px solid var(--border-soft); margin-bottom: 10px; }
+  .fd-missing-list { list-style: none; padding: 0; margin: 0 0 10px; }
+  .fd-missing-list li { padding: 3px 0; }
+  .fd-table .state-badge { white-space: normal; overflow-wrap: normal; word-break: normal; letter-spacing: 0; }
+  .fd-table td { padding-inline: 8px; }
+  .fd-table td a { overflow-wrap: normal; word-break: normal; }
+  .fd-gist { color: var(--text-muted); font-size: 13px; }
+  .fd-summary { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .fd-summary a { flex: 1 1 8em; display: flex; flex-direction: column; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); text-decoration: none; }
+  .fd-summary a:hover { background: var(--bg-hover); }
+  .fd-summary strong { font-size: 28px; line-height: 1.1; }
+  .fd-summary span { color: var(--text-muted); font-size: 13px; }
+  @media (max-width: 600px) {
+    .fd-table, .fd-table tbody, .fd-table tr, .fd-table td { display: block; width: auto; min-width: 0; }
+    .fd-table thead { display: none; }
+    .fd-table tr { border-bottom: 1px solid var(--border); padding: 8px 0; }
+    .fd-table td { border: 0; padding: 4px 0; }
+    .fd-table td::before { content: attr(data-label); display: block; color: var(--text-faint); font-size: 12px; }
+  }
   .callout { display: flex; gap: 12px; margin: 0 0 20px; padding: 12px 14px; border-radius: 6px;
     background: var(--bg-accent-soft); }
   .callout-label { flex: 0 0 auto; font-family: "Freight Sans", -apple-system, sans-serif; font-weight: 700;
@@ -908,6 +941,7 @@
     <a data-show="doc-component-api">Component API</a>
     <a data-show="doc-guidance-api">Guidance API</a>
     <a data-show="doc-token-api">Token API</a>
+    <a data-show="figma-diff">Figma vs code</a>
     <a data-show="doc-maintaining">Maintaining</a>
     <a data-show="doc-faq">FAQ</a>
     <a data-show="doc-changelog">Changelog</a>
@@ -999,6 +1033,13 @@
   <section id="view-sync-report" class="view">
     <p class="meta" id="sync-report-missing" hidden>No sync report here. It is generated locally by <code>python3 token-api/sync-report.py</code> and never published.</p>
     <iframe id="sync-report-frame" title="Token sync report"></iframe>
+  </section>
+
+  <section id="view-figma-diff" class="view">
+    <h1>Figma vs code</h1>
+    <p class="meta" id="fd-meta"></p>
+    <div id="fd-body"></div>
+    <p class="source-note">Data: token-api/figma-diff.json, from token-api/figma-diff.py.</p>
   </section>
 
   <section id="view-component-tests" class="view">
@@ -1856,6 +1897,7 @@
     const clean = withoutBase.replace(/^\/|\/$/g, "");
     if (clean === "" || clean === "index.html") return "home";
     if (clean === "sync-report") return "sync-report";
+    if (clean === "figma-diff") return "figma-diff";
     const docMatch = clean.match(/^docs\/(.+)$/);
     if (docMatch) {
       const candidate = "doc-" + docMatch[1];
@@ -2876,7 +2918,7 @@
     let n = 0;
     for (let el = from.nextElementSibling; el && el !== next; el = el.nextElementSibling) {
       if (el.hidden) continue;
-      n += [...el.querySelectorAll("tbody tr, li")].filter(r => !(r.closest(".realm-filter-on") && r.tagName === "TR" && !r.hasAttribute("data-realm-differs"))).length;
+      n += [...el.querySelectorAll("tbody tr, li")].filter(r => !r.hidden && !(r.closest(".realm-filter-on") && r.tagName === "TR" && !r.hasAttribute("data-realm-differs"))).length;
     }
     return n;
   }
@@ -3234,6 +3276,9 @@
     } else if (DOC_FILES[id]) {
       document.getElementById("view-doc").classList.add("active");
       pending = loadDocPage(id);
+    } else if (id === "figma-diff") {
+      document.getElementById("view-figma-diff").classList.add("active");
+      pending = loadFigmaDiff({ inPlace });
     } else if (id === "sync-report") {
       document.getElementById("view-sync-report").classList.add("active");
       pending = loadSyncReport();
@@ -3319,6 +3364,7 @@
     const a = document.querySelector(`#nav a[data-show="${id}"]`);
     if (a) wireNavLink(a, id);
   });
+  wireNavLink(document.querySelector('#nav a[data-show="figma-diff"]'), "figma-diff");
   // Component Tests gets the same nested chevron treatment as a component
   // with real sub-items (Panel Item under Panel), its written report as
   // the one child. Built here, after the two loops above, so they don't
@@ -3331,6 +3377,234 @@
   document.querySelectorAll("a[data-show]:not(#nav a)").forEach(a => wireNavLink(a, a.dataset.show));
 
   window.addEventListener("popstate", () => show(pathToId(location.pathname)));
+
+  // ── Figma vs code ─────────────────────────────────────────────────────
+  // Renders token-api/figma-diff.json. Every verdict and rule comes from that file; this only draws it.
+  // The page's words for figma-diff.json's kinds.
+  const FD_LABEL = { differs: "disagree", same: "match", "not comparable": "can't compare", "no code value": "can't compare", intentional: "intentional" };
+  const FD_OUT_OF_SCOPE = "Not compared yet: HCM, Private and Smart Light modes, Linux's native theme, chrome rem sizes, color-mix().";
+  let figmaDiffPromise = null;
+
+  function fdComponents(list) {
+    return (list || []).map(c => dynamicIds.has(c)
+      ? `<a data-show="${escapeHtml(c)}" href="${escapeHtml(idToPath(c))}">${escapeHtml(c)}</a>`
+      : escapeHtml(c)).join(", ") || "<span class=\"fd-chain\">none</span>";
+  }
+
+  function fdValue(row, ctx) {
+    if (!ctx) return "";
+    const type = typeof ctx.figma === "string" && ctx.figma.startsWith("#") ? "color" : "dimension";
+    // Swatches for colours only: a size preview would draw rem at this site's 16px root, hiding the very 15px gap being shown.
+    const one = (label, v, chain) => v === undefined || v === null ? "" :
+      `<div class="fd-val"><span class="fd-side">${label}</span>${type === "color" ? previewForValue(row, type, String(v)) : ""}<code>${escapeHtml(String(v))}</code>` +
+      (chain && chain.length ? `<span class="fd-chain">${chain.map(escapeHtml).join(" &rarr; ")}</span>` : "") + `</div>`;
+    const rem = typeof ctx.code === "string" && ctx.code.match(/^(-?[\d.]+)rem$/);
+    const code = rem && ctx.verdict !== "not comparable" ? `${ctx.code} = ${+(rem[1] * 15).toFixed(3)}px` : ctx.code;
+    return one("Code", code, ctx.codeChain) + one("Figma", ctx.figma, (ctx.figmaChain || []).slice(1)) +
+      (ctx.reason ? `<div class="fd-reason">${escapeHtml(ctx.reason)}</div>` : "") +
+      (ctx.note ? `<div class="fd-reason">${escapeHtml(ctx.note)}</div>` : "");
+  }
+
+  function fdBadge(kind) {
+    const cls = { differs: "missing", same: "live", intentional: "deprecated" }[kind] || "na";
+    return `<span class="state-badge ${cls}">${escapeHtml(FD_LABEL[kind] || kind)}</span>`;
+  }
+
+  function fdRowHtml(css, r) {
+    return `<tr data-kind="${escapeHtml(r.kind)}" data-components="${escapeHtml((r.components || []).join(" "))}">` +
+      `<td data-label="Property"><code>${escapeBreakable(css)}</code><div class="fd-chain">${escapeHtml(r.figmaPath)}</div></td>` +
+      `<td data-label="Component">${fdComponents(r.components)}${r.realm ? `<div class="fd-chain">${escapeHtml(r.realm)}</div>` : ""}</td>` +
+      fdValueCells(css, r) +
+      `<td data-label="Result">${fdBadge(r.kind)}${r.caveat ? `<div class="fd-reason">${escapeHtml(r.caveat)}</div>` : ""}</td></tr>`;
+  }
+
+  // Light and dark only matter for colours; any other row shows one value unless its two contexts really differ.
+  function fdOneValue(r) {
+    const { light, dark } = r.contexts;
+    return r.type !== "COLOR" && !!light && JSON.stringify(light) === JSON.stringify(dark);
+  }
+
+  function fdValueCells(css, r) {
+    if (fdOneValue(r)) return `<td colspan="2" data-label="Value">${fdValue(css, r.contexts.light)}</td>`;
+    const { light, dark } = r.contexts;
+    return `<td data-label="Light">${fdValue(css, light)}</td><td data-label="Dark">${fdValue(css, dark)}</td>`;
+  }
+
+  // A table whose every row shows one value gets one Value column; a mixed table keeps Light and Dark.
+  function fdHead(list) {
+    const one = list.length && list.every(fdOneValue);
+    return `<colgroup><col style="width: 22%"><col style="width: 15%"><col style="width: 24%"><col style="width: 24%"><col style="width: 15%"></colgroup>` +
+      `<thead><tr><th>CSS property / Figma variable</th><th>Component</th>${one ? `<th colspan="2">Value</th>` : "<th>Light</th><th>Dark</th>"}<th>Result</th></tr></thead>`;
+  }
+
+  function fdDecorate() {
+    decorateSections(document.getElementById("fd-body"), null, ".fd-sec:not([hidden]) h2.section");
+    document.querySelectorAll("#fd-body a[data-show]").forEach(a => {
+      if (!a.dataset.wired) { a.dataset.wired = "1"; wireNavLink(a, a.dataset.show); }
+    });
+  }
+
+  // The top dropdown shows one section, or all of them.
+  function fdApplySections() {
+    const pickSec = document.getElementById("fd-section").value;
+    document.querySelectorAll("#fd-body .fd-sec").forEach(sec => { sec.hidden = !!pickSec && sec.dataset.sec !== pickSec; });
+    fdDecorate();
+  }
+
+  // A section's own dropdown keeps one group, opened.
+  function fdApplyPick(sel) {
+    const v = sel.value;
+    sel.closest(".fd-sec").querySelectorAll("details.fd-group[data-group]").forEach(g => {
+      const keep = !v || g.dataset.group === v;
+      g.hidden = !keep;
+      if (v) g.open = keep;
+    });
+    fdDecorate();
+  }
+
+  // One collapsible box per group; `items` is already-escaped HTML.
+  function fdGroup(key, summaryHtml, count, items) {
+    return `<details class="fd-group" data-group="${escapeHtml(key)}"><summary>${summaryHtml} <span class="fd-count">${escapeHtml(String(count))}</span></summary>${items}</details>`;
+  }
+
+  function fdTable(names, rows) {
+    return `<table class="attrs-table fd-table">${fdHead(names.map(n => rows[n]))}<tbody>${names.map(n => fdRowHtml(n, rows[n])).join("")}</tbody></table>`;
+  }
+
+  // Groups by a key, largest first; a property shared by several owners goes under its first, so each is counted once.
+  function fdBy(list, keyOf) {
+    const out = {};
+    list.forEach(x => (out[keyOf(x)] = out[keyOf(x)] || []).push(x));
+    return Object.entries(out).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  }
+
+  function fdAlso(components) {
+    return components && components.length > 1 ? ` <span class="fd-chain">also in ${fdComponents(components.slice(1))}</span>` : "";
+  }
+
+  async function loadFigmaDiff(opts) {
+    const body = document.getElementById("fd-body");
+    // Nothing here depends on the theme, so a theme re-render keeps the reader's filters.
+    if (opts && opts.inPlace && document.getElementById("fd-section")) { fdDecorate(); return; }
+    if (!figmaDiffPromise) {
+      figmaDiffPromise = fetch(SITE_BASE + "token-api/figma-diff.json")
+        .then(res => (res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status))))
+        .catch(err => { figmaDiffPromise = null; throw err; });
+    }
+    let d;
+    try { d = await figmaDiffPromise; } catch (err) {
+      body.innerHTML = `<p class="stub-note">Could not load token-api/figma-diff.json (${escapeHtml(err.message)}).</p>`;
+      return;
+    }
+    const rows = d.rows;
+    const names = Object.keys(rows);
+    const firstComp = n => (rows[n].components || [])[0] || "(no component)";
+    const day = iso => iso ? new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : "unknown";
+    document.getElementById("fd-meta").textContent =
+      `Figma pulled ${day(d.figmaFetchedAt)}. Code synced ${day((d.codeSynced || {}).commit_date)}. Fixes show up after the next pull or sync.`;
+
+    const notInFigma = d.missingInFigma.names;
+    const notInCode = d.missingInCode.names;
+    const cant = names.filter(n => ["not comparable", "no code value"].includes(rows[n].kind));
+    const match = names.filter(n => rows[n].kind === "same");
+    const intentional = names.filter(n => rows[n].kind === "intentional");
+    const disagree = names.filter(n => rows[n].kind === "differs");
+
+    const SECTIONS = [
+      { sec: "disagree", title: "Values that disagree", short: "Disagree", count: disagree.length + intentional.length, note: `in ${d.causes.length} causes` },
+      { sec: "figma", title: "Missing in Figma", short: "Missing in Figma", count: notInFigma.length },
+      { sec: "code", title: "Missing in code", short: "Missing in code", count: notInCode.length },
+      { sec: "cant", title: "Couldn't compare", short: "Can't compare", count: cant.length },
+      { sec: "match", title: "Values that match", short: "Match", count: match.length },
+    ];
+    const summary = `<div class="fd-summary">` + SECTIONS.map(x =>
+      `<a data-fd-jump="${sectionSlug(x.title)}"><strong>${escapeHtml(String(x.count))}</strong>${escapeHtml(x.short)}${x.note ? `<span>${escapeHtml(x.note)}</span>` : ""}</a>`).join("") + `</div>`;
+    const pick = (sec, label, opts) => `<div class="fd-filters"><label>${label} <select class="fd-pick" data-sec="${sec}"><option value="">All</option>` +
+      opts.map(o => `<option>${escapeHtml(o)}</option>`).join("") + `</select></label></div>`;
+    const section = (x, intro, picker, content) => `<div class="fd-sec" data-sec="${x.sec}"><h2 class="section">${escapeHtml(x.title)}</h2>` +
+      (intro ? `<p>${intro}</p>` : "") + `${picker}${content}</div>`;
+
+    const causeBoxes = d.causes.map(({ cause, kind, hits }) => {
+      const list = [...new Set(hits.map(h => h.css))];
+      const lead = rows[list[0]];
+      const first = lead.contexts[hits[0].scheme];
+      const rem = String(first.code).match(/^(-?[\d.]+)rem$/);
+      const codeText = rem ? `${first.code} (${+(rem[1] * 15).toFixed(3)}px)` : String(first.code);
+      const unit = typeof first.figma === "number" && !/opacity|weight/.test(list[0]) ? "px" : "";
+      const schemes = [...new Set(hits.filter(h => h.css === list[0]).map(h => h.scheme))];
+      const gist = fdOneValue(lead)
+        ? `${escapeHtml(codeText)} in code, ${escapeHtml(String(first.figma))}${unit} in Figma`
+        : schemes.map(sc => {
+          const c = lead.contexts[sc];
+          const r = String(c.code).match(/^(-?[\d.]+)rem$/);
+          return `${escapeHtml(sc)}: ${escapeHtml(r ? `${c.code} (${+(r[1] * 15).toFixed(3)}px)` : String(c.code))} in code, ${escapeHtml(String(c.figma))}${typeof c.figma === "number" && !/opacity|weight/.test(list[0]) ? "px" : ""} in Figma`;
+        }).join("; ");
+      const why = kind === "chrome"
+        ? `<p class="fd-reason">Code splits chrome and in-content; Figma has one value.</p>`
+        : "";
+      return fdGroup(cause, `<code>${escapeHtml(cause)}</code><span class="fd-gist">${gist}</span>`,
+        `${list.length} propert${list.length === 1 ? "y" : "ies"}`, why + fdTable(list, rows));
+    }).join("") + (intentional.length ? fdGroup("(intentional)", "Marked intentional", intentional.length,
+      `<p class="fd-reason">In figma-diff-exceptions.json.</p>` + fdTable(intentional, rows)) : "");
+
+    const FD_RELATION = { general: "Figma has only", other: "Closest in Figma:" };
+    const figmaGroups = fdBy(notInFigma, m => m.components[0] || "(no component)");
+    const figmaBoxes = figmaGroups.map(([c, list]) => fdGroup(c, fdComponents([c]), list.length,
+      `<ul class="fd-missing-list">${list.map(m => `<li><code>${escapeHtml(m.css)}</code>${fdAlso(m.components)}` +
+        (m.closest ? ` <span class="fd-chain">${escapeHtml(FD_RELATION[m.relation] || FD_RELATION.other)} <code>${escapeHtml(m.closest)}</code></span>` : "") +
+        `</li>`).join("")}</ul>`)).join("");
+
+    const codeGroups = fdBy(notInCode, m => m.name.split("/")[0]);
+    const codeBoxes = codeGroups.map(([stem, list]) => fdGroup(stem, escapeHtml(stem), list.length,
+      `<ul class="fd-missing-list">${list.map(m => `<li><code>${escapeHtml(m.name)}</code> <span class="fd-chain">${escapeHtml(m.collection)}, ${escapeHtml(m.type.toLowerCase())}</span></li>`).join("")}</ul>`)).join("");
+    const excluded = Object.entries(d.missingInCode.excluded).map(([k, n]) => `${escapeHtml(k)} (${escapeHtml(String(n))})`).join(", ");
+
+    const cantGroups = fdBy(cant, n => rows[n].reasonGroup || "Other");
+    const cantBoxes = cantGroups.map(([reason, list]) => fdGroup(reason, escapeHtml(reason), list.length, fdTable(list, rows))).join("");
+
+    const matchGroups = fdBy(match, firstComp);
+    const matchBoxes = matchGroups.map(([c, list]) => fdGroup(c, fdComponents([c]), list.length, fdTable(list, rows))).join("");
+
+    const [sDis, sFig, sCode, sCant, sMatch] = SECTIONS;
+    body.innerHTML =
+      summary +
+      `<div class="fd-filters"><label>Show <select id="fd-section"><option value="">All</option>` +
+      SECTIONS.map(x => `<option value="${x.sec}">${escapeHtml(x.short)}</option>`).join("") + `</select></label></div>` +
+      section(sDis, `Each line is one token to fix.` + d.patterns.map(t => ` ${escapeHtml(t)}`).join(""),
+        pick("disagree", "Token", d.causes.map(c => c.cause).concat(intentional.length ? ["(intentional)"] : [])), causeBoxes || "<p>None.</p>") +
+      section(sFig, `No Figma variable. Where a related one exists, it's named.`,
+        pick("figma", "Component", figmaGroups.map(g => g[0]).sort()), figmaBoxes) +
+      section(sCode, `No CSS property in this repo. Left out: ${excluded}.`,
+        pick("code", "Token group", codeGroups.map(g => g[0]).sort()), codeBoxes) +
+      section(sCant, `Not checked, so these could hide drift.`,
+        pick("cant", "Reason", cantGroups.map(g => g[0])), cantBoxes || "<p>None.</p>") +
+      section(sMatch, "",
+        pick("match", "Component", matchGroups.map(g => g[0]).sort()), matchBoxes || "<p>None.</p>") +
+      `<div class="fd-sec" data-sec="rules"><h2 class="section">How values are compared</h2>` +
+      fdGroup("rules", "Show the rules", d.rules.length, `<ul>${d.rules.map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul><p>${escapeHtml(FD_OUT_OF_SCOPE)}</p>`) + `</div>`;
+
+    document.getElementById("fd-section").addEventListener("change", fdApplySections);
+    body.querySelectorAll(".fd-pick").forEach(sel => sel.addEventListener("change", () => fdApplyPick(sel)));
+    fdDecorate();
+    // <base href="/"> sends a bare "#x" to home (see linkSection), so these carry the page path and scroll in place.
+    body.querySelectorAll("a[data-fd-jump]").forEach(a => {
+      a.href = location.pathname + "#" + a.dataset.fdJump;
+      a.addEventListener("click", (e) => {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        const sec = document.getElementById("fd-section");
+        if (sec.value && !document.getElementById(a.dataset.fdJump).closest(`.fd-sec[data-sec="${sec.value}"]`)) {
+          sec.value = "";
+          fdApplySections();
+        }
+        history.replaceState(history.state, "", a.href);
+        document.getElementById(a.dataset.fdJump).scrollIntoView({ block: "start" });
+      });
+    });
+    // Content arrives after load, so a shared link's #section is honoured here, after fonts settle.
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) document.fonts.ready.then(() => requestAnimationFrame(() => target.scrollIntoView({ block: "start" })));
+  }
 
   // ── Local sync report ─────────────────────────────────────────────────
   // sync-report.json is gitignored and written beside the report, so the nav item appears only where it exists.

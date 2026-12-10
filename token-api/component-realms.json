@@ -1,0 +1,21 @@
+{
+  "_comment": [
+    "Which realm figma-diff.py compares each component in. Every component not listed here is in-content.",
+    "A component is listed as chrome when upstream's browser chrome stylesheets (browser/themes/*, the sidebar) are where its tokens are used,",
+    "checked by searching every upstream .css under browser/ and toolkit/ at the commit below for var(--<name>) uses, token files themselves excluded.",
+    "Each reason names where those uses are. Recheck when a component's consumers move."
+  ],
+  "upstreamCommit": "8cd3db740e1b95ceb81d15391f3a1b05e61f6422",
+  "chrome": {
+    "sidebar": "browser/themes/shared (4), browser/themes/windows (1), browser/components/sidebar (1); also satchel and pdfjs (1 each)",
+    "tab": "browser/themes/shared/tabbrowser (4), browser/components/sidebar (3); also pdfjs (1)",
+    "tab-group": "browser/themes/shared/tabbrowser and the smart window and urlbar view sheets; tab.tokens.css defines them",
+    "tabstrip": "browser/themes/shared (1) only",
+    "toolbar": "browser/themes/shared (9); also toolkit/themes/shared (2), printing and pdfjs (1 each)",
+    "toolbar-button": "browser/themes/shared (16), browser/themes/windows (2); also toolkit/themes/shared (5) and 2 others",
+    "toolbox": "browser/themes/shared (3), browser/themes/osx and linux (1 each); also toolkit/themes/shared (1)",
+    "urlbar": "browser/themes/shared (10); also toolkit/themes/shared, sidebar, screenshots and ipprotection (1 each)",
+    "urlbar-action": "browser/themes/shared (3) only",
+    "urlbar-result": "browser/themes/shared (7) only"
+  }
+}

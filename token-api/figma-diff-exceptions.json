@@ -1,0 +1,4 @@
+{
+  "_comment": "Differences between Figma and code that are intentional. Each entry needs cause, scheme (light or dark), code and figma exactly as figma-diff.json shows them, and reason. An entry stops applying when either value changes, and figma-diff.py fails while one matches nothing. See token-api/README.md.",
+  "exceptions": []
+}

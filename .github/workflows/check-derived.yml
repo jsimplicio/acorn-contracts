@@ -58,6 +58,20 @@ jobs:
           fi
           echo "token-api/figma-token-map.json matches its sources."
 
+      # Reads resolved/ and the map just regenerated above. Also fails on a
+      # stale exception, or a Figma id in the dump, its output or exceptions.
+      - name: Regenerate token-api/figma-diff.json
+        run: python3 token-api/figma-diff.py
+
+      - name: Fail if it differs from what is committed
+        run: |
+          if ! git diff --quiet -- token-api/figma-diff.json; then
+            echo "::error::token-api/figma-diff.json is out of date. Run 'python3 token-api/figma-diff.py' and commit the result."
+            git diff --stat -- token-api/figma-diff.json
+            exit 1
+          fi
+          echo "token-api/figma-diff.json matches its sources."
+
   manifest:
     # manifest.json is the discovery entry point a consumer fetches first,
     # and it was the only derived file with no check. It drifted: eight

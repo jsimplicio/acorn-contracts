@@ -3532,7 +3532,8 @@
       const codeText = rem ? `${first.code} (${+(rem[1] * 15).toFixed(3)}px)` : String(first.code);
       const unit = typeof first.figma === "number" && !/opacity|weight/.test(list[0]) ? "px" : "";
       const schemes = [...new Set(hits.filter(h => h.css === list[0]).map(h => h.scheme))];
-      const gist = fdOneValue(lead)
+      const gist = lead.type === "SHADOW" ? escapeHtml(first.reason || "")
+        : fdOneValue(lead)
         ? `${escapeHtml(codeText)} in code, ${escapeHtml(String(first.figma))}${unit} in Figma`
         : schemes.map(sc => {
           const c = lead.contexts[sc];

@@ -3,10 +3,12 @@
 
 Usage: python3 token-api/figma-dump.py <raw.json> [--allow-shrink]
 
-The raw file is what MAINTAINING.md's curl writes. Only each variable's name,
-resolvedType, collection name and remote flag are kept, Figma's
-deletedButReferenced ghosts are dropped, and the names of variables with a
-populated codeSyntax are listed, so no ids or keys reach the repo.
+The raw file is what MAINTAINING.md's curl writes. Each variable keeps an
+allowlist of fields: name, resolvedType, collection name, remote flag, scopes,
+hiddenFromPublishing and its values per mode name, with an alias written as its
+target's name, collection and remote flag. Figma's deletedButReferenced ghosts
+are dropped, and the names of variables with a populated codeSyntax are listed,
+so no ids or keys reach the repo.
 """
 import datetime
 import json
@@ -23,9 +25,11 @@ COMMENT = [
     "The Figma REST API directly, never Supernova, whose sync of this design system has",
     "known gaps. The file key is deliberately not committed.",
     "",
-    "Kept per variable: name, type (resolvedType), collection (by name) and remote.",
-    "Values, modes, aliases, ids and descriptions are dropped: figma-check.py matches",
-    "names only. Variables Figma flags deletedButReferenced are listed separately and",
+    "Kept per variable: name, type (resolvedType), collection (by name), remote, scopes,",
+    "hidden (hiddenFromPublishing) and values by mode name. An alias is written as its",
+    "target's name, collection and remote flag; ids, keys and descriptions are dropped.",
+    "figma-check.py matches names only; figma-diff.py compares values.",
+    "Variables Figma flags deletedButReferenced are listed separately and",
     "excluded, since they no longer exist as live variables and counting them would be",
     "a false 'exists in Figma'. codeSyntaxPopulated lists the variables whose codeSyntax",
     "is filled in. Re-running the fetch regenerates this file from scratch;",
@@ -63,12 +67,38 @@ def main():
     collections = {cid: c["name"] if isinstance(c, dict) and isinstance(c.get("name"), str) and c["name"]
                    else "(unnamed collection)" for cid, c in raw_collections.items()}
     ghosts = sorted(v["name"] for v in all_vars if v.get("deletedButReferenced"))
+    modes = {cid: {m["modeId"]: m["name"] for m in c.get("modes") or []} if isinstance(c, dict) else {}
+             for cid, c in raw_collections.items()}
+
+    def ref(vid):
+        t = raw_vars.get(vid)
+        if not isinstance(t, dict):
+            return {"alias": None}
+        c = raw_collections.get(t.get("variableCollectionId")) or {}
+        return {"alias": t["name"], "collection": collections.get(t.get("variableCollectionId"), "(unknown collection)"),
+                "remote": bool(c.get("remote"))}
+
+    def value(x):
+        if isinstance(x, dict) and x.get("type") == "VARIABLE_ALIAS":
+            return ref(x.get("id"))
+        if isinstance(x, dict) and "color" in x:
+            return {"color": value(x["color"]), "opacity": x.get("opacity")}
+        if isinstance(x, dict):
+            return {k: x[k] for k in ("r", "g", "b", "a") if k in x}
+        return x
+
+    def values(v):
+        names = modes.get(v.get("variableCollectionId"), {})
+        return {names.get(mid, mid): value(x) for mid, x in (v.get("valuesByMode") or {}).items()}
     kept = sorted(
         ({
             "name": v["name"],
             "type": v.get("resolvedType"),
             "collection": collections.get(v.get("variableCollectionId"), "(unknown collection)"),
             "remote": bool(v.get("remote")),
+            "scopes": sorted(s for s in v.get("scopes") or [] if isinstance(s, str)),
+            "hidden": bool(v.get("hiddenFromPublishing")),
+            "values": values(v),
         } for v in all_vars if not v.get("deletedButReferenced")),
         key=lambda x: (x["collection"], x["name"]),
     )
@@ -95,6 +125,11 @@ def main():
         "codeSyntaxPopulated": sorted(v["name"] for v in all_vars if not v.get("deletedButReferenced")
                                       and isinstance(v.get("codeSyntax"), dict) and any(v["codeSyntax"].values())),
         "variableCountByCollection": dict(sorted(Counter(v["collection"] for v in kept).items())),
+        "collections": sorted(({"name": collections[cid], "remote": bool(c.get("remote")),
+                                "modes": [m["name"] for m in c.get("modes") or []],
+                                "defaultMode": modes[cid].get(c.get("defaultModeId"))}
+                               for cid, c in raw_collections.items() if isinstance(c, dict)),
+                              key=lambda c: (c["name"], c["remote"])),
         "variables": kept,
     }
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

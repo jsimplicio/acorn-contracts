@@ -6,7 +6,10 @@ Usage: python3 token-api/figma-diff.py
 Pure local computation, no network. Writes token-api/figma-diff.json, the data
 behind the site's "Figma vs code" page. Rows are paired by figma-token-map.json's
 matchedPath, the same name match as the In Figma column; unlike that column, this
-follows both sides' alias chains, because it asks whether the values agree.
+follows both sides' alias chains, because it asks whether the values agree. A
+CSS box-shadow with no same-named variable is compared through Figma's
+<name>/shadow-M/{x,y,blur,spread,color} part variables, code layer M against
+shadow-M.
 
 Each component is compared in its own realm (component-realms.json): code's
 light and dark values there against Figma's Theme Light and Dark, with Surface
@@ -52,7 +55,6 @@ MISSING_EXCLUDED = (
     ("system/ helpers", lambda v: v["name"].startswith("system/")),
     ("HCM Theme", lambda v: v["collection"] == "HCM Theme"),
     ("Tab Group Theme", lambda v: v["collection"] == "Tab Group Theme"),
-    ("box-shadow parts", lambda v: v["collection"] == "Primitives" and v["name"].startswith("box-shadow/")),
     ("remote copies", lambda v: v["remote"]),
 )
 # Words that name a part of a thing rather than a variant of it: a name that adds one is a different property.
@@ -68,6 +70,7 @@ REASON_GROUPS = (
     ("is not a plain colour", "Code value is color-mix(), currentColor or a system colour"),
     ("is not a plain number", "Code value is calc() or another expression"),
     ("is an expression", "Code value is calc() or another expression"),
+    ("not a plain box-shadow", "Code shadow isn't plain layers"),
     ("defined twice", "Defined twice in Figma with different values"),
     ("chrome rem", "Chrome size in rem"),
     ("different word order", "Name matches in a different word order"),
@@ -84,6 +87,7 @@ RULES = [
     f"Sizes: in-content rem at {REM_PX}px against Figma's Brand mode, within {TOLERANCE_PX}px. Chrome rem isn't compared: its base follows the OS font.",
     "Opacity: Figma's value is read as a percentage (50 is 0.5).",
     "Font weights: Figma's keywords compare as numbers (semibold is 600).",
+    "Shadows: code's box-shadow layer M against Figma's <name>/shadow-M/x, y, blur, spread and color variables, in light and dark.",
     "Figma's Operating System modes use each collection's default.",
     "Anything else is listed under Couldn't compare, with the reason.",
 ]
@@ -186,7 +190,7 @@ def hex_of(rgba):
 
 
 def code_number(s):
-    m = re.fullmatch(r"(-?\d*\.?\d+)(px|rem)?", str(s).strip())
+    m = re.fullmatch(r"(-?\d*\.?\d+)(px|rem)?", str(s).strip(), re.ASCII)
     return (float(m[1]), m[2]) if m else (None, None)
 
 
@@ -334,6 +338,41 @@ def main():
             entry["reasonGroup"] = next((label for key, label in REASON_GROUPS if key in why), why)
         out_rows[css] = entry
 
+    shadows = shadow_parts(figma)
+    families = defaultdict(list)
+    for prefix in shadows:
+        families[words_of(prefix)].append(prefix)
+    compared_shadows, compared_families, uncompared_families = set(), set(), set()
+    for css in sorted(tmap):
+        if tmap[css]["status"] == "yes":
+            continue
+        own = {c: pr for c, pr in owners.get(css, {}).items() if pr[1] is not None}
+        matches = families.get(words_of(css), [])
+        if len(matches) != 1 or not own:
+            continue
+        realm = "in-content" if any(c not in chrome for c in own) else "chrome"
+        path, row = own[min(c for c in own if (c in chrome) == (realm == "chrome"))]
+        parts = shadows[matches[0]]
+        contexts = compare_shadow(css, row, parts, figma, realm)
+        entry = {"components": sorted(owners.get(css, {})), "figmaPath": next(iter(parts.values()))["_prefix"],
+                 "realm": realm, "type": "SHADOW", "contexts": contexts,
+                 "caveat": "Compared through its Figma shadow-M part variables"}
+        for scheme, ctx in contexts.items():
+            for i, x in enumerate(exceptions):
+                if ctx["verdict"] == "differs" and (x["cause"], x["scheme"], str(x["code"]), str(x["figma"])) == (ctx["cause"], scheme, str(ctx["code"]), str(ctx["figma"])):
+                    ctx["verdict"] = "intentional"
+                    ctx["reason"] = "Intentional (figma-diff-exceptions.json): " + x["reason"]
+                    fired.add(i)
+        verdicts = [c["verdict"] for c in contexts.values()]
+        entry["kind"] = next(k for k in ("differs", "not comparable", "intentional", "same") if k in verdicts)
+        if entry["kind"] == "not comparable":
+            why = next(c["reason"] for c in contexts.values() if c["verdict"] == "not comparable")
+            entry["reasonGroup"] = next((label for key, label in REASON_GROUPS if key in why), "Shadow can't be compared layer by layer")
+        out_rows[css] = entry
+        compared_shadows.add(css)
+        (uncompared_families if entry["kind"] == "not comparable" else compared_families).add(entry["figmaPath"])
+    out_rows = dict(sorted(out_rows.items()))
+
     groups, gkind, rem_rows, rem16 = defaultdict(list), {}, set(), set()
     for css, e in out_rows.items():
         for scheme, ctx in e["contexts"].items():
@@ -348,13 +387,16 @@ def main():
     matched = {(m["matchedPath"]) for m in tmap.values() if m["status"] == "yes"}
     not_in_figma = sorted(({"css": css, "components": sorted(owners.get(css, {})),
                             **closest(css, m)}
-                           for css, m in tmap.items() if m["status"] != "yes"),
+                           for css, m in tmap.items() if m["status"] != "yes" and css not in compared_shadows),
                           key=lambda x: (x["components"][:1], x["css"]))
     missing, excluded = [], Counter()
     for v in dump["variables"]:
         if v["name"] in matched:
             continue
-        why = next((label for label, test in MISSING_EXCLUDED if test(v)), None)
+        part = SHADOW_PART.match(v["name"])
+        why = ("shadow parts, compared as whole shadows" if part and part[1] in compared_families else
+               "shadow parts, listed under Couldn't compare" if part and part[1] in uncompared_families else
+               next((label for label, test in MISSING_EXCLUDED if test(v)), None))
         if why:
             excluded[why] += 1
         else:
@@ -403,6 +445,127 @@ def closest(css, m):
     at = [i for i in range(len(a) - len(b) + 1) if a[i:i + len(b)] == b]
     general = len(a) > len(b) and any(not set(a[i + len(b):]) & PART_WORDS for i in at)
     return {"closest": m["matchedPath"], "relation": "general" if general else "other"}
+
+
+SHADOW_PART = re.compile(r"^(.+)/shadow-(\d+)/(x|y|blur|spread|color)$")
+
+
+def split_top(value):
+    """Split on commas outside parentheses: one entry per box-shadow layer."""
+    out, depth, cur = [], 0, ""
+    for ch in value:
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    return out + [cur.strip()]
+
+
+def shadow_layers(value, realm):
+    """[(x, y, blur, spread, colour)] in px, or None when a layer isn't plain lengths plus one colour, or uses rem in chrome."""
+    if re.search(r"\binset\b", value):
+        return None
+    layers = []
+    for layer in split_top(value):
+        m = re.fullmatch(r"((?:-?[\d.]+(?:px|rem)?\s+){2,4})(.+)", layer, re.ASCII)
+        if not m:
+            return None
+        nums = []
+        for tok in m[1].split():
+            n, unit = code_number(tok)
+            if n is None or (unit is None and n != 0):
+                return None
+            if unit == "rem" and realm == "chrome":
+                return None
+            nums.append(n * REM_PX if unit == "rem" else n)
+        nums += [0.0] * (4 - len(nums))
+        layers.append((*nums, m[2].strip()))
+    return layers
+
+
+def compare_shadow(css, row, parts, figma, realm):
+    """A shadow row's contexts: code layer M against Figma's shadow-M parts, which must be numbered 1..n."""
+    contexts = {}
+    numbers = sorted(parts)
+    prefix = parts[numbers[0]]["_prefix"]
+    for scheme, theme in SCHEMES.items():
+        e = code_entry(row, realm, scheme)
+        code = e.get("substituted") or e.get("value")
+        layers = shadow_layers(code, realm) if isinstance(code, str) else None
+        fig, problems = {}, []
+        for m_ in numbers:
+            vals = {}
+            for field in ("x", "y", "blur", "spread", "color"):
+                var = parts[m_].get(field)
+                if var is None:
+                    problems.append(f"Figma is missing shadow-{m_}/{field}")
+                elif var == "ambiguous":
+                    problems.append(f"shadow-{m_}/{field} is defined twice in the Figma file with different values")
+                else:
+                    vals[field] = figma.resolve(var, theme)[0]
+                    if vals[field] is None:
+                        problems.append(f"Figma alias does not resolve for shadow-{m_}/{field}")
+                    elif field != "color" and (isinstance(vals[field], bool) or not isinstance(vals[field], (int, float))):
+                        problems.append(f"Figma value is not a number for shadow-{m_}/{field}")
+            fig[m_] = vals
+        shown = None if problems else ", ".join(
+            f"{show_figma(v['x'], 'FLOAT')}px {show_figma(v['y'], 'FLOAT')}px {show_figma(v['blur'], 'FLOAT')}px" +
+            (f" {show_figma(v['spread'], 'FLOAT')}px" if v["spread"] else "") + f" {show_figma(v['color'], 'COLOR')}" for v in fig.values())
+        ctx = {"code": code, "codeChain": [], "figma": shown, "figmaChain": []}
+        bad, unknown = [], None
+        if not isinstance(code, str):
+            unknown = "code does not set it in this realm"
+        elif layers is None:
+            unknown = f"code value {code} is not a plain box-shadow (lengths in px, or rem in-content, then one colour per layer)"
+        elif numbers != list(range(1, len(numbers) + 1)):
+            unknown = f"Figma's parts are numbered {', '.join(f'shadow-{n}' for n in numbers)}, not 1 to {len(numbers)}"
+        elif len(layers) != len(numbers):
+            unknown = f"code has {len(layers)} shadow layers, Figma has {len(numbers)}"
+        elif problems:
+            unknown = "; ".join(problems)
+        else:
+            for m_ in numbers:
+                lay, v = layers[m_ - 1], fig[m_]
+                for field, cv in zip(("x", "y", "blur", "spread"), lay[:4]):
+                    if not isinstance(v[field], (int, float)) or abs(cv - v[field]) > TOLERANCE_PX:
+                        bad.append((f"{prefix}/shadow-{m_}/{field}",
+                                    f"shadow-{m_} {field}: {round(cv, 4):g}px in code, {show_figma(v[field], 'FLOAT')}px in Figma"))
+                verdict, why = compare(css, "COLOR", lay[4], v["color"], realm)
+                if verdict == "not comparable":
+                    unknown = f"shadow-{m_} color: {why}"
+                    break
+                if verdict != "same":
+                    bad.append((f"{prefix}/shadow-{m_}/color",
+                                f"shadow-{m_} color: {lay[4]} in code, {show_figma(v['color'], 'COLOR')} in Figma"))
+        if unknown:
+            ctx.update(verdict="not comparable", reason=unknown)
+        else:
+            ctx["verdict"] = "differs" if bad else "same"
+            if bad:
+                ctx["reason"] = "; ".join(text for _, text in bad)
+                ctx["cause"], ctx["causeKind"] = bad[0][0], "token"
+        contexts[scheme] = ctx
+    return contexts
+
+
+def shadow_parts(figma):
+    """{prefix: {M: {field: variable or "ambiguous", "_prefix": prefix}}} for every local <prefix>/shadow-M/<field>."""
+    out = defaultdict(lambda: defaultdict(dict))
+    for name, found in figma.by_name.items():
+        m = SHADOW_PART.match(name)
+        local = [v for v in found if not v["remote"]]
+        if not (m and local):
+            continue
+        values = {json.dumps([figma.resolve(v, t)[0] for t in SCHEMES.values()]) for v in local}
+        out[m[1]][int(m[2])][m[3]] = local[0] if len(values) == 1 else "ambiguous"
+        out[m[1]][int(m[2])]["_prefix"] = m[1]
+    return out
+
+
+def words_of(name):
+    return tuple(w for w in re.split(r"[^a-z0-9]+", name.lower().lstrip("-")) if w and w != "base")
 
 
 def find_cause(figma, tmap, by_path, ctx, realm, scheme, theme):

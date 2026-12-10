@@ -21,14 +21,15 @@
     "Sizes: in-content rem at 15px against Figma's Brand mode, within 0.05px. Chrome rem isn't compared: its base follows the OS font.",
     "Opacity: Figma's value is read as a percentage (50 is 0.5).",
     "Font weights: Figma's keywords compare as numbers (semibold is 600).",
+    "Shadows: code's box-shadow layer M against Figma's <name>/shadow-M/x, y, blur, spread and color variables, in light and dark.",
     "Figma's Operating System modes use each collection's default.",
     "Anything else is listed under Couldn't compare, with the reason."
   ],
   "counts": {
-    "differs": 32,
+    "differs": 33,
     "no code value": 11,
     "not comparable": 38,
-    "same": 462
+    "same": 465
   },
   "patterns": [
     "25 of 26 rem differences match Figma at 16px per rem, not 15."
@@ -332,6 +333,20 @@
         },
         {
           "css": "--space-xxsmall",
+          "scheme": "dark"
+        }
+      ]
+    },
+    {
+      "cause": "box-shadow/level-2/shadow-2/blur",
+      "kind": "token",
+      "hits": [
+        {
+          "css": "--box-shadow-level-2",
+          "scheme": "light"
+        },
+        {
+          "css": "--box-shadow-level-2",
           "scheme": "dark"
         }
       ]
@@ -1608,6 +1623,116 @@
       },
       "realm": "in-content",
       "type": "COLOR",
+      "kind": "same"
+    },
+    "--box-shadow-level-1": {
+      "components": [
+        "base"
+      ],
+      "figmaPath": "box-shadow/level-1",
+      "realm": "in-content",
+      "type": "SHADOW",
+      "contexts": {
+        "light": {
+          "code": "0 0 1px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.2)",
+          "codeChain": [],
+          "figma": "0px 0px 1px #00000026, 0px 1px 2px #00000033",
+          "figmaChain": [],
+          "verdict": "same"
+        },
+        "dark": {
+          "code": "0 0 1px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.4)",
+          "codeChain": [],
+          "figma": "0px 0px 1px #00000033, 0px 1px 2px #00000066",
+          "figmaChain": [],
+          "verdict": "same"
+        }
+      },
+      "caveat": "Compared through its Figma shadow-M part variables",
+      "kind": "same"
+    },
+    "--box-shadow-level-2": {
+      "components": [
+        "base"
+      ],
+      "figmaPath": "box-shadow/level-2",
+      "realm": "in-content",
+      "type": "SHADOW",
+      "contexts": {
+        "light": {
+          "code": "0 0.25px 0.75px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.04)",
+          "codeChain": [],
+          "figma": "0px 0.25px 0.75px #00000005, 0px 2px 8px #0000000a",
+          "figmaChain": [],
+          "verdict": "differs",
+          "reason": "shadow-2 blur: 6px in code, 8px in Figma",
+          "cause": "box-shadow/level-2/shadow-2/blur",
+          "causeKind": "token"
+        },
+        "dark": {
+          "code": "0 0.25px 0.75px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.12)",
+          "codeChain": [],
+          "figma": "0px 0.25px 0.75px #0000000f, 0px 2px 8px #0000001f",
+          "figmaChain": [],
+          "verdict": "differs",
+          "reason": "shadow-2 blur: 6px in code, 8px in Figma",
+          "cause": "box-shadow/level-2/shadow-2/blur",
+          "causeKind": "token"
+        }
+      },
+      "caveat": "Compared through its Figma shadow-M part variables",
+      "kind": "differs"
+    },
+    "--box-shadow-level-3": {
+      "components": [
+        "base"
+      ],
+      "figmaPath": "box-shadow/level-3",
+      "realm": "in-content",
+      "type": "SHADOW",
+      "contexts": {
+        "light": {
+          "code": "0 0.375px 1.5px rgba(0, 0, 0, 0.02), 0 3px 12px rgba(0, 0, 0, 0.04)",
+          "codeChain": [],
+          "figma": "0px 0.375px 1.5px #00000005, 0px 3px 12px #0000000a",
+          "figmaChain": [],
+          "verdict": "same"
+        },
+        "dark": {
+          "code": "0 0.375px 1.5px rgba(0, 0, 0, 0.06), 0 3px 12px rgba(0, 0, 0, 0.12)",
+          "codeChain": [],
+          "figma": "0px 0.375px 1.5px #0000000f, 0px 3px 12px #0000001f",
+          "figmaChain": [],
+          "verdict": "same"
+        }
+      },
+      "caveat": "Compared through its Figma shadow-M part variables",
+      "kind": "same"
+    },
+    "--box-shadow-level-4": {
+      "components": [
+        "base"
+      ],
+      "figmaPath": "box-shadow/level-4",
+      "realm": "in-content",
+      "type": "SHADOW",
+      "contexts": {
+        "light": {
+          "code": "0 0.5px 2px rgba(0, 0, 0, 0.02), 0 4px 16px rgba(0, 0, 0, 0.04)",
+          "codeChain": [],
+          "figma": "0px 0.5px 2px #00000005, 0px 4px 16px #0000000a",
+          "figmaChain": [],
+          "verdict": "same"
+        },
+        "dark": {
+          "code": "0 0.5px 2px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.12)",
+          "codeChain": [],
+          "figma": "0px 0.5px 2px #0000000f, 0px 4px 16px #0000001f",
+          "figmaChain": [],
+          "verdict": "same"
+        }
+      },
+      "caveat": "Compared through its Figma shadow-M part variables",
       "kind": "same"
     },
     "--button-background-color": {
@@ -18965,34 +19090,6 @@
         ]
       },
       {
-        "css": "--box-shadow-level-1",
-        "components": [
-          "base"
-        ],
-        "closest": "box-shadow/level-1/shadow-1/blur",
-        "relation": "other"
-      },
-      {
-        "css": "--box-shadow-level-2",
-        "components": [
-          "base"
-        ],
-        "closest": "box-shadow/level-2/shadow-2/blur",
-        "relation": "other"
-      },
-      {
-        "css": "--box-shadow-level-3",
-        "components": [
-          "base"
-        ]
-      },
-      {
-        "css": "--box-shadow-level-4",
-        "components": [
-          "base"
-        ]
-      },
-      {
         "css": "--color-black",
         "components": [
           "base"
@@ -21890,9 +21987,9 @@
     "excluded": {
       "HCM Theme": 24,
       "Tab Group Theme": 7,
-      "box-shadow parts": 32,
       "brand/ and platform/ helpers": 29,
-      "hidden": 52,
+      "hidden": 44,
+      "shadow parts, compared as whole shadows": 40,
       "system/ helpers": 3
     }
   }

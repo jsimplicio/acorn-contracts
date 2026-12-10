@@ -11,15 +11,16 @@ python3 token-api/sync.py         # 1. fetch + convert real upstream tokens (net
 python3 token-api/resolve.py      # 2. re-resolve: sync.py just rewrote its inputs
 python3 token-api/realm-check.py  # 3. check resolved/ against upstream's own resolver (network)
 python3 token-api/figma-check.py  # 4. re-check names: resolved/ and base/ moved
-python3 build-manifest.py         # 5. token basenames may have changed
-python3 build-search-index.py     # 6. any of the above, or any README edit, feeds this
+python3 token-api/figma-diff.py   # 5. re-compare values: reads resolved/ and the map
+python3 build-manifest.py         # 6. token basenames may have changed
+python3 build-search-index.py     # 7. any of the above, or any README edit, feeds this
 ```
 
 `update-meta.py` is the one exception to the order: it reads this repo's own git history, so it runs *after* committing a change to `component-api/` or `guidance-api/`, not before.
 
 `component-api/figma-check.py` is a second exception: it runs on its own schedule, not as part of this chain. Re-run it whenever `component-api/figma-components-dump.json` gets re-pulled (see `component-api/README.md`), and pass `--advance` only once its diff has actually been triaged.
 
-**Steps 2 and 4-6 are the easy half to forget, and forgetting them is silent.** A stale derived file still validates against its schema and still looks plausible. Each derived file therefore has a CI guard in `.github/workflows/check-derived.yml`. Treat that as the backstop, not the reminder: run the chain locally and CI has nothing to say.
+**Steps 2 and 4-7 are the easy half to forget, and forgetting them is silent.** A stale derived file still validates against its schema and still looks plausible. Each derived file therefore has a CI guard in `.github/workflows/check-derived.yml`. Treat that as the backstop, not the reminder: run the chain locally and CI has nothing to say.
 
 **Step 3 is the one with no CI guard**, because it fetches upstream. `realm-check.py` runs upstream's own token resolver, `toolkit/themes/tools/token_resolve.py`, over the generated token sheets at `sync-manifest.json`'s commit, and compares every value in `resolved/` with its answer in each realm, light and dark. It writes nothing. Exit 0 means everything matches or is a listed exception; 1 is a mismatch, a change in `resolve.py` or upstream to understand before committing; 2 means it could not fetch or found something in the sheets it does not model, such as a new `@media` condition. Its exceptions sit in the script, each with a reason, and a run fails when one stops firing, so a fixed one gets removed rather than lingering. `--top-level` compares only each row's top-level value.
 
@@ -128,7 +129,7 @@ curl -s -H "X-Figma-Token: $FIGMA_TOKEN" \
   -o /tmp/figma-variables-raw.json
 ```
 
-Then convert it, which keeps only each variable's name, type, collection and remote flag, drops Figma's `deletedButReferenced` ghosts, lists which variables populate `codeSyntax`, and writes the dump:
+Then convert it, which keeps an allowlist of fields per variable (name, type, collection, remote flag, scopes, hidden, and values by mode name, with an alias written as its target's name), drops Figma's `deletedButReferenced` ghosts, lists which variables populate `codeSyntax`, and writes the dump:
 
 ```sh
 python3 token-api/figma-dump.py /tmp/figma-variables-raw.json
@@ -138,9 +139,11 @@ It refuses an error response, an empty or malformed one, and one with under half
 
 **2. Run `python3 token-api/figma-check.py`.** Pure local computation, no network. Rerun it whenever `resolved/*.json`, `component-api/*.json`, `base/*.tokens.json` or the dump changes. It builds the same set of property names the site renders (every component page and every base token family), then normalizes each name and each Figma variable name to a tuple of lowercase words, splitting on every non-alphanumeric character. That split is what makes `box-shadow` match Figma's `box / shadow` without a hardcoded list of two-word basenames.
 
-**3. Commit `token-api/figma-token-map.json`**, the baked lookup the site fetches, since the page is static. CI regenerates it and fails if it differs.
+**3. Run `python3 token-api/figma-diff.py`**, also local, for the Figma vs code page. It exits 1 if an exception in `figma-diff-exceptions.json` no longer matches anything (remove it), or if a Figma variable id or file-key-shaped string has reached the dump, its output or the exceptions file, or a 40-character variable key has reached the dump (it then writes nothing).
 
-Matching is by name because Figma's `codeSyntax` field was nearly empty when last counted, from a pull before `figma-dump.py` existed. `figma-dump.py` now records which variables populate it, as the dump's `codeSyntaxPopulated`; the committed dump predates that, so the next pull is the first that records it. If a future publish fills it in broadly, it should become the primary signal.
+**4. Commit `token-api/figma-token-map.json` and `token-api/figma-diff.json`**, the baked files the site fetches, since the page is static. CI regenerates both and fails if either differs.
+
+Matching is by name because Figma's `codeSyntax` field is nearly empty: the dump's `codeSyntaxPopulated` lists the few variables that fill it in. If a future publish fills it in broadly, it should become the primary signal.
 
 ### Components
 

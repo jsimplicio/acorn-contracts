@@ -2,6 +2,12 @@
 
 What actually changed in this repo, by day. Not a promise of what's coming, a record of what's real now, same standard as everything else here. See `AGENTS.md` for the procedural rules behind these changes, not restated here. History before this changelog starts lives in `git log`.
 
+## 2026-12-10
+
+**A Figma vs code page shows, in one view, where Figma and code disagree and what each side is missing.** The In Figma column only says whether a name exists in Figma; the new page, linked from Docs, sorts every name into five sections: values that disagree, missing in Figma, missing in code, couldn't compare (with the reason), and values that match. The Figma dump now keeps each variable's values per mode (aliases written by name, never by id), and `figma-diff.py` compares them with code's values in `resolved/`, in each component's own realm (`component-realms.json` lists the chrome ones). Differences are grouped by the token where the two sides part, with both alias chains shown. Today: 32 differences in 12 groups, mostly Figma's in-content spacing built on 16px where code's rem works out at 15px; colour differences on `segmented-control` and `box` borders; and three chrome components whose dark background is `#171519` in code against Figma's `#252428`: since upstream's Bug 2051263 (2026-09-03), code gives `--background-color-box` gray 80 in chrome and gray 70 in-content under Nova, where Figma has one value. Every comparison rule is listed on the page, and what isn't compared says why. A row leaves the list when the values match; an intentional difference goes in `figma-diff-exceptions.json` with a reason.
+
+**The pre-push hook refuses Figma variable ids.** A remote variable id carries its variable key, so `hooks/check-no-figma-ids.py` now refuses `VariableID:` and `VariableCollectionId:` strings too, and `figma-diff.py` refuses to write if one, or a file-key-shaped string, reaches the dump, its output or the exceptions file.
+
 ## 2026-12-02
 
 **The sync chain checks realms.** `realm-check.py` now runs after `resolve.py` in Maintaining's chain and the `/sync-and-drift` skill, whose order now matches (`resolve.py` before `figma-check.py`, which reads `resolved/`). The local sync report shows a dark or chrome value that moved, including on a row whose own entry and in-content value did not, and files base tokens under "base tokens". The Token API page's Realms section lists where the painted value can differ from the token sheets': add-on theme properties, Nova private windows, AI windows and shadow-DOM pages.

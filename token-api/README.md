@@ -122,11 +122,22 @@ Every component page and every base token page answers one narrow question per r
 | anything else | `no` |
 
 - **Strictly two states.** A near miss (one word off) is still `no`, recorded with `matchType: "near-miss"` and the close variable in `matchedPath` as a diagnostic only. Hedging on it would hide the drift this check exists to surface.
-- **No alias-chain following.** `--box-button-background-color` is `no` even though it resolves through `button/background/color/menu`: a match through a differently-named variable answers a different question.
+- **No alias-chain following.** `--box-button-background-color` is `no` even though it resolves through `button/background/color/menu`: a match through a differently-named variable answers a different question. The Figma vs code page below does follow chains, on purpose, because it asks whether values agree, not whether a name exists.
 - **`ignoreFigma` is a caveat, not a status.** A base token that upstream marks `$extensions["org.mozilla.meta"].ignoreFigma` keeps its real `yes`/`no` and carries the reason as `valueCaveat`, shown in a `yes` cell's tooltip. Component-level flags (`card.border.color`'s, for one) are not carried into the map yet: `figma-check.py` reads caveats from `base/` only. These are the tokens whose value cannot round-trip to Figma; the [FAQ](../FAQ.md) explains why.
 - **Three kinds of `no` are expected:** near misses; names in families the Figma file covers only in part, the largest group; and families it has no variables for at all, such as sidebar, tabs-navbar and breadcrumb.
 
 `figma-token-map.json`'s `counts` block has the current totals. How to regenerate the column is on Maintaining.
+
+## Figma vs code values
+
+The site's "Figma vs code" page sorts every name into one of five sections: values that disagree, missing in Figma, missing in code, couldn't compare, and values that match. `figma-diff.py` writes it to `figma-diff.json` from `resolved/`, the dump's values and the map's `matchedPath`. Its comparison rules are listed in the JSON and on the page, so they are not repeated here. In short:
+
+- **Each component is compared in its own realm.** `component-realms.json` lists the chrome components, each with where upstream uses its tokens; everything else, base tokens included, is in-content. A property defined by both a chrome and an in-content component is compared in-content. Figma has one Light and one Dark value per colour and no chrome or in-content axis. A row is compared in its own realm. A colour that matches there but whose other realm's code value differs gets a note; a chrome group that differs only because code splits the realms is labelled so.
+- **Anything no rule covers is "not comparable", with the reason, never "same".** The page lists these under "Couldn't compare", grouped by reason, because nobody has confirmed they match. Chrome sizes given in rem are not compared: chrome's rem base follows the OS font, and the only px values for it come from Figma. Chrome sizes in px are.
+- **Differences are grouped by cause**: the deepest token in code's chain whose own Figma match is on the row's Figma chain and differs, so one fix moves the whole group. Otherwise a row is its own cause. Both alias chains are shown. When that token matches Figma in-content and differs only in chrome, the group says so: code gives it two values and Figma has one, so either Figma needs a chrome value or code drops the split.
+- **Done is measured, not marked.** A row leaves the list when a later pull and sync compare it as the same. An intentional difference goes in `figma-diff-exceptions.json` with a reason, keyed by cause, scheme and both values, so it stops applying when either value changes; `figma-diff.py` fails while an exception matches nothing.
+- **"Missing in Figma"** lists every CSS property the In Figma column marks `no`, by component. A near miss is shown as context, not as a rename: `--badge-border-width` near `border/width` means Figma has only the shared token and no badge one.
+- **"Missing in code"** lists Figma variables no tracked CSS name matches, after leaving out hidden variables, helpers, remote copies and collections the page does not compare. Absent from this repo's names is not the same as absent from Firefox.
 
 ## Files
 
@@ -141,7 +152,8 @@ Every component page and every base token page answers one narrow question per r
 | `sync-manifest.json` | Last sync's record: commit, timestamp, counts, `source_paths`, every `$type`-omitted and meta-flagged token. |
 | `sync-report.py` | Writes a gitignored `sync-report.html` of every token change since the last commit; while it exists, the local site's nav shows it as "Last sync report"; the published site never has it. |
 | `schema.json` | The `base/`/`components/` tree as a draft 2020-12 JSON Schema, enforced by `validate-schemas.py`. |
-| `figma-variables-dump.json`, `figma-dump.py`, `figma-check.py`, `figma-token-map.json` | The "In Figma" column: a REST snapshot of the Figma file, the script that converts the raw response into it, the local matcher, and the map the site fetches. |
+| `figma-variables-dump.json`, `figma-dump.py`, `figma-check.py`, `figma-token-map.json` | The "In Figma" column: a REST snapshot of the Figma file with its values, the script that converts the raw response into it, the local matcher, and the map the site fetches. |
+| `figma-diff.py`, `figma-diff.json`, `figma-diff-exceptions.json`, `component-realms.json` | The Figma vs code page: the value comparison, its output, intentional differences, and which components are chrome. |
 
 **`resolved/` leaves embedded references alone.** A value holding a reference inside a longer string (`{border.width} solid {button.border.color.@base}`) is not substituted; only a value that is entirely one alias is walked. Each such token carries an `unresolvedRefs` array naming the references still in its `value`, and `substituted`, the same string with each reference replaced by its own resolved value, where this repo can resolve them all.
 
